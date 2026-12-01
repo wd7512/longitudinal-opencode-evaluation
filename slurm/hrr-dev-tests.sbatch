@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=128
 #SBATCH --mem=240G
 #SBATCH --time=03:00:00
-#SBATCH --output=/dev/null
+#SBATCH --output=../receipts/slurm-%x-%j.out
 
 # Qualifies an HRR commit on the study host: `uv sync --locked`, the full gate, and every
 # end-to-end test, inside the pinned rootless Docker engine. Uses no model key.

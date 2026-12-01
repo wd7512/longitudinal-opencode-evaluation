@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:45:00
-#SBATCH --output=/dev/null
+#SBATCH --output=../receipts/slurm-%x-%j.out
 
 # One small job on one partition: records the node's CPU, memory and /tmp, then runs HRR's
 # scripts/slurm/probe-host.sbatch with this study's pinned engine settings. Submitted for every

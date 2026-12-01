@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=128
 #SBATCH --mem=240G
 #SBATCH --time=04:00:00
-#SBATCH --output=/dev/null
+#SBATCH --output=../receipts/slurm-%x-%j.out
 
 # Builds the amd64 OpenCode image for every commit in inputs/releases.toml with
 # `hrr build-harness` into a fresh manifest in the receipt folder, and saves the images to the

@@ -48,7 +48,8 @@ git clone https://github.com/wd7512/longitudinal-opencode-evaluation $SCRATCHDIR
    cd $SCRATCHDIR/loe/repo && git pull --ff-only && sbatch slurm/JOB.sbatch
    ```
 
-3. Read `$SCRATCHDIR/loe/receipts/<kind>-<job>/summary.txt`. It records the study commit,
+3. Read `$SCRATCHDIR/loe/receipts/<kind>-<job>/summary.txt` (Slurm's own output, for errors
+   before the receipt exists, is `receipts/slurm-<job name>-<job>.out`). It records the study commit,
    node, tool versions, HRR commit, engine and one `stage=exit code` line per step.
 
 `slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node,

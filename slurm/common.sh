@@ -6,7 +6,7 @@ umask 077
 job_id="${SLURM_JOB_ID:?run this under Slurm}"
 # shellcheck source=slurm/env.sh
 . "${SLURM_SUBMIT_DIR:?}/slurm/env.sh"
-if [ "$SLURM_SUBMIT_DIR" != "$LOE_REPO" ]; then
+if [ "$(realpath "$SLURM_SUBMIT_DIR")" != "$(realpath "$LOE_REPO")" ]; then
     echo "refusing: submit from $LOE_REPO, not $SLURM_SUBMIT_DIR" >&2
     exit 1
 fi

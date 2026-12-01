@@ -8,7 +8,7 @@ umask 077
 SLURM_SUBMIT_DIR="$PWD"
 # shellcheck source=slurm/env.sh
 . slurm/env.sh
-[ "$PWD" = "$LOE_REPO" ] || { echo "run from $LOE_REPO" >&2; exit 1; }
+[ "$(realpath "$PWD")" = "$(realpath "$LOE_REPO")" ] || { echo "run from $LOE_REPO" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "uncommitted changes" >&2; exit 1; }
 export LOE_PROBE_BATCH="probe-$(date -u +%Y%m%dT%H%M%SZ)" HRR_REF="${HRR_REF:?}"
 out="$LOE_RECEIPTS/$LOE_PROBE_BATCH"
