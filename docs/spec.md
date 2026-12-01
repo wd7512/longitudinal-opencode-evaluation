@@ -120,7 +120,7 @@ Allocations are provisional, not confirmed compatible task IDs. Replace unavaila
 
 **Calibration procedure**
 
-Tasks are chosen before releases are qualified on them. The selected tasks are mirrored, with licence and provenance files, into a separate pinned task repository (pattern: `tb21-arm64`). Each block's job file references that repository as `tasks.git{url, commit}` with a single `include` entry. Since every block names its own task, tasks from different upstream sources can share a campaign.
+Tasks are chosen before releases are qualified on them. The selected tasks are mirrored, with licence and provenance files, into a separate pinned task repository (pattern: `tb21-arm64`), kept private until each task's licence is confirmed for redistribution. Each block's job file references that repository as `tasks.git{url, commit}` with a single `include` entry. Since every block names its own task, tasks from different upstream sources can share a campaign.
 
 1. Assemble 30–40 candidates from the strata, using published trial-level data where available. Pin upstream source and license, image digest, prompt, verifier and task identifier.
 2. Run oracle and do-nothing negative control (the latter where meaningful); repeat any noisy reference check. Run the oracle once at concurrency H to classify each task as port-safe or not. Reject environment failures and answer leakage. Enforce appropriate egress restrictions and no hidden-test access.
@@ -180,10 +180,10 @@ Secondary metrics: mean and median tokens (input, cached input, uncached input, 
 
 **HRR issues to raise:**
 
-1. Add an optional job-level `variant:` key, validated against the model card and recorded in `run-metadata.json`. The plumbing exists (`harness/agents.py`), but `run/loop.py` always passes the card's `default_variant`, which is null for DeepSeek V4.1 Flash.
-2. Verify that an OpenCode Go quota 429 (`quota_exhausted`) halts the run and leaves the affected trials invalid rather than scored. Add a regression test.
-3. Verify `build-harness` and config rendering, including variants, for the 1.0.x and 1.19.x eras on amd64.
-4. Verify that the oracle check can run at concurrency H to establish `host_ports: none` per task.
+1. [#258](https://github.com/wd7512/harbor-research-runner/issues/258) Add an optional job-level `variant:` key, validated against the model card and recorded in `run-metadata.json`. The plumbing exists (`harness/agents.py`), but `run/loop.py` always passes the card's `default_variant`, which is null for DeepSeek V4.1 Flash.
+2. [#259](https://github.com/wd7512/harbor-research-runner/issues/259) Verify that an OpenCode Go quota 429 (`quota_exhausted`) halts the run and leaves the affected trials invalid rather than scored. Add a regression test.
+3. [#260](https://github.com/wd7512/harbor-research-runner/issues/260) Verify `build-harness` and config rendering, including variants, for the 1.0.x and 1.19.x eras on amd64.
+4. [#261](https://github.com/wd7512/harbor-research-runner/issues/261) Verify that the oracle check can run at concurrency H to establish `host_ports: none` per task.
 
 Study-side tooling (in this repository, added when first needed): block job-file generation with seeded arm permutation, a sequential Slurm driver over pending blocks, the ledger audit, and the cross-bundle analysis (paired block differences, within-task block bootstrap, task-cluster bootstrap).
 
