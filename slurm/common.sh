@@ -67,3 +67,22 @@ stage() {
     printf '%s=%s\n' "$name" "$rc" >>"$receipt/summary.txt"
     return "$rc"
 }
+
+# Install hrr at $hrr_commit into the job-local tool folder.
+loe_install_hrr() {
+    stage install uv tool install --quiet \
+        "harbor-research-runner @ git+https://github.com/wd7512/harbor-research-runner@$hrr_commit" || return 1
+    echo "hrr=$(hrr --version 2>&1)" >>"$receipt/summary.txt"
+}
+
+# Export the model key from the mode-600 key file without echoing it.
+loe_load_key() {
+    if [ "$(stat -c %a "$LOE_ENV_FILE")" != 600 ]; then
+        echo "refusing: $LOE_ENV_FILE must have mode 600" >>"$receipt/summary.txt"
+        return 1
+    fi
+    set -a
+    # shellcheck disable=SC1090
+    . "$LOE_ENV_FILE"
+    set +a
+}

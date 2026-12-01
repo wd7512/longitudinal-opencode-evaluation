@@ -62,6 +62,8 @@ driver.
 | --- | --- | --- |
 | `slurm/hrr-dev-tests.sbatch` | Qualify an HRR commit on this host: `uv sync --locked` and the gate. End-to-end tests need a Docker bridge (HRR #267) and are qualified by HRR's CI. | none |
 | `slurm/build-arms.sbatch` | `hrr build-harness --arch amd64` for every arm into `receipts/.../harness-manifest.toml`; fills the image cache | none |
+| `slurm/check-machine.sbatch` | `hrr check-machine --with-do-nothing` on `inputs/jobs/machine-check.yaml`: the pilot task and `nginx-request-logging` (fixed port 8080) at concurrency 4. Pass: oracle 1.0, do-nothing 0.0, port 8080 reported for nginx, `listen_ports == []` for the pilot task. | none |
+| `slurm/canary.sbatch` | `hrr run` of `inputs/jobs/canary.yaml`: the say-hello canary per arm, then one pilot-task trial per arm. Needs `inputs/machine-check.json` and `inputs/harness-manifest.toml` committed. The run folder stays on scratch in `runs/`. | yes |
 
 ## Choosing a partition
 
