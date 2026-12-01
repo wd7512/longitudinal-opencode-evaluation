@@ -63,7 +63,7 @@ driver.
 | `slurm/hrr-dev-tests.sbatch` | Qualify an HRR commit on this host: `uv sync --locked` and the gate. End-to-end tests need a Docker bridge (HRR #267) and are qualified by HRR's CI. | none |
 | `slurm/build-arms.sbatch` | `hrr build-harness --arch amd64` for every arm into `receipts/.../harness-manifest.toml`; fills the image cache | none |
 | `slurm/check-machine.sbatch` | `hrr check-machine --with-do-nothing` on `inputs/jobs/machine-check.yaml`: the pilot task and `nginx-request-logging` (fixed port 8080) at concurrency 4. Pass: oracle 1.0, do-nothing 0.0, port 8080 reported for nginx, `listen_ports == []` for the pilot task. | none |
-| `slurm/canary.sbatch` | `hrr run` of `inputs/jobs/canary.yaml`: the say-hello canary per arm, then one pilot-task trial per arm. Needs `inputs/machine-check.json` and `inputs/harness-manifest.toml` committed. The run folder stays on scratch in `runs/`. | yes |
+| `slurm/canary.sbatch` | One `hrr run` per job file in `inputs/jobs/canary/` (one per version): the say-hello canary, then one pilot-task trial. `scripts/audit_canary.py` writes `audit-<version>.txt`: every request sent effort `high`, every response has a finish reason and usage, tool calls were made, the canary scored 1.0. Passes only if every run and audit does. Needs `inputs/machine-check.json` and `inputs/harness-manifest.toml` committed. The run folder stays on scratch in `runs/`. | yes |
 
 ## Choosing a partition
 
@@ -92,3 +92,4 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 - 2026-12-01: milan at 128 CPUs and 240 GB, not whole-node. Probe (`receipts/probe-20261201*`): every AMD partition passed the engine checks; milan refuses `--exclusive`; genoa's one usable node was busy until 2 Dec.
 - 2026-12-01: end-to-end tests dropped from `hrr-dev-tests.sbatch`: 45 of 49 need a Docker bridge (HRR #267).
 - 2026-12-01: job files need `limits: {}`. `build-arms.sbatch` overwrites each image's cache archive, because builds are not byte-reproducible (digests differed between two builds of the same commits). Cleanup removes rootless Docker data through rootlesskit.
+- 2026-12-02: the canary runs one job file per version (`inputs/jobs/canary/`) and audits each run's requests into the receipt. The key file is `$SCRATCHDIR/.secrets/loe-opencode-go.env`.

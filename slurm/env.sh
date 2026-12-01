@@ -27,7 +27,7 @@ LOE_ROOT="$SCRATCHDIR/loe"
 LOE_REPO="$LOE_ROOT/repo"
 LOE_RECEIPTS="$LOE_ROOT/receipts"
 LOE_IMAGE_CACHE="$LOE_ROOT/image-cache"
-LOE_ENV_FILE="$SCRATCHDIR/.secrets/opencode-go.env"
+LOE_ENV_FILE="$SCRATCHDIR/.secrets/loe-opencode-go.env"
 
 # Refuse to run unless everything above holds; then print the identity lines for summary.txt.
 loe_preflight() {
