@@ -56,6 +56,22 @@ These tasks have trial-level DeepSeek V4.1 Flash results across the 14 harnesses
 | 15 | <span class='badge m'>measured</span> | <code>awilix-async-container-initialization</code> | deep-swe | repo-swe | 82.9 | 57% | 0.13 |
 | 16 | <span class='badge m'>measured</span> | <code>tb-dna-insert</code> | terminal-bench | scientific-computing | 75.5 | 51% | 0.13 |
 
+### Lineage audit and floor-task replacement
+
+Because the measured export and Harbor-Index use different task-id conventions, every cross-benchmark task was normalized and fuzzy-matched against the 198 measured tasks. Exactly three true matches exist; the other fuzzy hits were noise. The audit also showed that <code>tb-dna-insert</code> is a Terminal-Bench task, not Terminal-Bench Science.
+
+**Catalog tasks with a measured Terminal-Bench lineage**
+
+| Harbor-Index task | Measured task | p | adj. SD | Suitability | Med. tokens | Action | Replacement |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | :--- |
+| <code>tb-dna-insert</code> | <code>dna-insert</code> | 51.2% | 0.126 | 0.755 | 1.03M | promoted to measured | — |
+| <code>tb-make-doom-for-mips</code> | <code>make-doom-for-mips</code> | 0.0% | 0.000 | 0.287 | 5.78M | replaced | <code>build-pov-ray</code> |
+| <code>tb-train-fasttext</code> | <code>train-fasttext</code> | 1.2% | 0.005 | 0.402 | 1.51M | replaced | <code>torch-tensor-parallelism</code> |
+
+*Only the first row was promoted. The two floor tasks were replaced by their closest measured domain relatives.*
+
+The replacements are <code>build-pov-ray</code> (p=86.9%, adj. SD 0.214, suitability 0.864) for the cross-compilation floor task and <code>torch-tensor-parallelism</code> (p=84.5%, adj. SD 0.137, suitability 0.849) for the model-training floor task. Both are measured TB 2.1 tasks; the old floor tasks remain in <code>candidate_pool.csv</code> with their measured baselines so the decision is auditable.
+
 ### Tier 2 — provisional coverage (ranks 17–46)
 
 These are audited Harbor-Index tasks with no DeepSeek/harness measurement yet. Priority is a transparent prior: 65% domain harness-sensitivity, 25% intrinsic difficulty (all tasks passed Harbor-Index's ≤33% filter), 10% benchmark scarcity. Ties prefer the more widely used benchmark family. They are the calibration targets for Stage 1, not confirmed discriminators.

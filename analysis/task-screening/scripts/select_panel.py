@@ -168,6 +168,11 @@ MEASURED_EQUIVALENT = {
     "tb-make-doom-for-mips": "make-doom-for-mips",
     "tb-train-fasttext": "train-fasttext",
 }
+LINEAGE_ACTION = {
+    "tb-dna-insert": ("promoted to measured", ""),
+    "tb-make-doom-for-mips": ("replaced", "build-pov-ray"),
+    "tb-train-fasttext": ("replaced", "torch-tensor-parallelism"),
+}
 
 # Tie-break only: prefer the most widely used / most comparable family when
 # two catalog tasks have the same prior. Does not change the prior itself.
@@ -287,6 +292,23 @@ def main():
             "agent_timeout_s", "verifier_timeout_s", "instruction_chars", "lineage", "rationale"]
     panel[cols].to_csv(f"{DATA}/panel-50.csv", index=False)
     pool.sort_values("priority", ascending=False).to_csv(f"{DATA}/candidate_pool.csv", index=False)
+
+    # Auditable lineage audit: catalog id -> measured id, baseline, action.
+    lineage_rows = []
+    for cid, mid in MEASURED_EQUIVALENT.items():
+        m = meas_by_task.loc[mid]
+        action, replacement = LINEAGE_ACTION[cid]
+        lineage_rows.append({
+            "catalog_task": cid,
+            "measured_task": mid,
+            "pass_rate": m["pass_rate"],
+            "harness_sd_adj": m["harness_sd_adj"],
+            "suitability_score": m["suitability_score"],
+            "tokens_median": m["tokens_median"],
+            "action": action,
+            "replacement": replacement,
+        })
+    pd.DataFrame(lineage_rows).to_csv(f"{DATA}/panel-50-lineage.csv", index=False)
 
     # Allocation table.
     alloc = (panel.groupby(["domain", "evidence"]).size().unstack(fill_value=0)

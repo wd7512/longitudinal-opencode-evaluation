@@ -323,6 +323,7 @@ def main():
     reg = pd.read_csv(f"{D}/benchmark_registry.csv")
     alloc = pd.read_csv(f"{D}/panel-50-allocation.csv")
     bc = pd.read_csv(f"{D}/panel-50-benchmarks.csv")
+    lineage = pd.read_csv(f"{D}/panel-50-lineage.csv")
 
     chart_ranking(p)
     chart_composition(p)
@@ -432,6 +433,24 @@ def main():
           "the pooled pass rate over 84 trials."),
         TABLE("Measured discriminators", ["#", "Evidence", "Task", "Benchmark", "Domain", "Priority", "p", "sd"],
               rows_for(meas), align=["r", "l", "l", "l", "l", "r", "r", "r"]),
+        H(3, "Lineage audit and floor-task replacement"),
+        P("Because the measured export and Harbor-Index use different task-id conventions, every "
+          "cross-benchmark task was normalized and fuzzy-matched against the 198 measured tasks. "
+          "Exactly three true matches exist; the other fuzzy hits were noise. The audit also showed that "
+          "<code>tb-dna-insert</code> is a Terminal-Bench task, not Terminal-Bench Science."),
+        TABLE("Catalog tasks with a measured Terminal-Bench lineage",
+              ["Harbor-Index task", "Measured task", "p", "adj. SD", "Suitability", "Med. tokens", "Action", "Replacement"],
+              [[f"<code>{r.catalog_task}</code>", f"<code>{r.measured_task}</code>",
+                f"{100*r.pass_rate:.1f}%", f"{r.harness_sd_adj:.3f}", f"{r.suitability_score:.3f}",
+                f"{r.tokens_median/1e6:.2f}M", r.action,
+                f"<code>{r.replacement}</code>" if pd.notna(r.replacement) and str(r.replacement).strip() else "—"]
+               for _, r in lineage.iterrows()],
+              align=["l", "l", "r", "r", "r", "r", "l", "l"],
+              note="Only the first row was promoted. The two floor tasks were replaced by their closest measured domain relatives."),
+        P("The replacements are <code>build-pov-ray</code> (p=86.9%, adj. SD 0.214, suitability 0.864) for the "
+          "cross-compilation floor task and <code>torch-tensor-parallelism</code> (p=84.5%, adj. SD 0.137, "
+          "suitability 0.849) for the model-training floor task. Both are measured TB 2.1 tasks; the old floor "
+          "tasks remain in <code>candidate_pool.csv</code> with their measured baselines so the decision is auditable."),
         H(3, f"Tier 2 — provisional coverage (ranks {r_prov[0]}–{r_prov[1]})"),
         P("These are audited Harbor-Index tasks with no DeepSeek/harness measurement yet. Priority is a transparent "
           "prior: 65% domain harness-sensitivity, 25% intrinsic difficulty (all tasks passed Harbor-Index's ≤33% "

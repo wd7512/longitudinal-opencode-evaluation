@@ -126,6 +126,7 @@ The detailed step-by-step is in
 | `reports/panel-50.md`, `.html` | The report. |
 | `data/panel-50.csv` | The 50 tasks, ranked, with evidence tier and rationale. |
 | `data/panel-50-allocation.csv` | Domain × evidence counts. |
+| `data/panel-50-lineage.csv` | Three catalog→measured Terminal-Bench matches and the promote/replace decision. |
 | `data/panel-50-benchmarks.csv` | Domain × benchmark counts. |
 | `data/candidate_pool.csv` | All 198 measured + 51 coding-relevant catalog tasks with scores. |
 | `data/leaderboard_task_stats.csv` | 198 tasks × measured metrics. |
