@@ -11,7 +11,7 @@
 v0.2 pins the design to what HRR does today. All other text is unchanged from v0.1.
 
 1. **Model route and effort (header, §4.1):** OpenCode Go subscription, HRR model card `opencodego/deepseek-v4.1-flash`, `high` variant (provisional; may change before the freeze).
-2. **Initial releases (§4.1, §4.2):** the latest stable patch of 1.0.x, 1.19.x, 2.0.x and 2.3.x (H = 4). The 1.19.0/2.2.6 Niklaus pair is optional and later. The full inventory remains the long-term target.
+2. **Initial releases (§4.1, §4.2):** the latest stable patch of 1.0.x, 1.19.x, 2.0.x and 2.4.x (H = 4). The 1.19.0/2.2.6 Niklaus pair is optional and later. The full inventory remains the long-term target.
 3. **Blocks (§4.1, §8):** one block = one (task, repetition) = one single-task HRR job file = one `hrr run`. Arm order is a seeded shuffle of the `arms:` list. Port-safe tasks run all arms concurrently. This replaces the barrier and balanced-wave wording.
 4. **Qualification (§4.3):** the synthetic-endpoint check is replaced by oracle/do-nothing checks, the per-arm canary and a ledger audit of a live pilot.
 5. **Quota failures (§4.3, §8):** an OpenCode Go quota 429 must halt the run. It is never scored as a failure.
@@ -65,7 +65,7 @@ Primary estimand: the difference in expected headless task success between two q
 
 | Factor | Initial setting |
 |---|---|
-| Harness | OpenCode, historical released builds. Initial arms: the latest stable patch of 1.0.x, 1.19.x, 2.0.x and 2.3.x (H = 4) |
+| Harness | OpenCode, historical released builds. Initial arms: the latest stable patch of 1.0.x, 1.19.x, 2.0.x and 2.4.x (H = 4) |
 | Model | DeepSeek V4.1 Flash via OpenCode Go (`opencodego/deepseek-v4.1-flash`), `high` variant (provisional), held fixed for the campaign |
 | Tasks | Frozen 20-task diagnostic panel, heterogeneous benchmark origins |
 | Repetitions | Five planned valid attempts per task/release; optional separately declared extension to ten |
@@ -89,7 +89,7 @@ Campaign (one model, pinned protocol)
 
 ### 4.2 Release inventory
 
-Enumerate stable release tags from upstream [10], map tags to commits and dates, identify major architecture/CLI transitions, and build immutable images with pinned dependencies. **Initial set (v0.2):** the latest stable patch of each of 1.0.x, 1.19.x, 2.0.x and 2.3.x. These span the legacy-1.0, modern-1.x and 2.x eras that HRR distinguishes. Exact tags, commits and dates are resolved and recorded in Stage 0. Final target: every compatible stable release within a declared historical window, subject to resources. Later screening may use 10–30 chronologically spaced checkpoints including major/minor transitions and the oldest/latest qualified builds; do not label a checkpoint panel as exhaustive. Select checkpoints by calendar/version rules before seeing outcome data, then densify around changes with independently collected confirmatory trials. Record every omitted release and reason; separate pre-release builds and patched builds. Optionally, and later, test an exact 1.19.0/2.2.6 pair to complement Niklaus's observation.
+Enumerate stable release tags from upstream [10], map tags to commits and dates, identify major architecture/CLI transitions, and build immutable images with pinned dependencies. **Initial set (v0.2):** the latest stable patch of each of 1.0.x, 1.19.x, 2.0.x and 2.4.x. These span the legacy-1.0, modern-1.x and 2.x eras that HRR distinguishes. Exact tags, commits and dates are resolved and recorded in Stage 0. Final target: every compatible stable release within a declared historical window, subject to resources. Later screening may use 10–30 chronologically spaced checkpoints including major/minor transitions and the oldest/latest qualified builds; do not label a checkpoint panel as exhaustive. Select checkpoints by calendar/version rules before seeing outcome data, then densify around changes with independently collected confirmatory trials. Record every omitted release and reason; separate pre-release builds and patched builds. Optionally, and later, test an exact 1.19.0/2.2.6 pair to complement Niklaus's observation.
 
 ### 4.3 API and environment qualification
 
@@ -198,7 +198,7 @@ Study-side tooling (in this repository, added when first needed): block job-file
 | 4 | Investigate discontinuities | Candidate source diffs and controlled ablations; distinguish association from causal attribution |
 | 5 | Publish and maintain | Reproducible static site, frozen manuscript dataset, immutable evidence releases |
 
-Minimum decisive experiment: the 4 initial qualified releases (1.0.x, 1.19.x, 2.0.x, 2.3.x), 20 tasks × 5 repeats = 400 planned attempts in 100 blocks, if the calibrated budget permits. This is a pilot diagnostic trajectory, not the full historical claim. Proceed to the full release inventory after verifying the design actually exposes enough meaningful differences or useful precision in efficiency outcomes. The five-repeat core and full release scope are the main target; the MDE is not a replacement for it.
+Minimum decisive experiment: the 4 initial qualified releases (1.0.x, 1.19.x, 2.0.x, 2.4.x), 20 tasks × 5 repeats = 400 planned attempts in 100 blocks, if the calibrated budget permits. This is a pilot diagnostic trajectory, not the full historical claim. Proceed to the full release inventory after verifying the design actually exposes enough meaningful differences or useful precision in efficiency outcomes. The five-repeat core and full release scope are the main target; the MDE is not a replacement for it.
 
 ## 10. Public platform and extensibility
 
