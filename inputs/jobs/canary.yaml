@@ -19,3 +19,4 @@ arms:
   - {label: oc-2.0.32, harness: opencode, commit: 843a6c514e606b436a7fe713422ace0a93ad3d61}
   - {label: oc-2.4.3, harness: opencode, commit: 4e517ca4987fd57daffef1b47dd16c31c165b114}
 proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {}

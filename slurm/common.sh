@@ -39,6 +39,12 @@ printf 'hrr_ref=%s hrr_commit=%s\n' "$hrr_ref" "$hrr_commit" >>"$receipt/summary
 
 loe_cleanup() {
     stop_docker_engine
+    # Rootless Docker writes image layers as mapped (sub)uids, which only a process inside a
+    # rootlesskit user namespace can delete.
+    if [ -x "$work/docker/rootlesskit" ] && [ -d "$work/data" ]; then
+        "$work/docker/rootlesskit" --net=host rm -rf "$work/data" "$work/exec" >>"$log" 2>&1 \
+            || echo "warning: rootless data not fully removed" >>"$receipt/summary.txt"
+    fi
     chmod -R u+w "$work" 2>/dev/null || true
     rm -rf "$work"
     printf 'finished=%s\n' "$(date -Is)" >>"$receipt/summary.txt"

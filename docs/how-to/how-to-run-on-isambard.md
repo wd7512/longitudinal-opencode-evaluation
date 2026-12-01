@@ -91,3 +91,4 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 - 2026-12-01: partition genoa → milan before any job ran. genoa has 2 nodes, one drained and one busy.
 - 2026-12-01: milan at 128 CPUs and 240 GB, not whole-node. Probe (`receipts/probe-20261201*`): every AMD partition passed the engine checks; milan refuses `--exclusive`; genoa's one usable node was busy until 2 Dec.
 - 2026-12-01: end-to-end tests dropped from `hrr-dev-tests.sbatch`: 45 of 49 need a Docker bridge (HRR #267).
+- 2026-12-01: job files need `limits: {}`. `build-arms.sbatch` overwrites each image's cache archive, because builds are not byte-reproducible (digests differed between two builds of the same commits). Cleanup removes rootless Docker data through rootlesskit.

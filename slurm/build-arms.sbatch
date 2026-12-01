@@ -25,5 +25,17 @@ for commit in $commits; do
     stage "build-${commit:0:12}" hrr build-harness --harness opencode --commit "$commit" --arch amd64 \
         --manifest "$receipt/harness-manifest.toml" || overall=1
 done
+# Builds are not byte-reproducible, so the cache must hold exactly the images this manifest
+# names: overwrite each archive and record the digest it was saved from.
+while read -r ref; do
+    name="$(printf '%s' "$ref" | sed 's/[^A-Za-z0-9._-]/_/g')"
+    if docker save "$ref" >"$LOE_IMAGE_CACHE/.$name.tar.tmp" \
+        && mv -f "$LOE_IMAGE_CACHE/.$name.tar.tmp" "$LOE_IMAGE_CACHE/$name.tar"; then
+        echo "cached $ref $(docker image inspect --format '{{.Id}}' "$ref")" >>"$receipt/summary.txt"
+    else
+        echo "cache_failed $ref" >>"$receipt/summary.txt"
+        overall=1
+    fi
+done < <(sed -n 's/^ref = "\(.*\)"$/\1/p' "$receipt/harness-manifest.toml")
 echo "overall=$overall" >>"$receipt/summary.txt"
 exit "$overall"
