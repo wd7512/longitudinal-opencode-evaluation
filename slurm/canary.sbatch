@@ -21,7 +21,7 @@ load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1
 loe_load_key || exit 1
 cd "$LOE_REPO/inputs/jobs" || exit 1
-stage run hrr run --job canary.yaml --manifest "$LOE_REPO/inputs/harness-manifest.toml" \
+stage run hrr run canary.yaml --manifest "$LOE_REPO/inputs/harness-manifest.toml" \
     --runs-dir "$work/runs" --evidence-dir "$receipt/evidence"
 rc=$?
 echo "overall=$rc" >>"$receipt/summary.txt"
