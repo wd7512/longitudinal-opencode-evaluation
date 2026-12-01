@@ -323,6 +323,7 @@ def main():
     reg = pd.read_csv(f"{D}/benchmark_registry.csv")
     alloc = pd.read_csv(f"{D}/panel-50-allocation.csv")
     bc = pd.read_csv(f"{D}/panel-50-benchmarks.csv")
+    lineage = pd.read_csv(f"{D}/panel-50-lineage.csv")
 
     chart_ranking(p)
     chart_composition(p)
@@ -333,11 +334,26 @@ def main():
 
     n_meas = int((p.evidence == "measured").sum())
     n_cat = int((p.evidence == "catalog").sum())
+    n_disc = int((p.tier == "1-measured").sum())
+    n_prov = int((p.tier == "2-provisional").sum())
     n_san = int((p.tier == "3-sanity").sum())
+    n_promoted = int(p.lineage.fillna("").str.startswith("measured TB2.1").sum())
+    n_catalog_selected = n_prov + n_promoted
     n_fam = p.benchmark.nunique()
     n_dom = p.domain.nunique()
     reg_h = int((reg.integration == "H").sum())
     reg_a = int((reg.integration == "A").sum())
+
+    def rank_range(tier):
+        sub = p[p.tier == tier]["rank"]
+        return int(sub.min()), int(sub.max())
+
+    r_disc = rank_range("1-measured")
+    r_prov = rank_range("2-provisional")
+    r_san = rank_range("3-sanity")
+    meas_tok = p[p.evidence == "measured"].tokens_median.sum()
+    per_attempt = meas_tok + 2e6 * n_prov
+    campaign = per_attempt * 20
 
     kpis = [(f"{len(p)}", "tasks"), (f"{n_fam}", "benchmark families"),
             (f"{n_dom}", "capability domains"), (f"{n_meas}", "tasks with measured harness variance")]
@@ -347,20 +363,24 @@ def main():
         H(2, "Executive summary"),
         P("This is the first concrete panel proposal for the longitudinal OpenCode study. "
           "It expands the protocol's 20-task default to <b>50 tasks</b>, ordered by evidence quality: "
-          "13 tasks with measured multi-harness variance, 33 audited cross-benchmark tasks with a documented "
-          f"prior, and 4 ceiling/floor anchors. The panel spans {n_fam} benchmark families and {n_dom} capability domains."),
+          f"{n_disc} tasks with measured multi-harness variance, {n_prov} audited cross-benchmark tasks with a "
+          f"documented prior, and {n_san} ceiling/floor anchors. The panel spans {n_fam} benchmark families and "
+          f"{n_dom} capability domains."),
         UL([
             f"<b>Empirical core.</b> The Harness Leaderboard v0.1.12 gives per-task results for DeepSeek V4.1 Flash "
             f"across 14 harnesses on Terminal-Bench 2.1 and DeepSWE. It supplies the only measured harness-variance "
-            f"signal in this study; the top 13 are ranked on it.",
+            f"signal in this study; the top {n_disc} are ranked on it.",
             f"<b>Breadth.</b> Harbor-Index 1.4 contributes 80 audited, Harbor-native tasks. After applying the "
-            f"study's coding-agent definition, 51 are code/files/execution tasks; 33 are selected here across "
-            f"repo-level SWE, science, ML, numerical optimisation, data/SQL, security and algorithms.",
-            f"<b>Coverage.</b> 13 measured discriminators + {n_cat} provisional + {n_san} anchors "
-            f"({n_meas} measured tasks including the anchors). Repo-level SWE and terminal/systems carry the "
-            f"measured evidence; the other six domains are deliberately provisional until the Stage 1 calibration run.",
-            f"<b>Ordering.</b> Ranks 1–13 are measured discriminators, 14–46 are provisional coverage, 47–50 are "
-            f"sanity anchors. The three tiers are not statistically interchangeable and are labelled in every table.",
+            f"study's coding-agent definition, 51 are code/files/execution tasks; {n_catalog_selected} are selected "
+            f"here ({n_prov} provisional plus {n_promoted} promoted with measured TB2.1 lineage) across repo-level "
+            f"SWE, science, ML, numerical optimisation, data/SQL, security and algorithms.",
+            f"<b>Coverage.</b> {n_disc} measured discriminators + {n_prov} provisional + {n_san} anchors "
+            f"({n_meas} measured tasks including the anchors). Repo-level SWE and terminal/systems carry most of "
+            f"the measured evidence; science and ML have one measured task each, and data, numerical, security "
+            f"and algorithms are wholly provisional until the Stage 1 calibration run.",
+            f"<b>Ordering.</b> Ranks {r_disc[0]}–{r_disc[1]} are measured discriminators, "
+            f"{r_prov[0]}–{r_prov[1]} are provisional coverage, {r_san[0]}–{r_san[1]} are sanity anchors. "
+            f"The three tiers are not statistically interchangeable and are labelled in every table.",
             f"<b>Power.</b> 50 tasks × 5 repetitions gives an illustrative fixed-panel SE of ~4.5 pp, versus ~7.1 pp "
             f"for the 20-task default; the approximate 80% minimum detectable difference falls from ~20 pp to ~12.5 pp.",
         ]),
@@ -379,11 +399,12 @@ def main():
                ["50", "10", "500", "3.2 pp", "~9 pp"]],
               align=["r", "r", "r", "r", "r"],
               note="SE = sqrt(2·p(1−p)/(T·R)); MDE ≈ 2.8·SE. These are planning figures, not guarantees."),
-        P("At the measured token rates, one attempt over the 50 tasks is ≈132M tokens "
-          "(17 measured tasks contribute 66M; the 33 provisional tasks are provisioned at 2M each). "
-          "A 4-release × 5-repetition campaign is therefore ≈2.65B tokens, or ≈3.4B at the high-effort "
-          "multiplier. The measured tasks dominate because DeepSWE trials are ~10M tokens each. "
-          "This is a planning estimate; the Stage 1 pilot must replace it with measured Go-plan spend and quota throughput."),
+        P(f"At the measured token rates, one attempt over the 50 tasks is ≈{per_attempt/1e6:.0f}M tokens "
+          f"({n_meas} measured tasks contribute {meas_tok/1e6:.0f}M; the {n_prov} provisional tasks are "
+          f"provisioned at 2M each). A 4-release × 5-repetition campaign is therefore ≈{campaign/1e9:.2f}B "
+          f"tokens, or ≈{campaign*1.3/1e9:.2f}B at the high-effort multiplier. The measured tasks dominate "
+          f"because DeepSWE trials are ~10M tokens each. This is a planning estimate; the Stage 1 pilot must "
+          f"replace it with measured Go-plan spend and quota throughput."),
     ]
 
     # Panel tables by tier
@@ -407,20 +428,44 @@ def main():
         H(2, "The 50-task panel"),
         IMG(f"{C}/01_panel_ranking.png", "Panel ranking",
             "Each bar is a task. Blue = measured cross-harness evidence; orange = audited benchmark task with a documented prior; grey = sanity anchor."),
-        H(3, "Tier 1 — measured discriminators (ranks 1–13)"),
+        P("<b>Reading the order.</b> Tier order is evidence-first: a measured task can rank above a provisional "
+          "task with a higher prior. The <code>priority</code> column is the within-tier score; compare tasks "
+          "inside a tier, not across tiers."),
+        H(3, f"Tier 1 — measured discriminators (ranks {r_disc[0]}–{r_disc[1]})"),
         P("These tasks have trial-level DeepSeek V4.1 Flash results across the 14 harnesses. The priority is the "
           "measured suitability score; `sd` is the noise-adjusted between-harness standard deviation, and `p` is "
           "the pooled pass rate over 84 trials."),
         TABLE("Measured discriminators", ["#", "Evidence", "Task", "Benchmark", "Domain", "Priority", "p", "sd"],
               rows_for(meas), align=["r", "l", "l", "l", "l", "r", "r", "r"]),
-        H(3, "Tier 2 — provisional coverage (ranks 14–46)"),
+        H(3, "Lineage audit and floor-task replacement"),
+        P("Because the measured export and Harbor-Index use different task-id conventions, every "
+          "cross-benchmark task was normalized and fuzzy-matched against the 198 measured tasks. "
+          "Exactly three true matches exist; the other fuzzy hits were noise. The audit also showed that "
+          "<code>tb-dna-insert</code> is a Terminal-Bench task, not Terminal-Bench Science."),
+        TABLE("Catalog tasks with a measured Terminal-Bench lineage",
+              ["Harbor-Index task", "Measured task", "p", "adj. SD", "Suitability", "Med. tokens", "Action", "Replacement"],
+              [[f"<code>{r.catalog_task}</code>", f"<code>{r.measured_task}</code>",
+                f"{100*r.pass_rate:.1f}%", f"{r.harness_sd_adj:.3f}", f"{r.suitability_score:.3f}",
+                f"{r.tokens_median/1e6:.2f}M", r.action,
+                f"<code>{r.replacement}</code>" if pd.notna(r.replacement) and str(r.replacement).strip() else "—"]
+               for _, r in lineage.iterrows()],
+              align=["l", "l", "r", "r", "r", "r", "l", "l"],
+              note="Only the first row was promoted. The two floor tasks were replaced by their closest measured domain relatives."),
+        P("The replacements are <code>build-pov-ray</code> (p=86.9%, adj. SD 0.214, suitability 0.864) for the "
+          "cross-compilation floor task and <code>torch-tensor-parallelism</code> (p=84.5%, adj. SD 0.137, "
+          "suitability 0.849) for the model-training floor task. Both are measured TB 2.1 tasks; the old floor "
+          "tasks remain in <code>candidate_pool.csv</code> with their measured baselines so the decision is auditable."),
+        P("The promoted baseline is a <b>TB 2.1 proxy</b>: the Harbor-Index task is the Terminal-Bench adaptation "
+          "at revision <code>d28711d0</code>, not a rerun in the exact Harbor-Index container. Treat it as strong "
+          "prior evidence, not an identical-environment measurement."),
+        H(3, f"Tier 2 — provisional coverage (ranks {r_prov[0]}–{r_prov[1]})"),
         P("These are audited Harbor-Index tasks with no DeepSeek/harness measurement yet. Priority is a transparent "
           "prior: 65% domain harness-sensitivity, 25% intrinsic difficulty (all tasks passed Harbor-Index's ≤33% "
           "filter), 10% benchmark scarcity. Ties prefer the more widely used benchmark family. They are the "
           "calibration targets for Stage 1, not confirmed discriminators."),
         TABLE("Provisional coverage tasks", ["#", "Evidence", "Task", "Benchmark", "Domain", "Priority", "p", "sd"],
               rows_for(prov), align=["r", "l", "l", "l", "l", "r", "r", "r"]),
-        H(3, "Tier 3 — sanity anchors (ranks 47–50)"),
+        H(3, f"Tier 3 — sanity anchors (ranks {r_san[0]}–{r_san[1]})"),
         P("Anchors are deliberately outside the informative difficulty band. A ceiling anchor catches a release that "
           "breaks basic operation; a floor anchor catches a collapse. They are not discrimination signal and should "
           "not be pooled into the headline accuracy estimate without a pre-declared rule."),
@@ -435,6 +480,9 @@ def main():
             "Left: tasks per domain, split by evidence tier. Right: tasks per benchmark family."),
         IMG(f"{C}/03_domain_benchmark_coverage.png", "Coverage matrix",
             "Benchmark × domain coverage. Every domain has at least two tasks; repo-level SWE and terminal/systems carry the measured evidence."),
+        P("Domain tags follow the benchmark stratum for measured Terminal-Bench tasks. "
+          "<code>dna-insert</code> is explicitly re-tagged to scientific-computing and "
+          "<code>torch-tensor-parallelism</code> to ML to preserve capability coverage."),
         TABLE("Allocation", list(alloc.columns),
               [[str(x) for x in row] for row in alloc.values.tolist()],
               align=["l"] + ["r"] * (len(alloc.columns) - 1),
@@ -467,7 +515,7 @@ def main():
           "harness (no signal) or easy for every harness (no signal). The provisional tier is therefore a set of "
           "<i>calibration candidates</i>, not a claim about which tasks will discriminate."),
         UL([
-            "<b>Step 1 — oracle and do-nothing.</b> Run <code>hrr check-machine --with-do-nothing</code> on all 33 provisional tasks. Reject environment failures, answer leakage and nondeterministic verifiers.",
+            f"<b>Step 1 — oracle and do-nothing.</b> Run <code>hrr check-machine --with-do-nothing</code> on all {n_prov} provisional tasks. Reject environment failures, answer leakage and nondeterministic verifiers.",
             "<b>Step 2 — 3-arm pilot.</b> Run OpenCode 2.4.3, Codex 0.162.1 and mini-swe-agent 2.4.6, 3 attempts each, on the 50 tasks plus a 10-task reserve. Use the same model route and high effort.",
             "<b>Step 3 — replace.</b> Drop tasks with pilot p<0.10 or p>0.90, infra exclusion >10%, or flip rate >60%. Replace from the reserve, matched on domain and difficulty.",
             "<b>Step 4 — re-rank.</b> Recompute the measured between-harness SD on the surviving 50 and promote the strongest provisional tasks into Tier 1. Freeze the final panel only after this pass.",
@@ -491,9 +539,9 @@ def main():
             "The 50-benchmark registry by category and integration status. The panel draws the H families first."),
         TABLE("Represented registry families and known gaps",
               ["Area", "Represented in panel", "Gap / next candidate"],
-              [["Terminal & systems", "Terminal-Bench 2.1, Terminal-Bench Science", "CompileBench, ProgramBench, Android Bench"],
+              [["Terminal & systems", "Terminal-Bench 2.1", "Terminal-Bench Science, CompileBench, ProgramBench, Android Bench"],
                ["Repo-level SWE", "DeepSWE, SWE-bench Verified, SWE-bench Pro, SWE-smith, SWT-Bench, FeatureBench", "SWE-bench Multilingual, Multi-SWE-bench, SWE-Lancer, DevEval"],
-               ["Science & ML", "SciCode, BixBench, CodePDE, ReplicationBench, SLDBench, FeatureBench ML, build-word2vec", "TB-Science (more), ScienceAgentBench Cat A, MLGym-Bench, ResearchCodeBench"],
+               ["Science & ML", "SciCode, BixBench, CodePDE, ReplicationBench, SLDBench, FeatureBench ML, build-word2vec", "Terminal-Bench Science, ScienceAgentBench Cat A, MLGym-Bench, ResearchCodeBench"],
                ["Numerical optimisation", "AlgoTune, GSO", "KernelBench (GPU; out of scope)"],
                ["Data & SQL", "Spider 2.0-DBT, DA-Code, SkillsBench (OCR)", "ADE-Bench, SpreadsheetBench Verified, BIRD-SQL"],
                ["Security", "CyberGym", "CyberSecEval (no Harbor adapter)"],
