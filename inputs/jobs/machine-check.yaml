@@ -13,6 +13,9 @@ tasks:
   include: [log-summary-date-ranges, nginx-request-logging]
   exclude: []
   images: prebuilt
+  # Safe here: each task runs once and only nginx listens, so no two containers share a port.
+  # The listen-port probe records nginx's port, which refuses any concurrent run including it.
+  host_ports: none
 machine_check: ../machine-check.json
 arms:
   - {label: oc-1.0.223, harness: opencode, commit: 01237c5325f5c3eda142f459b22f902b5aa07d7c}
