@@ -2,6 +2,8 @@
 
 This directory contains the first concrete task-panel proposal for the
 longitudinal OpenCode study, plus the reproducible screen that produced it.
+It is a proposal, not a protocol edit: `docs/spec.md` still states the 20-task
+default until this panel is reviewed, calibrated and frozen.
 
 - **Read the report:** [`reports/panel-50.md`](reports/panel-50.md) or the
   self-contained [`reports/panel-50.html`](reports/panel-50.html).
