@@ -60,7 +60,7 @@ driver.
 
 | Script | Purpose | Key |
 | --- | --- | --- |
-| `slurm/hrr-dev-tests.sbatch` | Qualify an HRR commit on this host: `uv sync --locked`, the gate, all e2e tests | none |
+| `slurm/hrr-dev-tests.sbatch` | Qualify an HRR commit on this host: `uv sync --locked` and the gate. End-to-end tests need a Docker bridge (HRR #267) and are qualified by HRR's CI. | none |
 | `slurm/build-arms.sbatch` | `hrr build-harness --arch amd64` for every arm into `receipts/.../harness-manifest.toml`; fills the image cache | none |
 
 ## Choosing a partition
@@ -88,3 +88,4 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 - 2026-12-01: first version. genoa, uv 0.12.13, Docker 29.9.3, Compose 2.39.4, overlay2.
 - 2026-12-01: partition genoa → milan before any job ran. genoa has 2 nodes, one drained and one busy.
 - 2026-12-01: milan at 128 CPUs and 240 GB, not whole-node. Probe (`receipts/probe-20261201*`): every AMD partition passed the engine checks; milan refuses `--exclusive`; genoa's one usable node was busy until 2 Dec.
+- 2026-12-01: end-to-end tests dropped from `hrr-dev-tests.sbatch`: 45 of 49 need a Docker bridge (HRR #267).
