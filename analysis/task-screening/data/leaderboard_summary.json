@@ -1,0 +1,43 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "release": "0.1.12",
+  "n_trials_total": 18632,
+  "n_trials_scored": 16632,
+  "n_tasks": 198,
+  "n_harnesses": 14,
+  "n_deep_swe": 111,
+  "n_terminal_bench": 87,
+  "pooled_pass_rate": 0.6695526695526696,
+  "mean_infra_rate": 0.10734220695577501,
+  "harness_best": "grok-build",
+  "harness_best_rate": 0.7028619528619529,
+  "harness_worst": "oh-my-pi",
+  "harness_worst_rate": 0.6085858585858586,
+  "tokens_median_deep_swe": 9958055.0,
+  "tokens_median_terminal": 513410.5,
+  "harness_spread_pp": 9.427609427609429,
+  "n_tasks_harness_sig_fdr": 13,
+  "n_tasks_mid_band": 36,
+  "n_tasks_saturated": 14,
+  "n_tasks_high_infra": 13,
+  "effort_delta_pp": 1.1063011063011063,
+  "effort_wilcoxon_p": 0.07357294333937259,
+  "tests": {
+    "pooled": {
+      "chi2": 75.17456896551724,
+      "dof": 13,
+      "p": 8.832849137933206e-11
+    },
+    "deep-swe": {
+      "chi2": 39.03597532666622,
+      "dof": 13,
+      "p": 0.00019731691496436513
+    },
+    "terminal-bench-2.1": {
+      "chi2": 60.089851829279986,
+      "dof": 13,
+      "p": 5.06264118893417e-08
+    }
+  },
+  "n_tasks_discriminating": 57
+}

@@ -1,0 +1,44 @@
+{
+  "harness_leaderboard": {
+    "release": "0.1.12",
+    "bucket": "https://huggingface.co/buckets/harness-hub/harness-leaderboard",
+    "url_base": "https://huggingface.co/buckets/harness-hub/harness-leaderboard/resolve/results",
+    "files": {
+      "cells.csv": {
+        "sha256": "746d671b749dc3aa839f535ca87a9e316395483f42a8686f56d09652382da7a4"
+      },
+      "index.json": {
+        "sha256": "1bdb7555973ec91012dffb807e290d5cd3030e282090ee6409a01c492a4178bc"
+      },
+      "README.md": {
+        "sha256": "d298c11d8aa63f1b851af71228fe5367fa282b78b660987e5441d4570fc22c86"
+      },
+      "trials.csv.gz": {
+        "sha256": "0d4452c20e22299245332afdb7e2ef11be51497a6ce5875122adcee7fb96e794"
+      }
+    },
+    "verified": {
+      "cells.csv": {
+        "sha256": "746d671b749dc3aa839f535ca87a9e316395483f42a8686f56d09652382da7a4",
+        "expected": "746d671b749dc3aa839f535ca87a9e316395483f42a8686f56d09652382da7a4",
+        "ok": true
+      },
+      "trials.csv.gz": {
+        "sha256": "0d4452c20e22299245332afdb7e2ef11be51497a6ce5875122adcee7fb96e794",
+        "expected": "0d4452c20e22299245332afdb7e2ef11be51497a6ce5875122adcee7fb96e794",
+        "ok": true
+      },
+      "README.md": {
+        "sha256": "d298c11d8aa63f1b851af71228fe5367fa282b78b660987e5441d4570fc22c86",
+        "expected": "d298c11d8aa63f1b851af71228fe5367fa282b78b660987e5441d4570fc22c86",
+        "ok": true
+      }
+    }
+  },
+  "harbor_index": {
+    "repo": "https://github.com/harbor-framework/harbor-index",
+    "tag": "harbor-index-1.4",
+    "commit": "35f01ec42b14c2b5da476099f5b0d209240bca5b",
+    "tasks": 80
+  }
+}
