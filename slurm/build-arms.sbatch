@@ -3,7 +3,8 @@
 #SBATCH --partition=milan
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --exclusive
+#SBATCH --cpus-per-task=128
+#SBATCH --mem=240G
 #SBATCH --time=04:00:00
 #SBATCH --output=/dev/null
 

@@ -13,7 +13,7 @@ change log at the end of this page.
 | Item | Value | Why |
 | --- | --- | --- |
 | System | Isambard 3 MACS (`b36cb.macs3.isambard`) | x86_64 nodes; the task images are amd64. The main Isambard 3 `grace` partition is aarch64. |
-| Partition | `milan`, `--exclusive`, one node | AMD EPYC Milan, 256 cores, about 250 GB. 12 nodes, so jobs rarely wait. |
+| Partition | `milan`, 128 CPUs and 240 GB on one node | AMD EPYC 7713. milan refuses whole-node jobs (about 128 CPUs per job at most) but has the most free nodes. Other users' jobs may share the node. |
 | uv | 0.12.13 static build at `$SCRATCHDIR/tools/`, tarball sha256 checked | Same Python resolver on every job. |
 | Python | uv-managed only (`UV_PYTHON_PREFERENCE=only-managed`) | Ignores the node's system Python. |
 | Docker | rootless 29.9.3, Compose 2.39.4, `overlay2` | Started by HRR's `scripts/slurm/docker-engine.sh`; no fallback to another engine or driver. |
@@ -51,8 +51,8 @@ git clone https://github.com/wd7512/longitudinal-opencode-evaluation $SCRATCHDIR
 3. Read `$SCRATCHDIR/loe/receipts/<kind>-<job>/summary.txt`. It records the study commit,
    node, tool versions, HRR commit, engine and one `stage=exit code` line per step.
 
-`slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node or
-partition differs, the uv checksum or version differs, or the engine started with another
+`slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node,
+partition, CPU count or memory differs, the uv checksum or version differs, or the engine started with another
 driver.
 
 ## Jobs
@@ -86,3 +86,4 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 
 - 2026-12-01: first version. genoa, uv 0.12.13, Docker 29.9.3, Compose 2.39.4, overlay2.
 - 2026-12-01: partition genoa → milan before any job ran. genoa has 2 nodes, one drained and one busy.
+- 2026-12-01: milan at 128 CPUs and 240 GB, not whole-node. Probe (`receipts/probe-20261201*`): every AMD partition passed the engine checks; milan refuses `--exclusive`; genoa's one usable node was busy until 2 Dec.

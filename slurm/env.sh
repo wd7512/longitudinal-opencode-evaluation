@@ -2,8 +2,11 @@
 # Fixed settings shared by every job in this folder. Change them only in a commit, and record
 # the reason in docs/how-to/how-to-run-on-isambard.md. Sourced by the .sbatch scripts.
 
-# Host: Isambard 3 MACS, AMD EPYC Milan (x86_64), whole node.
+# Host: Isambard 3 MACS, AMD EPYC Milan (x86_64), 128 of a node's 256 CPUs and 240 GB.
+# milan refuses whole-node jobs; these must match the #SBATCH lines in every job.
 LOE_PARTITION=milan
+LOE_CPUS=128
+LOE_MEM_MB=245760
 LOE_ARCH=x86_64
 
 # Tools. uv is the pre-staged static build; its tarball sha256 is checked before use.
@@ -31,12 +34,15 @@ loe_preflight() {
     local fail=0
     [ "$(uname -m)" = "$LOE_ARCH" ] || { echo "refusing: arch $(uname -m) != $LOE_ARCH"; fail=1; }
     [ "${SLURM_JOB_PARTITION:-}" = "$LOE_PARTITION" ] || { echo "refusing: partition ${SLURM_JOB_PARTITION:-none} != $LOE_PARTITION"; fail=1; }
+    [ "${SLURM_CPUS_PER_TASK:-}" = "$LOE_CPUS" ] || { echo "refusing: cpus ${SLURM_CPUS_PER_TASK:-none} != $LOE_CPUS"; fail=1; }
+    [ "${SLURM_MEM_PER_NODE:-}" = "$LOE_MEM_MB" ] || { echo "refusing: mem ${SLURM_MEM_PER_NODE:-none} != $LOE_MEM_MB"; fail=1; }
     [ -z "$(git -C "$LOE_REPO" status --porcelain)" ] || { echo "refusing: $LOE_REPO has uncommitted changes"; fail=1; }
     [ "$(sha256sum "$LOE_UV_TARBALL" | cut -d' ' -f1)" = "$LOE_UV_SHA256" ] || { echo "refusing: uv tarball checksum"; fail=1; }
     [ "$("$LOE_UV_DIR/uv" --version | cut -d' ' -f1-2)" = "$LOE_UV_VERSION" ] || { echo "refusing: uv version"; fail=1; }
     [ "$fail" = 0 ] || return 1
     printf 'study_commit=%s\n' "$(git -C "$LOE_REPO" rev-parse HEAD)"
-    printf 'node=%s partition=%s arch=%s\n' "$(hostname)" "$SLURM_JOB_PARTITION" "$(uname -m)"
+    printf 'node=%s partition=%s arch=%s cpus=%s mem_mb=%s cpu_model=%s\n' "$(hostname)" "$SLURM_JOB_PARTITION" "$(uname -m)" \
+        "$SLURM_CPUS_PER_TASK" "$SLURM_MEM_PER_NODE" "$(lscpu | sed -n 's/^Model name: *//p' | tr ' ' _)"
     printf 'uv=%s docker=%s compose=%s engine=%s storage=%s\n' "$LOE_UV_VERSION" \
         "$HRR_DOCKER_VERSION" "$HRR_COMPOSE_VERSION" "$HRR_ENGINE" "$HRR_STORAGE_DRIVER"
 }
