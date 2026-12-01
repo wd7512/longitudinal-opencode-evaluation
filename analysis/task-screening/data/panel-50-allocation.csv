@@ -1,9 +1,9 @@
 domain,measured,catalog,total
 repo-swe,9,4,13
-scientific-computing,0,9,9
-terminal-systems,8,1,9
+scientific-computing,1,8,9
+terminal-systems,9,0,9
 data-sql,0,5,5
-ml-engineering,0,5,5
+ml-engineering,1,4,5
 numerical-optimization,0,5,5
 algorithms,0,2,2
 security,0,2,2

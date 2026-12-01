@@ -2,12 +2,12 @@
 
 ## Executive summary
 
-This is the first concrete panel proposal for the longitudinal OpenCode study. It expands the protocol's 20-task default to <b>50 tasks</b>, ordered by evidence quality: 13 tasks with measured multi-harness variance, 33 audited cross-benchmark tasks with a documented prior, and 4 ceiling/floor anchors. The panel spans 22 benchmark families and 8 capability domains.
+This is the first concrete panel proposal for the longitudinal OpenCode study. It expands the protocol's 20-task default to <b>50 tasks</b>, ordered by evidence quality: 16 tasks with measured multi-harness variance, 30 audited cross-benchmark tasks with a documented prior, and 4 ceiling/floor anchors. The panel spans 21 benchmark families and 8 capability domains.
 
-- <b>Empirical core.</b> The Harness Leaderboard v0.1.12 gives per-task results for DeepSeek V4.1 Flash across 14 harnesses on Terminal-Bench 2.1 and DeepSWE. It supplies the only measured harness-variance signal in this study; the top 13 are ranked on it.
-- <b>Breadth.</b> Harbor-Index 1.4 contributes 80 audited, Harbor-native tasks. After applying the study's coding-agent definition, 51 are code/files/execution tasks; 33 are selected here across repo-level SWE, science, ML, numerical optimisation, data/SQL, security and algorithms.
-- <b>Coverage.</b> 13 measured discriminators + 33 provisional + 4 anchors (17 measured tasks including the anchors). Repo-level SWE and terminal/systems carry the measured evidence; the other six domains are deliberately provisional until the Stage 1 calibration run.
-- <b>Ordering.</b> Ranks 1–13 are measured discriminators, 14–46 are provisional coverage, 47–50 are sanity anchors. The three tiers are not statistically interchangeable and are labelled in every table.
+- <b>Empirical core.</b> The Harness Leaderboard v0.1.12 gives per-task results for DeepSeek V4.1 Flash across 14 harnesses on Terminal-Bench 2.1 and DeepSWE. It supplies the only measured harness-variance signal in this study; the top 16 are ranked on it.
+- <b>Breadth.</b> Harbor-Index 1.4 contributes 80 audited, Harbor-native tasks. After applying the study's coding-agent definition, 51 are code/files/execution tasks; 31 are selected here (30 provisional plus 1 promoted with measured TB2.1 lineage) across repo-level SWE, science, ML, numerical optimisation, data/SQL, security and algorithms.
+- <b>Coverage.</b> 16 measured discriminators + 30 provisional + 4 anchors (20 measured tasks including the anchors). Repo-level SWE and terminal/systems carry the measured evidence; the other six domains are deliberately provisional until the Stage 1 calibration run.
+- <b>Ordering.</b> Ranks 1–16 are measured discriminators, 17–46 are provisional coverage, 47–50 are sanity anchors. The three tiers are not statistically interchangeable and are labelled in every table.
 - <b>Power.</b> 50 tasks × 5 repetitions gives an illustrative fixed-panel SE of ~4.5 pp, versus ~7.1 pp for the 20-task default; the approximate 80% minimum detectable difference falls from ~20 pp to ~12.5 pp.
 
 ## Why 50 tasks
@@ -24,14 +24,14 @@ The 20-task default was sized for a feasibility pilot. A 50-task panel costs 2.5
 
 *SE = sqrt(2·p(1−p)/(T·R)); MDE ≈ 2.8·SE. These are planning figures, not guarantees.*
 
-At the measured token rates, one attempt over the 50 tasks is ≈132M tokens (17 measured tasks contribute 66M; the 33 provisional tasks are provisioned at 2M each). A 4-release × 5-repetition campaign is therefore ≈2.65B tokens, or ≈3.4B at the high-effort multiplier. The measured tasks dominate because DeepSWE trials are ~10M tokens each. This is a planning estimate; the Stage 1 pilot must replace it with measured Go-plan spend and quota throughput.
+At the measured token rates, one attempt over the 50 tasks is ≈129M tokens (20 measured tasks contribute 69M; the 30 provisional tasks are provisioned at 2M each). A 4-release × 5-repetition campaign is therefore ≈2.58B tokens, or ≈3.35B at the high-effort multiplier. The measured tasks dominate because DeepSWE trials are ~10M tokens each. This is a planning estimate; the Stage 1 pilot must replace it with measured Go-plan spend and quota throughput.
 
 ## The 50-task panel
 
 ![Panel ranking](../charts/01_panel_ranking.png)
 *Each bar is a task. Blue = measured cross-harness evidence; orange = audited benchmark task with a documented prior; grey = sanity anchor.*
 
-### Tier 1 — measured discriminators (ranks 1–13)
+### Tier 1 — measured discriminators (ranks 1–16)
 
 These tasks have trial-level DeepSeek V4.1 Flash results across the 14 harnesses. The priority is the measured suitability score; `sd` is the noise-adjusted between-harness standard deviation, and `p` is the pooled pass rate over 84 trials.
 
@@ -49,11 +49,14 @@ These tasks have trial-level DeepSeek V4.1 Flash results across the 14 harnesses
 | 8 | <span class='badge m'>measured</span> | <code>sqlite-utils-safe-import-checkpoints</code> | deep-swe | repo-swe | 87.5 | 65% | 0.26 |
 | 9 | <span class='badge m'>measured</span> | <code>httpx-streaming-json-iteration</code> | deep-swe | repo-swe | 87.0 | 57% | 0.19 |
 | 10 | <span class='badge m'>measured</span> | <code>superjson-error-stack-serialization</code> | deep-swe | repo-swe | 86.8 | 35% | 0.14 |
-| 11 | <span class='badge m'>measured</span> | <code>bandit-incremental-cache-control</code> | deep-swe | repo-swe | 84.9 | 73% | 0.14 |
-| 12 | <span class='badge m'>measured</span> | <code>aiomonitor-task-snapshots-diff</code> | deep-swe | repo-swe | 82.9 | 71% | 0.14 |
-| 13 | <span class='badge m'>measured</span> | <code>awilix-async-container-initialization</code> | deep-swe | repo-swe | 82.9 | 57% | 0.13 |
+| 11 | <span class='badge m'>measured</span> | <code>build-pov-ray</code> | terminal-bench | terminal-systems | 86.4 | 87% | 0.21 |
+| 12 | <span class='badge m'>measured</span> | <code>torch-tensor-parallelism</code> | terminal-bench | ml-engineering | 84.9 | 85% | 0.14 |
+| 13 | <span class='badge m'>measured</span> | <code>bandit-incremental-cache-control</code> | deep-swe | repo-swe | 84.9 | 73% | 0.14 |
+| 14 | <span class='badge m'>measured</span> | <code>aiomonitor-task-snapshots-diff</code> | deep-swe | repo-swe | 82.9 | 71% | 0.14 |
+| 15 | <span class='badge m'>measured</span> | <code>awilix-async-container-initialization</code> | deep-swe | repo-swe | 82.9 | 57% | 0.13 |
+| 16 | <span class='badge m'>measured</span> | <code>tb-dna-insert</code> | terminal-bench | scientific-computing | 75.5 | 51% | 0.13 |
 
-### Tier 2 — provisional coverage (ranks 14–46)
+### Tier 2 — provisional coverage (ranks 17–46)
 
 These are audited Harbor-Index tasks with no DeepSeek/harness measurement yet. Priority is a transparent prior: 65% domain harness-sensitivity, 25% intrinsic difficulty (all tasks passed Harbor-Index's ≤33% filter), 10% benchmark scarcity. Ties prefer the more widely used benchmark family. They are the calibration targets for Stage 1, not confirmed discriminators.
 
@@ -61,27 +64,24 @@ These are audited Harbor-Index tasks with no DeepSeek/harness measurement yet. P
 
 | # | Evidence | Task | Benchmark | Domain | Priority | p | sd |
 | ---: | :--- | :--- | :--- | :--- | ---: | ---: | ---: |
-| 14 | <span class='badge p'>provisional</span> | <code>swebenchverified-fix-django-mti-parent-link</code> | swebench-verified | repo-swe | 86.0 | — | — |
-| 15 | <span class='badge p'>provisional</span> | <code>swebenchpro-fix-teleport-k8s-session-path</code> | swebench-pro | repo-swe | 86.0 | — | — |
-| 16 | <span class='badge p'>provisional</span> | <code>dacode-predict-essay-scores</code> | da-code | data-sql | 86.0 | — | — |
-| 17 | <span class='badge p'>provisional</span> | <code>skillsbench-ocr-receipts-to-excel</code> | skillsbench | data-sql | 86.0 | — | — |
-| 18 | <span class='badge p'>provisional</span> | <code>swtbenchverified-test-runserver-zero-address</code> | swt-bench | repo-swe | 86.0 | — | — |
-| 19 | <span class='badge p'>provisional</span> | <code>swesmith-fix-oauth1-header-params</code> | swe-smith | repo-swe | 86.0 | — | — |
-| 20 | <span class='badge p'>provisional</span> | <code>codepde-solve-navier-stokes-1d</code> | codepde | scientific-computing | 82.8 | — | — |
-| 21 | <span class='badge p'>provisional</span> | <code>replicationbench-find-galactic-vz-peaks</code> | replicationbench | scientific-computing | 82.8 | — | — |
-| 22 | <span class='badge p'>provisional</span> | <code>sldbench-discover-vocab-scaling-law</code> | sldbench | scientific-computing | 82.8 | — | — |
-| 23 | <span class='badge p'>provisional</span> | <code>build-word2vec-pipeline</code> | build-word2vec | ml-engineering | 82.8 | — | — |
-| 24 | <span class='badge p'>provisional</span> | <code>tb-dna-insert</code> | terminal-bench-science | scientific-computing | 82.8 | — | — |
-| 25 | <span class='badge p'>provisional</span> | <code>tb-make-doom-for-mips</code> | terminal-bench | terminal-systems | 82.6 | — | — |
-| 26 | <span class='badge p'>provisional</span> | <code>spider2-dbt-airport-arrivals</code> | spider2-dbt | data-sql | 81.0 | — | — |
-| 27 | <span class='badge p'>provisional</span> | <code>spider2-dbt-twilio-messaging</code> | spider2-dbt | data-sql | 81.0 | — | — |
-| 28 | <span class='badge p'>provisional</span> | <code>featurebench-add-feature-xarray-backend-chunks</code> | featurebench | data-sql | 78.5 | — | — |
-| 29 | <span class='badge p'>provisional</span> | <code>bix-cpg-density-jackdaw</code> | bixbench | scientific-computing | 77.8 | — | — |
-| 30 | <span class='badge p'>provisional</span> | <code>bix-diff-expr-mirna</code> | bixbench | scientific-computing | 77.8 | — | — |
-| 31 | <span class='badge p'>provisional</span> | <code>scicode-dna-binding-site-scanner</code> | scicode | scientific-computing | 76.1 | — | — |
-| 32 | <span class='badge p'>provisional</span> | <code>scicode-gaussian-beam-through-lens</code> | scicode | scientific-computing | 76.1 | — | — |
-| 33 | <span class='badge p'>provisional</span> | <code>scicode-tetrahedron-dos-integral</code> | scicode | scientific-computing | 76.1 | — | — |
-| 34 | <span class='badge p'>provisional</span> | <code>tb-train-fasttext</code> | terminal-bench | ml-engineering | 76.1 | — | — |
+| 17 | <span class='badge p'>provisional</span> | <code>swebenchverified-fix-django-mti-parent-link</code> | swebench-verified | repo-swe | 86.0 | — | — |
+| 18 | <span class='badge p'>provisional</span> | <code>swebenchpro-fix-teleport-k8s-session-path</code> | swebench-pro | repo-swe | 86.0 | — | — |
+| 19 | <span class='badge p'>provisional</span> | <code>dacode-predict-essay-scores</code> | da-code | data-sql | 86.0 | — | — |
+| 20 | <span class='badge p'>provisional</span> | <code>skillsbench-ocr-receipts-to-excel</code> | skillsbench | data-sql | 86.0 | — | — |
+| 21 | <span class='badge p'>provisional</span> | <code>swtbenchverified-test-runserver-zero-address</code> | swt-bench | repo-swe | 86.0 | — | — |
+| 22 | <span class='badge p'>provisional</span> | <code>swesmith-fix-oauth1-header-params</code> | swe-smith | repo-swe | 86.0 | — | — |
+| 23 | <span class='badge p'>provisional</span> | <code>codepde-solve-navier-stokes-1d</code> | codepde | scientific-computing | 82.8 | — | — |
+| 24 | <span class='badge p'>provisional</span> | <code>replicationbench-find-galactic-vz-peaks</code> | replicationbench | scientific-computing | 82.8 | — | — |
+| 25 | <span class='badge p'>provisional</span> | <code>sldbench-discover-vocab-scaling-law</code> | sldbench | scientific-computing | 82.8 | — | — |
+| 26 | <span class='badge p'>provisional</span> | <code>build-word2vec-pipeline</code> | build-word2vec | ml-engineering | 82.8 | — | — |
+| 27 | <span class='badge p'>provisional</span> | <code>spider2-dbt-airport-arrivals</code> | spider2-dbt | data-sql | 81.0 | — | — |
+| 28 | <span class='badge p'>provisional</span> | <code>spider2-dbt-twilio-messaging</code> | spider2-dbt | data-sql | 81.0 | — | — |
+| 29 | <span class='badge p'>provisional</span> | <code>featurebench-add-feature-xarray-backend-chunks</code> | featurebench | data-sql | 78.5 | — | — |
+| 30 | <span class='badge p'>provisional</span> | <code>bix-cpg-density-jackdaw</code> | bixbench | scientific-computing | 77.8 | — | — |
+| 31 | <span class='badge p'>provisional</span> | <code>bix-diff-expr-mirna</code> | bixbench | scientific-computing | 77.8 | — | — |
+| 32 | <span class='badge p'>provisional</span> | <code>scicode-dna-binding-site-scanner</code> | scicode | scientific-computing | 76.1 | — | — |
+| 33 | <span class='badge p'>provisional</span> | <code>scicode-gaussian-beam-through-lens</code> | scicode | scientific-computing | 76.1 | — | — |
+| 34 | <span class='badge p'>provisional</span> | <code>scicode-tetrahedron-dos-integral</code> | scicode | scientific-computing | 76.1 | — | — |
 | 35 | <span class='badge p'>provisional</span> | <code>featurebench-add-feature-lightning-hooks</code> | featurebench | ml-engineering | 75.2 | — | — |
 | 36 | <span class='badge p'>provisional</span> | <code>featurebench-add-feature-mlflow-bedrock-autolog</code> | featurebench | ml-engineering | 75.2 | — | — |
 | 37 | <span class='badge p'>provisional</span> | <code>featurebench-add-feature-mlflow-unity-catalog</code> | featurebench | ml-engineering | 75.2 | — | — |
@@ -121,10 +121,10 @@ Anchors are deliberately outside the informative difficulty band. A ceiling anch
 | domain | measured | catalog | total |
 | :--- | ---: | ---: | ---: |
 | repo-swe | 9 | 4 | 13 |
-| scientific-computing | 0 | 9 | 9 |
-| terminal-systems | 8 | 1 | 9 |
+| scientific-computing | 1 | 8 | 9 |
+| terminal-systems | 9 | 0 | 9 |
 | data-sql | 0 | 5 | 5 |
-| ml-engineering | 0 | 5 | 5 |
+| ml-engineering | 1 | 4 | 5 |
 | numerical-optimization | 0 | 5 | 5 |
 | algorithms | 0 | 2 | 2 |
 | security | 0 | 2 | 2 |
@@ -147,7 +147,7 @@ The measured core deliberately includes tasks that are easy on average but still
 
 Only Terminal-Bench 2.1 and DeepSWE have public, per-task, multi-harness results for DeepSeek V4.1 Flash. For every other family, published difficulty is not harness sensitivity: a task can be hard for every harness (no signal) or easy for every harness (no signal). The provisional tier is therefore a set of <i>calibration candidates</i>, not a claim about which tasks will discriminate.
 
-- <b>Step 1 — oracle and do-nothing.</b> Run <code>hrr check-machine --with-do-nothing</code> on all 33 provisional tasks. Reject environment failures, answer leakage and nondeterministic verifiers.
+- <b>Step 1 — oracle and do-nothing.</b> Run <code>hrr check-machine --with-do-nothing</code> on all 30 provisional tasks. Reject environment failures, answer leakage and nondeterministic verifiers.
 - <b>Step 2 — 3-arm pilot.</b> Run OpenCode 2.4.3, Codex 0.162.1 and mini-swe-agent 2.4.6, 3 attempts each, on the 50 tasks plus a 10-task reserve. Use the same model route and high effort.
 - <b>Step 3 — replace.</b> Drop tasks with pilot p<0.10 or p>0.90, infra exclusion >10%, or flip rate >60%. Replace from the reserve, matched on domain and difficulty.
 - <b>Step 4 — re-rank.</b> Recompute the measured between-harness SD on the surviving 50 and promote the strongest provisional tasks into Tier 1. Freeze the final panel only after this pass.
@@ -157,7 +157,7 @@ The panel is deliberately overweighted toward measured tasks in terminal and rep
 
 ## Registry coverage and gaps
 
-The supplied 50-benchmark registry contains 31 Harbor-integrated (H) and 19 integration-required (A) families. The panel represents 16 of them directly, plus 6 audited Harbor-Index families that fill security, algorithms, quantum and ML-pipeline gaps. The remaining families are expansion candidates, not omissions by accident.
+The supplied 50-benchmark registry contains 31 Harbor-integrated (H) and 19 integration-required (A) families. The panel represents 15 of them directly, plus 6 audited Harbor-Index families that fill security, algorithms, quantum and ML-pipeline gaps. The remaining families are expansion candidates, not omissions by accident.
 
 ![Registry coverage](../charts/06_registry_coverage.png)
 *The 50-benchmark registry by category and integration status. The panel draws the H families first.*
@@ -166,9 +166,9 @@ The supplied 50-benchmark registry contains 31 Harbor-integrated (H) and 19 inte
 
 | Area | Represented in panel | Gap / next candidate |
 | :--- | :--- | :--- |
-| Terminal & systems | Terminal-Bench 2.1, Terminal-Bench Science | CompileBench, ProgramBench, Android Bench |
+| Terminal & systems | Terminal-Bench 2.1 | Terminal-Bench Science, CompileBench, ProgramBench, Android Bench |
 | Repo-level SWE | DeepSWE, SWE-bench Verified, SWE-bench Pro, SWE-smith, SWT-Bench, FeatureBench | SWE-bench Multilingual, Multi-SWE-bench, SWE-Lancer, DevEval |
-| Science & ML | SciCode, BixBench, CodePDE, ReplicationBench, SLDBench, FeatureBench ML, build-word2vec | TB-Science (more), ScienceAgentBench Cat A, MLGym-Bench, ResearchCodeBench |
+| Science & ML | SciCode, BixBench, CodePDE, ReplicationBench, SLDBench, FeatureBench ML, build-word2vec | Terminal-Bench Science, ScienceAgentBench Cat A, MLGym-Bench, ResearchCodeBench |
 | Numerical optimisation | AlgoTune, GSO | KernelBench (GPU; out of scope) |
 | Data & SQL | Spider 2.0-DBT, DA-Code, SkillsBench (OCR) | ADE-Bench, SpreadsheetBench Verified, BIRD-SQL |
 | Security | CyberGym | CyberSecEval (no Harbor adapter) |
@@ -189,7 +189,7 @@ The supplied 50-benchmark registry contains 31 Harbor-integrated (H) and 19 inte
 
 ## Limitations
 
-- Only 2 of 22 benchmark families have measured harness variance for this model. The measured tier is strong evidence; the provisional tier is a prior, not a measurement.
+- Only 2 of 21 benchmark families have measured harness variance for this model. The measured tier is strong evidence; the provisional tier is a prior, not a measurement.
 - The measured export is cross-sectional (one build per harness). It screens tasks but does not estimate OpenCode release effects.
 - Harbor-Index tasks were curated for frontier models (≤33% pass). Some may be at or below the DeepSeek V4.1 Flash floor; the Stage 1 pilot must drop floor tasks.
 - AlgoTune and GSO score speedups, which are host-sensitive. Pin the host and declare a binary threshold before the campaign.

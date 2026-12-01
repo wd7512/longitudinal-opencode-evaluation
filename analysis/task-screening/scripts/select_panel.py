@@ -38,7 +38,10 @@ TERMINAL_MEASURED = [
     "nginx-request-logging", "count-dataset-tokens", "large-scale-text-editing",
 ]
 TERMINAL_SANITY = ["log-summary-date-ranges", "fix-ocaml-gc"]
-TERMINAL_CATALOG = ["tb-make-doom-for-mips"]
+# make-doom-for-mips is a measured floor task (p=0). Replaced with build-pov-ray,
+# its closest measured build/compile relative (p=86.9%, adj. SD 0.214).
+TERMINAL_CATALOG = []
+MEASURED_EXTRA = ["build-pov-ray", "torch-tensor-parallelism"]
 
 REPO_MEASURED = [
     "etree-xml-diff-patch", "sqlite-utils-safe-import-checkpoints",
@@ -70,8 +73,9 @@ ML_CATALOG = [
     "featurebench-add-feature-mlflow-bedrock-autolog",
     "featurebench-add-feature-mlflow-unity-catalog",
     "build-word2vec-pipeline",
-    "tb-train-fasttext",
 ]
+# tb-train-fasttext is a measured floor task (p=1.2%). Replaced with
+# torch-tensor-parallelism, a measured ML/parallelism task (p=84.5%).
 NUMERICAL_CATALOG = [
     "algotune-optimize-lti-sim",
     "algotune-optimize-matrix-sqrt",
@@ -157,6 +161,14 @@ def flat_catalog():
 CATALOG = flat_catalog()
 BENCH_COUNTS = pd.Series([b for _, b in CATALOG.values()]).value_counts().to_dict()
 
+# Harbor-Index IDs that are the same Terminal-Bench task as a measured row.
+# The catalog uses a `tb-` prefix; the Harness Leaderboard uses the bare name.
+MEASURED_EQUIVALENT = {
+    "tb-dna-insert": "dna-insert",
+    "tb-make-doom-for-mips": "make-doom-for-mips",
+    "tb-train-fasttext": "train-fasttext",
+}
+
 # Tie-break only: prefer the most widely used / most comparable family when
 # two catalog tasks have the same prior. Does not change the prior itself.
 BENCH_PRIOR = {
@@ -194,14 +206,14 @@ def main():
     })
     measured["priority"] = 100 * measured.suitability_score
     measured["category"] = ""
+    measured["lineage"] = ""
     for c in ["cpus", "memory_mb", "agent_timeout_s", "verifier_timeout_s", "instruction_chars"]:
         measured[c] = np.nan
 
     # Catalog: coding-relevant only, prior priority.
     catalog = catalog[catalog.coding_relevant].copy()
-    # TB-Science is a distinct registry family even though the catalog prefix is tb-.
-    catalog.loc[catalog.task_id == "tb-dna-insert", "benchmark"] = "terminal-bench-science"
     catalog["evidence"] = "catalog"
+    catalog["lineage"] = ""
     catalog["priority"] = catalog.apply(catalog_priority, axis=1)
     catalog["pass_rate"] = np.nan
     catalog["harness_sd_adj"] = np.nan
@@ -215,16 +227,39 @@ def main():
             "pass_rate", "harness_sd_adj", "flip_rate", "infra_rate",
             "tokens_median", "cost_median", "suitability_score",
             "cpus", "memory_mb", "agent_timeout_s", "verifier_timeout_s",
-            "instruction_chars"]
+            "instruction_chars", "lineage"]
     pool = pd.concat([measured[keep], catalog[keep]], ignore_index=True)
+
+    # Capability override: this is an ML/parallelism task even though the
+    # Terminal-Bench export groups every TB task under terminal-systems.
+    pool.loc[pool.task_id == "torch-tensor-parallelism", "domain"] = "ml-engineering"
+
+    # Merge the measured Terminal-Bench row into its Harbor-Index ID.
+    meas_by_task = measured.set_index("task")
+    for cid, mid in MEASURED_EQUIVALENT.items():
+        if mid not in meas_by_task.index:
+            continue
+        m = meas_by_task.loc[mid]
+        mask = pool.task_id == cid
+        if not mask.any():
+            continue
+        for col in ["pass_rate", "harness_sd_adj", "flip_rate", "infra_rate",
+                    "tokens_median", "cost_median", "suitability_score"]:
+            pool.loc[mask, col] = m[col]
+        pool.loc[mask, "evidence"] = "measured"
+        pool.loc[mask, "priority"] = 100 * m["suitability_score"]
+        pool.loc[mask, "benchmark"] = "terminal-bench"
+        pool.loc[mask, "lineage"] = f"measured TB2.1 task '{mid}'"
 
     # Mark the selected panel.
     selected = {}
-    for tid in TERMINAL_MEASURED + TERMINAL_SANITY + REPO_MEASURED + REPO_SANITY:
+    for tid in TERMINAL_MEASURED + TERMINAL_SANITY + REPO_MEASURED + REPO_SANITY + MEASURED_EXTRA:
         selected[tid] = "sanity" if tid in TERMINAL_SANITY + REPO_SANITY else "discriminator"
     for tid in TERMINAL_CATALOG + REPO_CATALOG + SCIENCE_CATALOG + ML_CATALOG \
             + NUMERICAL_CATALOG + DATA_CATALOG + SECURITY_CATALOG + ALGORITHMS_CATALOG:
         selected[tid] = "coverage"
+    # dna-insert is in SCIENCE_CATALOG but has a measured TB2.1 baseline.
+    selected["tb-dna-insert"] = "discriminator"
 
     missing = sorted(set(selected) - set(pool.task_id))
     if missing:
@@ -249,7 +284,7 @@ def main():
     cols = ["rank", "task_id", "benchmark", "domain", "evidence", "tier", "panel_role",
             "priority", "pass_rate", "harness_sd_adj", "flip_rate", "infra_rate",
             "tokens_median", "cost_median", "category", "cpus", "memory_mb",
-            "agent_timeout_s", "verifier_timeout_s", "instruction_chars", "rationale"]
+            "agent_timeout_s", "verifier_timeout_s", "instruction_chars", "lineage", "rationale"]
     panel[cols].to_csv(f"{DATA}/panel-50.csv", index=False)
     pool.sort_values("priority", ascending=False).to_csv(f"{DATA}/candidate_pool.csv", index=False)
 
@@ -288,9 +323,10 @@ def rationale(row):
         return (f"{kind} sanity anchor (p={100*row.pass_rate:.0f}%); detects "
                 "regressions or capability collapse; not a discrimination signal.")
     if row.evidence == "measured":
+        suffix = f" Lineage: {row.lineage}." if str(row.lineage or "").strip() else ""
         return (f"Measured top discriminator: between-harness SD "
                 f"{row.harness_sd_adj:.2f}, p={100*row.pass_rate:.0f}%, "
-                f"flakiness {100*row.flip_rate:.0f}%.")
+                f"flakiness {100*row.flip_rate:.0f}%.{suffix}")
     return (f"Harbor-Index audited task; fills {row.domain} / {row.benchmark} "
             f"coverage; prior priority {row.priority:.1f}.")
 

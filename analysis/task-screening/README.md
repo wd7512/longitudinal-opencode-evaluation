@@ -16,19 +16,20 @@ default until this panel is reviewed, calibrated and frozen.
 
 | Tier | Tasks | What it is |
 |---|---:|---|
-| 1 — measured | 13 | Terminal-Bench 2.1 / DeepSWE tasks with trial-level DeepSeek V4.1 Flash results across 14 harnesses. Ranked on measured between-harness variance. |
-| 2 — provisional | 33 | Audited Harbor-Index 1.4 tasks across 21 benchmark families. No harness-variance measurement yet; ranked on a documented prior. |
+| 1 — measured | 16 | Terminal-Bench 2.1 / DeepSWE tasks with trial-level DeepSeek V4.1 Flash results across 14 harnesses. Ranked on measured between-harness variance. |
+| 2 — provisional | 30 | Audited Harbor-Index 1.4 tasks across the cross-benchmark catalog. No harness-variance measurement yet; ranked on a documented prior. |
 | 3 — sanity | 4 | Two ceiling and two floor anchors. Detect regressions or collapse; not discrimination signal. |
 
-The panel spans 8 capability domains and 22 benchmark families:
+The panel spans 8 capability domains and 21 benchmark families. Eleven are
+Terminal-Bench 2.1 tasks, all with measured baselines:
 
 | Domain | Tasks | Measured | Provisional | Sanity |
 |---|---:|---:|---:|---:|
 | repo-swe | 13 | 9 | 4 | 0 |
-| terminal-systems | 9 | 8 | 1 | 0 |
-| scientific-computing | 9 | 0 | 9 | 0 |
+| terminal-systems | 9 | 9 | 0 | 0 |
+| scientific-computing | 9 | 1 | 8 | 0 |
 | data-sql | 5 | 0 | 5 | 0 |
-| ml-engineering | 5 | 0 | 5 | 0 |
+| ml-engineering | 5 | 1 | 4 | 0 |
 | numerical-optimization | 5 | 0 | 5 | 0 |
 | security | 2 | 0 | 2 | 0 |
 | algorithms | 2 | 0 | 2 | 0 |
@@ -107,7 +108,7 @@ not confirmed discriminators.
 
 Before the panel is frozen:
 
-1. `hrr check-machine --with-do-nothing` on all 33 provisional tasks.
+1. `hrr check-machine --with-do-nothing` on all 30 provisional tasks.
 2. A 3-arm pilot (OpenCode 2.4.3, Codex 0.162.1, mini-swe-agent 2.4.6), 3
    attempts each, on the 50 plus a 10-task reserve.
 3. Drop tasks with pilot p<0.10 or p>0.90, infra exclusion >10%, or flip rate
@@ -139,7 +140,8 @@ The detailed step-by-step is in
 ## Caveats
 
 - Only Terminal-Bench 2.1 and DeepSWE have measured per-task harness variance
-  for DeepSeek V4.1 Flash. The other 20 benchmark families are provisional.
+  for DeepSeek V4.1 Flash. The provisional tier covers the remaining
+  benchmark families.
 - The measured export is cross-sectional (one build per harness); it screens
   tasks but does not estimate OpenCode release effects.
 - Harbor-Index tasks were curated for frontier models and may sit below the
