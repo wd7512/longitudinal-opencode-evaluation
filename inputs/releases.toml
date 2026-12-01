@@ -1,0 +1,32 @@
+# Initial OpenCode arms (spec §4.2): the oldest and newest minor line of each major
+# version, each at its latest patch. Resolved 2026-12-01 from github.com/anomalyco/opencode tags.
+# 1.x was published to npm as `opencode-ai`; 2.x as `@opencode/cli`. GitHub releases begin at v2.2.0,
+# but 2.0.x was a normal npm release (not a beta dist-tag). HRR builds every arm from its source commit.
+
+[[release]]
+role = "oldest-1x"
+tag = "v1.0.223"
+commit = "01237c5325f5c3eda142f459b22f902b5aa07d7c"
+date = "2026-01-01"
+npm = "opencode-ai@1.0.223"
+
+[[release]]
+role = "newest-1x"
+tag = "v1.19.6"
+commit = "f4e363c8295fa90a03dddc451882fffe8fbce357"
+date = "2026-11-17"
+npm = "opencode-ai@1.19.6"
+
+[[release]]
+role = "oldest-2x"
+tag = "v2.0.32"
+commit = "843a6c514e606b436a7fe713422ace0a93ad3d61"
+date = "2026-10-16"
+npm = "@opencode/cli@2.0.32"
+
+[[release]]
+role = "newest-2x"
+tag = "v2.4.3"
+commit = "4e517ca4987fd57daffef1b47dd16c31c165b114"
+date = "2026-11-29"
+npm = "@opencode/cli@2.4.3"
