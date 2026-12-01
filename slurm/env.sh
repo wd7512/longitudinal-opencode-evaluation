@@ -1,0 +1,42 @@
+# shellcheck shell=bash
+# Fixed settings shared by every job in this folder. Change them only in a commit, and record
+# the reason in docs/how-to/how-to-run-on-isambard.md. Sourced by the .sbatch scripts.
+
+# Host: Isambard 3 MACS, AMD EPYC Genoa (x86_64), whole node.
+LOE_PARTITION=genoa
+LOE_ARCH=x86_64
+
+# Tools. uv is the pre-staged static build; its tarball sha256 is checked before use.
+LOE_UV_DIR="$SCRATCHDIR/tools/uv-x86_64-unknown-linux-gnu"
+LOE_UV_TARBALL="$SCRATCHDIR/tools/uv-x86_64-unknown-linux-gnu.tar.gz"
+LOE_UV_SHA256=745765a3b6e360ad76743599ae5c42e9278c7edf8bbff9fc76d05bf2623a04dd
+LOE_UV_VERSION="uv 0.12.13"
+
+# Docker engine, as started by HRR's scripts/slurm/docker-engine.sh. No fallbacks:
+# a node that cannot provide exactly this engine fails the job instead of changing it.
+export HRR_ENGINE=rootless-docker
+export HRR_STORAGE_DRIVER=overlay2
+export HRR_DOCKER_VERSION=29.9.3
+export HRR_COMPOSE_VERSION=2.39.4
+
+# Persistent locations on Lustre scratch. Docker data and work folders stay on node-local /tmp.
+LOE_ROOT="$SCRATCHDIR/loe"
+LOE_REPO="$LOE_ROOT/repo"
+LOE_RECEIPTS="$LOE_ROOT/receipts"
+LOE_IMAGE_CACHE="$LOE_ROOT/image-cache"
+LOE_ENV_FILE="$SCRATCHDIR/.secrets/opencode-go.env"
+
+# Refuse to run unless everything above holds; then print the identity lines for summary.txt.
+loe_preflight() {
+    local fail=0
+    [ "$(uname -m)" = "$LOE_ARCH" ] || { echo "refusing: arch $(uname -m) != $LOE_ARCH"; fail=1; }
+    [ "${SLURM_JOB_PARTITION:-}" = "$LOE_PARTITION" ] || { echo "refusing: partition ${SLURM_JOB_PARTITION:-none} != $LOE_PARTITION"; fail=1; }
+    [ -z "$(git -C "$LOE_REPO" status --porcelain)" ] || { echo "refusing: $LOE_REPO has uncommitted changes"; fail=1; }
+    [ "$(sha256sum "$LOE_UV_TARBALL" | cut -d' ' -f1)" = "$LOE_UV_SHA256" ] || { echo "refusing: uv tarball checksum"; fail=1; }
+    [ "$("$LOE_UV_DIR/uv" --version | cut -d' ' -f1-2)" = "$LOE_UV_VERSION" ] || { echo "refusing: uv version"; fail=1; }
+    [ "$fail" = 0 ] || return 1
+    printf 'study_commit=%s\n' "$(git -C "$LOE_REPO" rev-parse HEAD)"
+    printf 'node=%s partition=%s arch=%s\n' "$(hostname)" "$SLURM_JOB_PARTITION" "$(uname -m)"
+    printf 'uv=%s docker=%s compose=%s engine=%s storage=%s\n' "$LOE_UV_VERSION" \
+        "$HRR_DOCKER_VERSION" "$HRR_COMPOSE_VERSION" "$HRR_ENGINE" "$HRR_STORAGE_DRIVER"
+}

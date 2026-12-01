@@ -1,0 +1,69 @@
+# shellcheck shell=bash
+# Job prologue shared by the .sbatch scripts. Expects $job_kind. Sets $job_id, $receipt, $work,
+# $log, $hrr_commit and $hrr_src, starts nothing. Submit every job from $LOE_REPO.
+set -u
+umask 077
+job_id="${SLURM_JOB_ID:?run this under Slurm}"
+# shellcheck source=slurm/env.sh
+. "${SLURM_SUBMIT_DIR:?}/slurm/env.sh"
+if [ "$SLURM_SUBMIT_DIR" != "$LOE_REPO" ]; then
+    echo "refusing: submit from $LOE_REPO, not $SLURM_SUBMIT_DIR" >&2
+    exit 1
+fi
+receipt="$LOE_RECEIPTS/$job_kind-$job_id"
+work="/tmp/loe-$job_kind-$job_id"
+log="$receipt/engine.log"
+mkdir -p "$receipt" "$work/tmp" "$work/bin"
+export TMPDIR="$work/tmp" DOCKER_CONFIG="$work/docker-config"
+export PATH="$work/bin:$LOE_UV_DIR:$PATH"
+export UV_CACHE_DIR="$work/uv-cache" UV_TOOL_DIR="$work/uv-tools" UV_TOOL_BIN_DIR="$work/bin"
+export UV_PYTHON_PREFERENCE=only-managed
+
+{
+    printf 'job=%s kind=%s started=%s\n' "$job_id" "$job_kind" "$(date -Is)"
+    loe_preflight
+} >"$receipt/summary.txt" 2>&1 || { cat "$receipt/summary.txt" >&2; exit 1; }
+
+# HRR: inputs/hrr-ref.txt, or HRR_REF (a full 40-hex commit) only for release qualification.
+hrr_ref="${HRR_REF:-$(cat "$LOE_REPO/inputs/hrr-ref.txt")}"
+hrr_src="$work/hrr-src"
+git clone --quiet https://github.com/wd7512/harbor-research-runner "$hrr_src" \
+    && git -C "$hrr_src" checkout --quiet "$hrr_ref" || { echo "refusing: cannot check out HRR $hrr_ref" >&2; exit 1; }
+hrr_commit="$(git -C "$hrr_src" rev-parse HEAD)"
+printf 'hrr_ref=%s hrr_commit=%s\n' "$hrr_ref" "$hrr_commit" >>"$receipt/summary.txt"
+
+# shellcheck source=/dev/null
+. "$hrr_src/scripts/slurm/docker-engine.sh"
+# shellcheck source=/dev/null
+. "$hrr_src/scripts/slurm/registry.sh"
+
+loe_cleanup() {
+    stop_docker_engine
+    chmod -R u+w "$work" 2>/dev/null || true
+    rm -rf "$work"
+    printf 'finished=%s\n' "$(date -Is)" >>"$receipt/summary.txt"
+}
+
+loe_start_engine() {
+    if ! start_docker_engine; then
+        echo "engine=none" >>"$receipt/summary.txt"
+        return 1
+    fi
+    if [ "$engine_selected" != "$HRR_ENGINE" ] || [ "$engine_storage_driver" != "$HRR_STORAGE_DRIVER" ]; then
+        printf 'refusing: engine %s/%s, expected %s/%s\n' "$engine_selected" "$engine_storage_driver" \
+            "$HRR_ENGINE" "$HRR_STORAGE_DRIVER" >>"$receipt/summary.txt"
+        return 1
+    fi
+    printf 'engine=%s storage_driver=%s docker=%s\n' "$engine_selected" "$engine_storage_driver" \
+        "$(docker version --format '{{.Server.Version}}')" >>"$receipt/summary.txt"
+}
+
+# stage NAME CMD...: log to NAME.log, record NAME=exit code.
+stage() {
+    local name=$1 rc
+    shift
+    "$@" >"$receipt/$name.log" 2>&1
+    rc=$?
+    printf '%s=%s\n' "$name" "$rc" >>"$receipt/summary.txt"
+    return "$rc"
+}

@@ -1,0 +1,79 @@
+# How to run on Isambard
+
+Every job in this study runs the same way: from a clean checkout of this repository at a
+recorded commit, on the same kind of node, with the same tools, started by a script in
+`slurm/`. Nothing is typed by hand on the cluster except `git pull` and `sbatch`. A job that
+cannot meet the fixed setup refuses to start rather than adapting.
+
+## Fixed setup
+
+All values live in `slurm/env.sh`. Change them only in a commit, and add a line to the
+change log at the end of this page.
+
+| Item | Value | Why |
+| --- | --- | --- |
+| System | Isambard 3 MACS (`b36cb.macs3.isambard`) | x86_64 nodes; the task images are amd64. The main Isambard 3 `grace` partition is aarch64. |
+| Partition | `genoa`, `--exclusive`, one node | AMD EPYC Genoa, 128 cores, 386 GB. Used by the earlier HRR studies. |
+| uv | 0.12.13 static build at `$SCRATCHDIR/tools/`, tarball sha256 checked | Same Python resolver on every job. |
+| Python | uv-managed only (`UV_PYTHON_PREFERENCE=only-managed`) | Ignores the node's system Python. |
+| Docker | rootless 29.9.3, Compose 2.39.4, `overlay2` | Started by HRR's `scripts/slurm/docker-engine.sh`; no fallback to another engine or driver. |
+| HRR | the commit in `inputs/hrr-ref.txt` | `HRR_REF` overrides it only to qualify a new HRR commit (below). |
+| Arms | the four commits in `inputs/releases.toml` | |
+
+Docker data and job work folders are on node-local `/tmp` and deleted at job end.
+
+## Layout on scratch
+
+```
+$SCRATCHDIR/loe/
+  repo/          clone of this repository; never edited on the cluster
+  receipts/      one folder per job: summary.txt and a log per stage
+  image-cache/   docker save archives reused by later jobs
+$SCRATCHDIR/.secrets/opencode-go.env   OPENCODE_GO_API_KEY=..., mode 600, never copied
+```
+
+## One-time setup
+
+```sh
+ssh b36cb.macs3.isambard
+git clone https://github.com/wd7512/longitudinal-opencode-evaluation $SCRATCHDIR/loe/repo
+```
+
+## Every job
+
+1. Commit and push the change locally (inputs, scripts or this page).
+2. On the cluster:
+
+   ```sh
+   cd $SCRATCHDIR/loe/repo && git pull --ff-only && sbatch slurm/JOB.sbatch
+   ```
+
+3. Read `$SCRATCHDIR/loe/receipts/<kind>-<job>/summary.txt`. It records the study commit,
+   node, tool versions, HRR commit, engine and one `stage=exit code` line per step.
+
+`slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node or
+partition differs, the uv checksum or version differs, or the engine started with another
+driver.
+
+## Jobs
+
+| Script | Purpose | Key |
+| --- | --- | --- |
+| `slurm/hrr-dev-tests.sbatch` | Qualify an HRR commit on this host: `uv sync --locked`, the gate, all e2e tests | none |
+| `slurm/build-arms.sbatch` | `hrr build-harness --arch amd64` for every arm into `receipts/.../harness-manifest.toml`; fills the image cache | none |
+
+Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any run uses it.
+
+## Qualifying a new HRR release
+
+1. Run the tests at the candidate commit:
+   `HRR_REF=<40-hex commit> sbatch slurm/hrr-dev-tests.sbatch`. Require `overall=0`.
+2. Build the arms at the same commit with `HRR_REF` set the same way, and run the canaries
+   and machine check.
+3. When everything passes, tag the release in HRR from that exact commit, set
+   `inputs/hrr-ref.txt` to the tag, and commit. Later jobs use the tag, which resolves to the
+   tested commit (`hrr_commit` in each summary).
+
+## Change log
+
+- 2026-12-01: first version. genoa, uv 0.12.13, Docker 29.9.3, Compose 2.39.4, overlay2.
