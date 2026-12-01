@@ -2,8 +2,8 @@
 # Fixed settings shared by every job in this folder. Change them only in a commit, and record
 # the reason in docs/how-to/how-to-run-on-isambard.md. Sourced by the .sbatch scripts.
 
-# Host: Isambard 3 MACS, AMD EPYC Genoa (x86_64), whole node.
-LOE_PARTITION=genoa
+# Host: Isambard 3 MACS, AMD EPYC Milan (x86_64), whole node.
+LOE_PARTITION=milan
 LOE_ARCH=x86_64
 
 # Tools. uv is the pre-staged static build; its tarball sha256 is checked before use.

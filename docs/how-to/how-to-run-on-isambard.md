@@ -13,7 +13,7 @@ change log at the end of this page.
 | Item | Value | Why |
 | --- | --- | --- |
 | System | Isambard 3 MACS (`b36cb.macs3.isambard`) | x86_64 nodes; the task images are amd64. The main Isambard 3 `grace` partition is aarch64. |
-| Partition | `genoa`, `--exclusive`, one node | AMD EPYC Genoa, 128 cores, 386 GB. Used by the earlier HRR studies. |
+| Partition | `milan`, `--exclusive`, one node | AMD EPYC Milan, 256 cores, about 250 GB. 12 nodes, so jobs rarely wait. |
 | uv | 0.12.13 static build at `$SCRATCHDIR/tools/`, tarball sha256 checked | Same Python resolver on every job. |
 | Python | uv-managed only (`UV_PYTHON_PREFERENCE=only-managed`) | Ignores the node's system Python. |
 | Docker | rootless 29.9.3, Compose 2.39.4, `overlay2` | Started by HRR's `scripts/slurm/docker-engine.sh`; no fallback to another engine or driver. |
@@ -77,3 +77,4 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 ## Change log
 
 - 2026-12-01: first version. genoa, uv 0.12.13, Docker 29.9.3, Compose 2.39.4, overlay2.
+- 2026-12-01: partition genoa → milan before any job ran. genoa has 2 nodes, one drained and one busy.

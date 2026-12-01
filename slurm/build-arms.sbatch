@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=loe-build-arms
-#SBATCH --partition=genoa
+#SBATCH --partition=milan
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --exclusive
