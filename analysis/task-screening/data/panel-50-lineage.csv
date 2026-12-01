@@ -1,0 +1,4 @@
+catalog_task,measured_task,pass_rate,harness_sd_adj,suitability_score,tokens_median,action,replacement
+tb-dna-insert,dna-insert,0.5119047619047619,0.1260818640104544,0.755411909455635,1030625.5,promoted to measured,
+tb-make-doom-for-mips,make-doom-for-mips,0.0,0.0,0.2871445436199318,5781758.0,replaced,build-pov-ray
+tb-train-fasttext,train-fasttext,0.0119047619047619,0.0048600986959983,0.4022167487684729,1506895.5,replaced,torch-tensor-parallelism

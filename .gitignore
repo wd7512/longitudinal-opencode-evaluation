@@ -4,3 +4,7 @@ runs/
 .venv/
 __pycache__/
 .DS_Store
+
+# Task-screening raw sources (rebuild with analysis/task-screening/scripts/fetch_sources.py)
+.cache/
+.venv-analysis/
