@@ -1,0 +1,6 @@
+runs/
+**/hrr_outputs/runs/
+.env*
+.venv/
+__pycache__/
+.DS_Store
