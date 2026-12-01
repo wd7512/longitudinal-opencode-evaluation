@@ -375,8 +375,9 @@ def main():
             f"here ({n_prov} provisional plus {n_promoted} promoted with measured TB2.1 lineage) across repo-level "
             f"SWE, science, ML, numerical optimisation, data/SQL, security and algorithms.",
             f"<b>Coverage.</b> {n_disc} measured discriminators + {n_prov} provisional + {n_san} anchors "
-            f"({n_meas} measured tasks including the anchors). Repo-level SWE and terminal/systems carry the "
-            f"measured evidence; the other six domains are deliberately provisional until the Stage 1 calibration run.",
+            f"({n_meas} measured tasks including the anchors). Repo-level SWE and terminal/systems carry most of "
+            f"the measured evidence; science and ML have one measured task each, and data, numerical, security "
+            f"and algorithms are wholly provisional until the Stage 1 calibration run.",
             f"<b>Ordering.</b> Ranks {r_disc[0]}–{r_disc[1]} are measured discriminators, "
             f"{r_prov[0]}–{r_prov[1]} are provisional coverage, {r_san[0]}–{r_san[1]} are sanity anchors. "
             f"The three tiers are not statistically interchangeable and are labelled in every table.",
@@ -427,6 +428,9 @@ def main():
         H(2, "The 50-task panel"),
         IMG(f"{C}/01_panel_ranking.png", "Panel ranking",
             "Each bar is a task. Blue = measured cross-harness evidence; orange = audited benchmark task with a documented prior; grey = sanity anchor."),
+        P("<b>Reading the order.</b> Tier order is evidence-first: a measured task can rank above a provisional "
+          "task with a higher prior. The <code>priority</code> column is the within-tier score; compare tasks "
+          "inside a tier, not across tiers."),
         H(3, f"Tier 1 — measured discriminators (ranks {r_disc[0]}–{r_disc[1]})"),
         P("These tasks have trial-level DeepSeek V4.1 Flash results across the 14 harnesses. The priority is the "
           "measured suitability score; `sd` is the noise-adjusted between-harness standard deviation, and `p` is "
@@ -451,6 +455,9 @@ def main():
           "cross-compilation floor task and <code>torch-tensor-parallelism</code> (p=84.5%, adj. SD 0.137, "
           "suitability 0.849) for the model-training floor task. Both are measured TB 2.1 tasks; the old floor "
           "tasks remain in <code>candidate_pool.csv</code> with their measured baselines so the decision is auditable."),
+        P("The promoted baseline is a <b>TB 2.1 proxy</b>: the Harbor-Index task is the Terminal-Bench adaptation "
+          "at revision <code>d28711d0</code>, not a rerun in the exact Harbor-Index container. Treat it as strong "
+          "prior evidence, not an identical-environment measurement."),
         H(3, f"Tier 2 — provisional coverage (ranks {r_prov[0]}–{r_prov[1]})"),
         P("These are audited Harbor-Index tasks with no DeepSeek/harness measurement yet. Priority is a transparent "
           "prior: 65% domain harness-sensitivity, 25% intrinsic difficulty (all tasks passed Harbor-Index's ≤33% "
@@ -473,6 +480,9 @@ def main():
             "Left: tasks per domain, split by evidence tier. Right: tasks per benchmark family."),
         IMG(f"{C}/03_domain_benchmark_coverage.png", "Coverage matrix",
             "Benchmark × domain coverage. Every domain has at least two tasks; repo-level SWE and terminal/systems carry the measured evidence."),
+        P("Domain tags follow the benchmark stratum for measured Terminal-Bench tasks. "
+          "<code>dna-insert</code> is explicitly re-tagged to scientific-computing and "
+          "<code>torch-tensor-parallelism</code> to ML to preserve capability coverage."),
         TABLE("Allocation", list(alloc.columns),
               [[str(x) for x in row] for row in alloc.values.tolist()],
               align=["l"] + ["r"] * (len(alloc.columns) - 1),

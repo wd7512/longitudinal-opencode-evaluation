@@ -6,7 +6,7 @@ This is the first concrete panel proposal for the longitudinal OpenCode study. I
 
 - <b>Empirical core.</b> The Harness Leaderboard v0.1.12 gives per-task results for DeepSeek V4.1 Flash across 14 harnesses on Terminal-Bench 2.1 and DeepSWE. It supplies the only measured harness-variance signal in this study; the top 16 are ranked on it.
 - <b>Breadth.</b> Harbor-Index 1.4 contributes 80 audited, Harbor-native tasks. After applying the study's coding-agent definition, 51 are code/files/execution tasks; 31 are selected here (30 provisional plus 1 promoted with measured TB2.1 lineage) across repo-level SWE, science, ML, numerical optimisation, data/SQL, security and algorithms.
-- <b>Coverage.</b> 16 measured discriminators + 30 provisional + 4 anchors (20 measured tasks including the anchors). Repo-level SWE and terminal/systems carry the measured evidence; the other six domains are deliberately provisional until the Stage 1 calibration run.
+- <b>Coverage.</b> 16 measured discriminators + 30 provisional + 4 anchors (20 measured tasks including the anchors). Repo-level SWE and terminal/systems carry most of the measured evidence; science and ML have one measured task each, and data, numerical, security and algorithms are wholly provisional until the Stage 1 calibration run.
 - <b>Ordering.</b> Ranks 1–16 are measured discriminators, 17–46 are provisional coverage, 47–50 are sanity anchors. The three tiers are not statistically interchangeable and are labelled in every table.
 - <b>Power.</b> 50 tasks × 5 repetitions gives an illustrative fixed-panel SE of ~4.5 pp, versus ~7.1 pp for the 20-task default; the approximate 80% minimum detectable difference falls from ~20 pp to ~12.5 pp.
 
@@ -30,6 +30,8 @@ At the measured token rates, one attempt over the 50 tasks is ≈129M tokens (20
 
 ![Panel ranking](../charts/01_panel_ranking.png)
 *Each bar is a task. Blue = measured cross-harness evidence; orange = audited benchmark task with a documented prior; grey = sanity anchor.*
+
+<b>Reading the order.</b> Tier order is evidence-first: a measured task can rank above a provisional task with a higher prior. The <code>priority</code> column is the within-tier score; compare tasks inside a tier, not across tiers.
 
 ### Tier 1 — measured discriminators (ranks 1–16)
 
@@ -71,6 +73,8 @@ Because the measured export and Harbor-Index use different task-id conventions, 
 *Only the first row was promoted. The two floor tasks were replaced by their closest measured domain relatives.*
 
 The replacements are <code>build-pov-ray</code> (p=86.9%, adj. SD 0.214, suitability 0.864) for the cross-compilation floor task and <code>torch-tensor-parallelism</code> (p=84.5%, adj. SD 0.137, suitability 0.849) for the model-training floor task. Both are measured TB 2.1 tasks; the old floor tasks remain in <code>candidate_pool.csv</code> with their measured baselines so the decision is auditable.
+
+The promoted baseline is a <b>TB 2.1 proxy</b>: the Harbor-Index task is the Terminal-Bench adaptation at revision <code>d28711d0</code>, not a rerun in the exact Harbor-Index container. Treat it as strong prior evidence, not an identical-environment measurement.
 
 ### Tier 2 — provisional coverage (ranks 17–46)
 
@@ -131,6 +135,8 @@ Anchors are deliberately outside the informative difficulty band. A ceiling anch
 
 ![Coverage matrix](../charts/03_domain_benchmark_coverage.png)
 *Benchmark × domain coverage. Every domain has at least two tasks; repo-level SWE and terminal/systems carry the measured evidence.*
+
+Domain tags follow the benchmark stratum for measured Terminal-Bench tasks. <code>dna-insert</code> is explicitly re-tagged to scientific-computing and <code>torch-tensor-parallelism</code> to ML to preserve capability coverage.
 
 **Allocation**
 
