@@ -62,6 +62,14 @@ driver.
 | `slurm/hrr-dev-tests.sbatch` | Qualify an HRR commit on this host: `uv sync --locked`, the gate, all e2e tests | none |
 | `slurm/build-arms.sbatch` | `hrr build-harness --arch amd64` for every arm into `receipts/.../harness-manifest.toml`; fills the image cache | none |
 
+## Choosing a partition
+
+`HRR_REF=<commit> slurm/probe-partitions.sh` (on the login node, from the repo) tests every
+partition: whether Slurm accepts a whole-node job and when it would start, and a small job
+that records the CPU, memory and `/tmp`, then runs HRR's `probe-host.sbatch` with the pinned
+engine settings. Results are in `receipts/probe-<time>/`. Pick the partition from these and
+record it in `slurm/env.sh` and the change log.
+
 Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any run uses it.
 
 ## Qualifying a new HRR release
