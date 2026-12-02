@@ -1,0 +1,76 @@
+#!/bin/bash
+#SBATCH --job-name=loe-study
+#SBATCH --partition=milan
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=128
+#SBATCH --mem=240G
+#SBATCH --time=08:00:00
+#SBATCH --output=../receipts/slurm-%x-%j.out
+
+# Runs, or resumes, every block of one study, in block order, inside one allocation.
+#   LOE_STUDY=<name>  the study folder inputs/studies/<name>/ (study.toml, block-NN.yaml), committed
+#   LOE_STOP_MARGIN_MIN  minutes before the allocation ends to stop launching trials (default 30)
+# A block is one job file and one `hrr run`. State lives on scratch in $LOE_ROOT/runs/<study>/:
+# <block>.run-id while a block is resumable, <block>.done once hrr exits 0 or 3. Evidence bundles
+# go to $LOE_ROOT/evidence/<study>/<block>/. hrr exit 2 is either the deadline (submit again to
+# resume) or a quota halt (quota_exhausted in the proxy ledger): then the job stops, writes
+# quota_halt=1 and nothing is resumed or scored until the owner says so.
+# See docs/how-to/how-to-run-on-isambard.md.
+job_kind=study
+# shellcheck source=slurm/common.sh
+. "$SLURM_SUBMIT_DIR/slurm/common.sh"
+study="${LOE_STUDY:?set LOE_STUDY to a folder name under inputs/studies}"
+study_dir="$LOE_REPO/inputs/studies/$study"
+state="$LOE_ROOT/runs/$study"
+evidence="$LOE_ROOT/evidence/$study"
+margin_min="${LOE_STOP_MARGIN_MIN:-30}"
+mkdir -p "$state" "$evidence"
+printf 'study=%s margin_min=%s\n' "$study" "$margin_min" >>"$receipt/summary.txt"
+[ -f "$state/quota-halt" ] && { echo "refusing: $study halted on quota; see $state/quota-halt" >>"$receipt/summary.txt"; exit 1; }
+
+end_epoch="$(date -d "$(squeue -h -j "$job_id" -o %e)" +%s)"
+stop_epoch=$((end_epoch - margin_min * 60))
+[ "$stop_epoch" -gt "$(date +%s)" ] || { echo "refusing: allocation ends within the margin" >>"$receipt/summary.txt"; exit 1; }
+stop_at="$(date -d "@$stop_epoch" --iso-8601=seconds)"
+echo "stop_at=$stop_at" >>"$receipt/summary.txt"
+
+trap 'save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
+loe_start_engine || exit 1
+load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
+loe_install_hrr || exit 1
+loe_load_key || exit 1
+cd "$study_dir" || exit 1
+
+rc=0
+for job in block-*.yaml; do
+    block=${job%.yaml}
+    if [ -f "$state/$block.done" ]; then echo "$block=done" >>"$receipt/summary.txt"; continue; fi
+    if [ "$(date +%s)" -ge "$stop_epoch" ]; then echo "$block=not_started_deadline" >>"$receipt/summary.txt"; rc=2; break; fi
+    if [ -s "$state/$block.run-id" ]; then
+        run_id="$(cat "$state/$block.run-id")"
+        stage "$block" hrr run --resume "$run_id" --manifest "$LOE_REPO/inputs/harness-manifest.toml" \
+            --runs-dir "$state/runs" --evidence-dir "$evidence/$block" --stop-launching-at "$stop_at"
+        block_rc=$?
+    else
+        before="$(ls -1 "$state/runs" 2>/dev/null)"
+        stage "$block" hrr run "$job" --manifest "$LOE_REPO/inputs/harness-manifest.toml" \
+            --runs-dir "$state/runs" --evidence-dir "$evidence/$block" --stop-launching-at "$stop_at"
+        block_rc=$?
+        run_id="$(comm -13 <(printf '%s\n' "$before" | sort) <(ls -1 "$state/runs" 2>/dev/null | sort) | tail -1)"
+        [ -n "$run_id" ] && printf '%s\n' "$run_id" >"$state/$block.run-id"
+    fi
+    echo "$block-run-id=$run_id" >>"$receipt/summary.txt"
+    case "$block_rc" in
+        0|3) touch "$state/$block.done"; rm -f "$state/$block.run-id" ;;
+        2)
+            if grep -q '"quota_exhausted"' "$state/runs/$run_id/proxy-ledger.jsonl" 2>/dev/null; then
+                printf 'job=%s block=%s run=%s\n' "$job_id" "$block" "$run_id" >"$state/quota-halt"
+                echo "quota_halt=1" >>"$receipt/summary.txt"
+            fi
+            rc=2; break ;;
+        *) rc=1; break ;;
+    esac
+done
+echo "overall=$rc" >>"$receipt/summary.txt"
+exit "$rc"

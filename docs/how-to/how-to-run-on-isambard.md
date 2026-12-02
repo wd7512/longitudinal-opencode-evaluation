@@ -64,6 +64,7 @@ driver.
 | `slurm/build-arms.sbatch` | `hrr build-harness --arch amd64` for every arm into `receipts/.../harness-manifest.toml`; fills the image cache | none |
 | `slurm/check-machine.sbatch` | `hrr check-machine --with-do-nothing` on `inputs/jobs/machine-check.yaml`: the pilot task and `nginx-request-logging` (fixed port 8080) at concurrency 4. Pass: oracle 1.0, do-nothing 0.0, port 8080 reported for nginx, `listen_ports == []` for the pilot task. | none |
 | `slurm/canary.sbatch` | One `hrr run` per job file in `inputs/jobs/canary/` (one per version): the say-hello canary, then one pilot-task trial. `scripts/audit_canary.py` writes `audit-<version>.txt`: every request sent effort `high`, every response has a finish reason and usage, tool calls were made, the canary scored 1.0. Passes only if every run and audit does. Needs `inputs/machine-check.json` and `inputs/harness-manifest.toml` committed. The run folder stays on scratch in `runs/`. | yes |
+| `slurm/run-study.sbatch` | `LOE_STUDY=<name>`: runs or resumes every `block-NN.yaml` in `inputs/studies/<name>/`, in order, one `hrr run` each, with `--stop-launching-at` `LOE_STOP_MARGIN_MIN` (default 30) minutes before the allocation ends. State on scratch in `runs/<name>/`; bundles in `evidence/<name>/<block>/`. `overall=2` without `quota_halt=1`: submit again to resume. `quota_halt=1`: stop, tell the owner, never resume or score until they decide. | yes |
 
 ## Choosing a partition
 
@@ -74,6 +75,17 @@ engine settings. Results are in `receipts/probe-<time>/`. Pick the partition fro
 record it in `slurm/env.sh` and the change log.
 
 Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any run uses it.
+
+## Making a study's block job files
+
+1. Write `inputs/studies/<name>/study.toml`: `name`, `seed`, `repetitions`, `concurrency`,
+   `model`, `variant`, `[tasks]` (`url`, `commit`, `include`, `images`, and `host_ports = "none"`
+   when concurrency is above 1, which needs every task's machine-check `listen_ports == []`),
+   optional `[limits]`.
+2. `python scripts/make_blocks.py inputs/studies/<name>/study.toml` (Python 3.11+). It writes one
+   `block-NN.yaml` per repetition with every arm, arm order shuffled per block by `seed`, and
+   `order.txt`. The same study file always gives the same bytes.
+3. Commit the study folder before submitting `slurm/run-study.sbatch`.
 
 ## Qualifying a new HRR release
 
@@ -102,3 +114,4 @@ tagged. Use the full 40-hex SHA of that head as `HRR_REF` for every job below.
 - 2026-12-01: job files need `limits: {}`. `build-arms.sbatch` overwrites each image's cache archive, because builds are not byte-reproducible (digests differed between two builds of the same commits). Cleanup removes rootless Docker data through rootlesskit.
 - 2026-12-02: the canary runs one job file per version (`inputs/jobs/canary/`) and audits each run's requests into the receipt. The key file is `$SCRATCHDIR/.secrets/loe-opencode-go.env`.
 - 2026-12-02: releases are qualified on the release branch head, not on dev; the steps now list each job's pass condition and where its receipt goes.
+- 2026-12-02: added `slurm/run-study.sbatch` (blocks in order, resumable across allocations, stops on a quota halt) and `scripts/make_blocks.py` (seeded block job files).
