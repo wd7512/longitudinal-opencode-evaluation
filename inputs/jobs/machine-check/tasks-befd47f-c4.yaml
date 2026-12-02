@@ -16,6 +16,7 @@ tasks:
   exclude: []
   images: prebuilt
   host_ports: none
+  network: public   # DeepSWE tasks declare no-network, which host-network Docker cannot enforce (recorded deviation)
 machine_check: ../../machine-check/tasks-befd47f-c4.json
 arms:
   - {label: oc-1.0.223, harness: opencode, commit: 01237c5325f5c3eda142f459b22f902b5aa07d7c}

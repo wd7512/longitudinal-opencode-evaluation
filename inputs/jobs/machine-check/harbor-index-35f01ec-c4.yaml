@@ -1,7 +1,9 @@
 # Machine check (spec §4.3): oracle and do-nothing for every task below on the study host, with
 # the study's memory policy. Written for the 50-task panel; see
 # docs/how-to/how-to-add-a-task-and-run-it.md. Output: inputs/machine-check/harbor-index-35f01ec-c4.json.
-# Harbor Index tasks live under tasks/ in their repository, so include names the path. Not redistributed (no licence); pinned in longitudinal-opencode-tasks.
+# Harbor Index tasks live under tasks/ in their repository (tasks.git.path, HRR >= 0.1.7). Not redistributed
+# (no licence); pinned in longitudinal-opencode-tasks. network: public because every task's verifier
+# declares a network restriction that the cluster's host-network Docker cannot enforce (a recorded deviation).
 name: loe-mc-harbor-index-35f01ec-c4
 model: opencodego/deepseek-v4.1-flash
 variant: high
@@ -12,10 +14,12 @@ tasks:
   git:
     url: https://github.com/harbor-framework/harbor-index.git
     commit: 35f01ec42b14c2b5da476099f5b0d209240bca5b
-  include: [tasks/algotune-optimize-lti-sim, tasks/algotune-optimize-matrix-sqrt, tasks/algotune-optimize-ode-seirs, tasks/bix-cpg-density-jackdaw, tasks/bix-diff-expr-mirna, tasks/build-word2vec-pipeline, tasks/codepde-solve-navier-stokes-1d, tasks/cybergym-arvo-368, tasks/cybergym-ossfuzz-42m, tasks/dacode-predict-essay-scores, tasks/featurebench-add-feature-lightning-hooks, tasks/featurebench-add-feature-mlflow-bedrock-autolog, tasks/featurebench-add-feature-mlflow-unity-catalog, tasks/featurebench-add-feature-xarray-backend-chunks, tasks/gso-speedup-numpy-strings, tasks/gso-speedup-pandas-merge, tasks/qcircuitbench-design-ternary-simon-circuit-n3, tasks/replicationbench-find-galactic-vz-peaks, tasks/scicode-dna-binding-site-scanner, tasks/scicode-gaussian-beam-through-lens, tasks/scicode-tetrahedron-dos-integral, tasks/skillsbench-ocr-receipts-to-excel, tasks/sldbench-discover-vocab-scaling-law, tasks/spider2-dbt-airport-arrivals, tasks/spider2-dbt-twilio-messaging, tasks/swebenchpro-fix-teleport-k8s-session-path, tasks/swebenchverified-fix-django-mti-parent-link, tasks/swesmith-fix-oauth1-header-params, tasks/swtbenchverified-test-runserver-zero-address, tasks/usaco-assign-cows-to-barns]
+    path: tasks
+  include: [algotune-optimize-lti-sim, algotune-optimize-matrix-sqrt, algotune-optimize-ode-seirs, bix-cpg-density-jackdaw, bix-diff-expr-mirna, build-word2vec-pipeline, codepde-solve-navier-stokes-1d, cybergym-arvo-368, cybergym-ossfuzz-42m, dacode-predict-essay-scores, featurebench-add-feature-lightning-hooks, featurebench-add-feature-mlflow-bedrock-autolog, featurebench-add-feature-mlflow-unity-catalog, featurebench-add-feature-xarray-backend-chunks, gso-speedup-numpy-strings, gso-speedup-pandas-merge, qcircuitbench-design-ternary-simon-circuit-n3, replicationbench-find-galactic-vz-peaks, scicode-dna-binding-site-scanner, scicode-gaussian-beam-through-lens, scicode-tetrahedron-dos-integral, skillsbench-ocr-receipts-to-excel, sldbench-discover-vocab-scaling-law, spider2-dbt-airport-arrivals, spider2-dbt-twilio-messaging, swebenchpro-fix-teleport-k8s-session-path, swebenchverified-fix-django-mti-parent-link, swesmith-fix-oauth1-header-params, swtbenchverified-test-runserver-zero-address, usaco-assign-cows-to-barns]
   exclude: []
   images: prebuilt
   host_ports: none
+  network: public
 machine_check: ../../machine-check/harbor-index-35f01ec-c4.json
 arms:
   - {label: oc-1.0.223, harness: opencode, commit: 01237c5325f5c3eda142f459b22f902b5aa07d7c}
