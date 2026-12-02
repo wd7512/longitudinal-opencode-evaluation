@@ -23,9 +23,7 @@ Pins written by import_tasks.py (they have `vendored`) also choose, per task:
     source       vendored: the task repository at pins_commit; otherwise the pinned source, with
                  tasks.git.path when the task sits in a folder (needs HRR with tasks.git.path)
     machine check  the file in inputs/machine-check/ whose task source matches and which includes
-                 the task (oracle 1.0, do-nothing 0.0); refused if there is none. Its recorded
-                 tasks.network (public: run without the task's network restriction) is copied
-                 into the block, because HRR requires the run to match its machine check.
+                 the task (oracle 1.0, do-nothing 0.0); refused if there is none.
     concurrency  the study's when the check found no listening port (and host_ports: none);
                  otherwise 1. The check's concurrency must be at least this.
 """
@@ -63,19 +61,17 @@ def _check_for(source: dict, name: str, concurrency: int) -> tuple[str, dict]:
     found = []
     for path in sorted(CHECKS.glob("*.json")):
         check = json.loads(path.read_text())
-        recorded = dict(check["task_source"])
-        network = recorded.pop("network", "declared")
-        if recorded != {"git": source} or name not in check["included"]:
+        if check["task_source"] != {"git": source} or name not in check["included"]:
             continue
         row = next(t for t in check["tasks"] if t["name"] == name)
         needed = concurrency if row.get("listen_ports") == [] else 1
         if check["concurrency"] >= needed:
-            found.append((path, row, needed, network))
+            found.append((path, row, needed))
     if not found:
         raise SystemExit(f"{name}: no machine check in {CHECKS} includes it for {source}")
-    path, row, needed, network = found[0]
+    path, row, needed = found[0]
     return path.name, {
-        "concurrency": needed, "host_ports": row.get("listen_ports") == [], "network": network,
+        "concurrency": needed, "host_ports": row.get("listen_ports") == [],
     }
 
 
@@ -112,7 +108,7 @@ def _task_plan(study: dict, name: str) -> dict:
         "source": source, "include": name, "images": pin["image"]["mode"],
         "machine_check": f"../../machine-check/{check_name}", "concurrency": fit["concurrency"],
         "host_ports": "none" if fit["concurrency"] > 1 and fit["host_ports"] else None,
-        "network": fit["network"], "provenance": provenance,
+        "provenance": provenance,
     }
 
 
@@ -144,7 +140,6 @@ def _block(
         "  exclude: []\n"
         f"  images: {plan['images']}\n"
         + (f"  host_ports: {plan['host_ports']}\n" if plan["host_ports"] else "")
-        + (f"  network: {plan['network']}\n" if plan.get("network", "declared") != "declared" else "")
         + f"machine_check: {plan['machine_check']}\n"
         "arms:\n"
         f"{arm_lines}"
