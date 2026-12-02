@@ -1,0 +1,23 @@
+job=91217 kind=study started=2026-12-02T10:11:56+00:00
+study_commit=db82bbe870bbc8c03a959923251d8373cd355a88
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=128 mem_mb=245760 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.6 hrr_commit=f551a14f910f9499cb699b05253a76a09633ee06
+study=pilot-log-summary margin_min=30
+stop_at=2026-12-02T17:41:55+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.6
+block-01=0
+block-01-run-id=pilot-log-summary-block-01-20261202T101920911191Z
+block-02=0
+block-02-run-id=pilot-log-summary-block-02-20261202T102213648338Z
+block-03=0
+block-03-run-id=pilot-log-summary-block-03-20261202T102452381185Z
+block-04=0
+block-04-run-id=pilot-log-summary-block-04-20261202T102833589802Z
+block-05=0
+block-05-run-id=pilot-log-summary-block-05-20261202T103211814936Z
+overall=0
+work_removed=1
+finished=2026-12-02T10:35:21+00:00

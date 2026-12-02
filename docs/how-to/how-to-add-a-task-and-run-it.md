@@ -132,8 +132,11 @@ A failed attempt that launched no study trial is set aside on scratch
 
 ## 6. Commit the evidence and audit it
 
-1. Copy each block's bundle from `$SCRATCHDIR/loe/evidence/<study>/block-NN/<run-id>/` to
-   `evidence/<study>/block-NN/` in this repository, unedited, and commit it. Never copy `runs/`.
+1. Copy each block's folder `$SCRATCHDIR/loe/evidence/<study>/block-NN/` (it holds the bundle in
+   `<run-id>/`) to `evidence/<study>/block-NN/` in this repository, unedited (`scp -r`, then
+   `diff -r` against the copy). Check each with `hrr verify-evidence evidence/<study>/block-NN/<run-id>`.
+   Never copy `runs/`. The bundle builder already refused to write any file containing the key
+   or a provider key pattern.
 2. Audit every block's requests (effort `high` sent, finish reasons, usage, tool calls, canaries
    at 1.0):
 
@@ -142,13 +145,17 @@ A failed attempt that launched no study trial is set aside on scratch
        $SCRATCHDIR/loe/evidence/<study>/block-NN/<run-id>
    ```
 
-   Commit each output as `evidence/<study>/block-NN/audit.txt`. Any `FAIL` line means the block
+   Save each output as `evidence/<study>/block-NN/audit.txt` (beside the bundle, not inside it). Any `FAIL` line means the block
    is not trusted until explained.
 
 3. Report, per version: pass rate (with its interval), tokens (prompt, completion, cached), cost,
    wall time, peak memory against the task's declared memory (and any trial over 1×), invalid and
    set-aside trials. Every field is in each bundle's `trials.jsonl`, `memory-watch.jsonl` and
-   `report.md`.
+   `report.md`; warning rows in `memory-watch.jsonl` name the trial, not the arm, so match them
+   through `trials.jsonl`. Write it as `analysis/<study>/results.md`
+   ([example](../../analysis/pilot-log-summary/results.md)) and add the job to `attempts.md`.
+4. Commit the evidence, audits, the receipt's `summary.txt` (under `receipts/study-<job>/`),
+   results and `attempts.md` together.
 
 With N = 5, a version's pass rate has a wide interval (5/5 is roughly 57–100%). One task shows
 that the setup works and how each version behaves on that task; version differences need the

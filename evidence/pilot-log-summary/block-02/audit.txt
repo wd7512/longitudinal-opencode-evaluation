@@ -1,0 +1,9 @@
+ok harbor-job oc-2.4.3 log-summary-date-ranges__Ust6PRQ requests=7 effort={'high': 7} finish={'tool_calls': 6, 'stop': 1} usage=7/7 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 log-summary-date-ranges__f84H3UY requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok harbor-job oc-1.0.223 log-summary-date-ranges__t5mpF4i requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 log-summary-date-ranges__yeqxVH7 requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__RxSVzsW requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__iWr7K7q requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__rAnnC9H requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__tBWkiYP requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass
