@@ -5,6 +5,10 @@ recorded commit, on the same kind of node, with the same tools, started by a scr
 `slurm/`. Nothing is typed by hand on the cluster except `git pull` and `sbatch`. A job that
 cannot meet the fixed setup refuses to start rather than adapting.
 
+This page is the cluster reference. For the processes that use it, see
+[how-to-add-a-task-and-run-it.md](how-to-add-a-task-and-run-it.md) and
+[how-to-qualify-an-hrr-release.md](how-to-qualify-an-hrr-release.md).
+
 ## Fixed setup
 
 All values live in `slurm/env.sh`. Change them only in a commit, and add a line to the
@@ -20,17 +24,27 @@ change log at the end of this page.
 | HRR | the commit in `inputs/hrr-ref.txt` | `HRR_REF` overrides it only to qualify a new HRR commit (below). |
 | Arms | the four commits in `inputs/releases.toml` | |
 
-Docker data and job work folders are on node-local `/tmp` and deleted at job end.
+Docker data, job work folders and HRR run folders are on node-local `/tmp` (ext4) while a job
+runs, and deleted at job end. Scratch is Lustre: it is used only for things that outlive a job
+(see "Known problems" for why run folders cannot live there during a run).
 
 ## Layout on scratch
 
 ```
 $SCRATCHDIR/loe/
-  repo/          clone of this repository; never edited on the cluster
-  receipts/      one folder per job: summary.txt and a log per stage
-  image-cache/   docker save archives reused by later jobs
-$SCRATCHDIR/.secrets/opencode-go.env   OPENCODE_GO_API_KEY=..., mode 600, never copied
+  repo/                  clone of this repository; never edited on the cluster
+  receipts/              one folder per job: summary.txt and a log per stage;
+                         slurm-<job name>-<job>.out is Slurm's own output
+  image-cache/           docker save archives of the arm and task images
+  runs/<study>/          study state: runs/ (HRR run folders, copied from /tmp after each block),
+                         block-NN.run-id (resumable), block-NN.done, aborted/, quota-halt
+  runs/canary-<job>/     run folders of canary jobs
+  evidence/<study>/      evidence bundles, one folder per block
+$SCRATCHDIR/.secrets/loe-opencode-go.env   OPENCODE_GO_API_KEY=..., mode 600, never copied
 ```
+
+`runs/` and `evidence/` here are scratch folders, not this repository: evidence is copied into
+the repository and committed; run folders never are.
 
 ## One-time setup
 
@@ -48,9 +62,12 @@ git clone https://github.com/wd7512/longitudinal-opencode-evaluation $SCRATCHDIR
    cd $SCRATCHDIR/loe/repo && git pull --ff-only && sbatch slurm/JOB.sbatch
    ```
 
-3. Read `$SCRATCHDIR/loe/receipts/<kind>-<job>/summary.txt` (Slurm's own output, for errors
-   before the receipt exists, is `receipts/slurm-<job name>-<job>.out`). It records the study commit,
-   node, tool versions, HRR commit, engine and one `stage=exit code` line per step.
+3. Wait for it (`squeue -u $USER`), then read
+   `$SCRATCHDIR/loe/receipts/<kind>-<job>/summary.txt`. It records the study commit, node, tool
+   versions, HRR commit, engine, one `stage=exit code` line per step, `overall=` and
+   `work_removed=1` (or a warning if the node's `/tmp` folder could not be fully removed). For
+   errors before the receipt exists, read `receipts/slurm-<job name>-<job>.out`.
+4. A job passed only if its receipt says so. Do not infer success from a log.
 
 `slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node,
 partition, CPU count or memory differs, the uv checksum or version differs, or the engine started with another
@@ -76,34 +93,23 @@ record it in `slurm/env.sh` and the change log.
 
 Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any run uses it.
 
-## Making a study's block job files
+Writing a study and its block files: see
+[how-to-add-a-task-and-run-it.md](how-to-add-a-task-and-run-it.md).
 
-1. Write `inputs/studies/<name>/study.toml`: `name`, `seed`, `repetitions`, `concurrency`,
-   `model`, `variant`, `[tasks]` (`url`, `commit`, `include`, `images`, and `host_ports = "none"`
-   when concurrency is above 1, which needs every task's machine-check `listen_ports == []`),
-   optional `[limits]`.
-2. `python scripts/make_blocks.py inputs/studies/<name>/study.toml` (Python 3.11+). It writes one
-   `block-NN.yaml` per repetition with every arm, arm order shuffled per block by `seed`, and
-   `order.txt`. The same study file always gives the same bytes.
-3. Commit the study folder before submitting `slurm/run-study.sbatch`.
+## Known problems
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| A canary or trial fails with `Cannot change ownership to uid …: Operation not permitted` (often OpenCode's ripgrep download) | The run folder was on Lustre scratch. Trial containers mount their log folders from it, and Lustre refuses a chown to a rootless-mapped uid. | Run folders must be on node-local `/tmp` while a job runs (`run-study.sbatch` and `canary.sbatch` do this). Aborted study job 91211. |
+| A trial ends with `oom_source=watchdog` and no reward | HRR's memory watchdog killed it above the kill multiplier times the task's declared memory. | Expected behaviour, recorded as a failed trial. Studies kill at 4× and warn at 1× (spec v0.2 change 10). |
+| HRR refuses: `task(s) are not included in the machine check` | `inputs/machine-check.json` does not list a task the job runs. | Add the task to `inputs/jobs/machine-check.yaml` (keeping the others), rerun the machine check, commit the new JSON. |
+| HRR refuses concurrency above 1 | Host-network Docker; the job does not declare `host_ports: none`. | Declare it only for tasks whose machine check shows `listen_ports: []`; otherwise use concurrency 1. |
+| `cannot remove … Permission denied` in the Slurm output | Files written by containers are owned by mapped subuids; only rootlesskit can delete them. | Fixed 2026-12-02 (cleanup used the wrong rootlesskit path). Jobs before then may have left `/tmp/loe-*` folders on the milan nodes they ran on. |
+| A job dies within seconds with no receipt | Usually submitted from the wrong folder: jobs must be submitted from `$LOE_REPO`. | `cd $SCRATCHDIR/loe/repo` first; read `receipts/slurm-*.out`. |
 
 ## Qualifying a new HRR release
 
-A release is qualified on the **head commit of its release branch** (`release/X`, cut from
-`main` with `dev` merged `--no-ff`), not on `dev`: that is the commit that becomes `main` and is
-tagged. Use the full 40-hex SHA of that head as `HRR_REF` for every job below.
-
-1. Tests: `sbatch slurm/hrr-dev-tests.sbatch`. Require `overall=0`.
-2. Builds: `sbatch slurm/build-arms.sbatch`. Require `overall=0`; copy the receipt's
-   `harness-manifest.toml` to `inputs/` and commit it before the next jobs.
-3. Machine check: `sbatch slurm/check-machine.sbatch`. Require `overall=0`, oracle 1.0 and
-   do-nothing 0.0 for every task; commit the receipt's `machine-check.json` to `inputs/`.
-4. Canary: `sbatch slurm/canary.sbatch`. Require `overall=0` (every `audit-<version>=0`).
-5. Commit each receipt's `summary.txt` under `receipts/<job>/` and link them in the release PR.
-6. If anything fails, fix it on `dev` by PR, merge `dev` into the release branch again, and
-   repeat 1–4 on the new head.
-7. After the owner merges and tags, set `inputs/hrr-ref.txt` to the tag and commit, after
-   checking the tag resolves to the tested commit (`hrr_commit` in each summary).
+See [how-to-qualify-an-hrr-release.md](how-to-qualify-an-hrr-release.md).
 
 ## Change log
 
@@ -117,3 +123,4 @@ tagged. Use the full 40-hex SHA of that head as `HRR_REF` for every job below.
 - 2026-12-02: added `slurm/run-study.sbatch` (blocks in order, resumable across allocations, stops on a quota halt) and `scripts/make_blocks.py` (seeded block job files).
 - 2026-12-02: `make_blocks.py` can read task sources from the private task repo's pins (`pins_repo`, `pins_commit`); jobs still clone the public source named in the pin, since the nodes hold no GitHub credentials.
 - 2026-12-02: `run-study.sbatch` runs hrr on node-local `/tmp` and copies run folders to and from scratch: on Lustre, an agent's `tar` extraction fails (chown to a mapped subuid is refused), which aborted study job 91211. Cleanup now finds rootlesskit at `docker-rootless-extras/` (the old path skipped it, leaving subuid-owned files in `/tmp` on compute nodes) and records `work_removed=1` or a warning; run folders are copied through the rootlesskit user namespace.
+- 2026-12-02: guides split: this page is the cluster reference; adding a task and running it, and qualifying an HRR release, have their own guides (index: `docs/how-to/README.md`). Fixed the key path in the layout and added the scratch `runs/` and `evidence/` folders and a known-problems table.
