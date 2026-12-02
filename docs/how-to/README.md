@@ -48,3 +48,5 @@ HRR is qualified once per HRR release, separately from this loop.
 - Any change to a fixed setting (`slurm/env.sh`) or to a script gets a commit and a line in the
   change log of [how-to-run-on-isambard.md](how-to-run-on-isambard.md).
 - Every study job, including failed or aborted ones, gets a line in the study's `attempts.md`.
+- Any way a task or harness runs differently from how it is published (for example
+  `tasks.network: public`) gets a row in [deviations.md](../deviations.md) before the run that uses it.
