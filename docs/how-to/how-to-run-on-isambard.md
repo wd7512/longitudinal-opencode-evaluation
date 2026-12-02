@@ -115,3 +115,4 @@ tagged. Use the full 40-hex SHA of that head as `HRR_REF` for every job below.
 - 2026-12-02: the canary runs one job file per version (`inputs/jobs/canary/`) and audits each run's requests into the receipt. The key file is `$SCRATCHDIR/.secrets/loe-opencode-go.env`.
 - 2026-12-02: releases are qualified on the release branch head, not on dev; the steps now list each job's pass condition and where its receipt goes.
 - 2026-12-02: added `slurm/run-study.sbatch` (blocks in order, resumable across allocations, stops on a quota halt) and `scripts/make_blocks.py` (seeded block job files).
+- 2026-12-02: `make_blocks.py` can read task sources from the private task repo's pins (`pins_repo`, `pins_commit`); jobs still clone the public source named in the pin, since the nodes hold no GitHub credentials.

@@ -1,0 +1,6 @@
+# seed 20261202: arm order per block (random.Random(seed).shuffle)
+block-01 oc-1.0.223 oc-2.4.3 oc-2.0.32 oc-1.19.6
+block-02 oc-1.19.6 oc-2.4.3 oc-2.0.32 oc-1.0.223
+block-03 oc-2.4.3 oc-1.0.223 oc-2.0.32 oc-1.19.6
+block-04 oc-2.4.3 oc-2.0.32 oc-1.19.6 oc-1.0.223
+block-05 oc-2.0.32 oc-2.4.3 oc-1.19.6 oc-1.0.223
