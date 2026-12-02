@@ -76,7 +76,7 @@ t() { docker run --rm --network container:relay alpine:3.20 "$@" >>"$log" 2>&1 &
 } >>"$r"
 # Two task containers listening on the same port in separate relay namespaces must not collide.
 docker run -d --name relay2 --network none loe-relay sleep 60 >>"$log" 2>&1
-echo "task.same_port_two_namespaces=$(docker run --rm --network container:relay alpine:3.20 sh -c 'nc -l -p 9100 & sleep 2' >>"$log" 2>&1 & docker run --rm --network container:relay2 alpine:3.20 sh -c 'nc -l -p 9100 & sleep 2' >>"$log" 2>&1 && echo 1 || echo 0)" >>"$r"
-wait
+docker run --rm --network container:relay alpine:3.20 sh -c 'nc -l -p 9100 & sleep 2' >>"$log" 2>&1 & first=$!
+echo "task.same_port_two_namespaces=$(docker run --rm --network container:relay2 alpine:3.20 sh -c 'nc -l -p 9100 & sleep 2' >>"$log" 2>&1 && wait "$first" && echo 1 || echo 0)" >>"$r"
 docker rm -f relay2 >/dev/null 2>&1
 echo "overall=0" >>"$r"
