@@ -14,54 +14,59 @@ Open the task's source repository and its task folder. Record the task's licence
 NOTICE terms. Do not pin a task whose licence is unknown or forbids redistribution: the task
 repository is public.
 
-## 2. Pin the task
+## 2. Add the task to the task repository
 
 The task repository is
 [`wd7512/longitudinal-opencode-tasks`](https://github.com/wd7512/longitudinal-opencode-tasks)
-(public). Add `tasks/<task>.toml`; copy the fields from
-[`tasks/log-summary-date-ranges.toml`](https://github.com/wd7512/longitudinal-opencode-tasks/blob/main/tasks/log-summary-date-ranges.toml):
+(public; its README explains the layout).
 
-| Section | Fields | Where they come from |
-| --- | --- | --- |
-| top | `name`, `upstream_name`, `benchmark`, `authors` | the task's `task.toml` |
-| `[source]` | `url`, `commit`, `path`, `tree`, `task_toml_blob` | `gh api repos/<owner>/<repo>/git/trees/<commit>` gives the folder's `tree` hash |
-| `[image]` | `ref`, `mode`, `amd64_digest` | `task.toml` `docker_image`; the digest from step 3's machine check |
-| `[licence]` | `task`, `source_repo`, `image_contents` | step 1 |
-| `[machine_check]` | host, HRR commit, receipt, oracle/do-nothing rewards, `listen_ports`, timings | step 3 |
+1. Add the task name to its source's `tasks` list in `sources.toml` (or add a `[[source]]` with
+   its url, commit, folder prefix, licence and whether it may be vendored).
+2. `python scripts/import_tasks.py import` (Python 3.11+). For a vendored source this copies the
+   task folder byte for byte to `<task>/`; for every task it writes the pin `tasks/<task>.toml`
+   (source, tree hash, images, declared resources, licence).
+3. Commit, push, then `python scripts/import_tasks.py check`: every vendored folder's tree must
+   equal the source's. Note the commit: it is the **task commit** the machine check and the
+   study use.
 
-Commit and push with the image and machine-check fields empty; fill them after step 3 in a
-second commit. Every study that uses the task names the task-repo commit it read.
-
-Today the task repository holds pins, not task folders: jobs clone the source named in
-`[source]` (for now `wd7512/tb21-arm64`), and the pinned commit and tree hash fix the bytes.
+A vendored task is cloned from the task repository; a pinned-only task (Harbor Index: no licence
+to redistribute) is cloned from its own source with `tasks.git.path`, which needs an HRR release
+that has it (HRR #274).
 
 ## 3. Machine check on the study host
 
-The machine check runs the oracle and do-nothing for every task in
-`inputs/jobs/machine-check.yaml` and records each task's listening ports.
+HRR accepts a run only against a machine check of the **same task source and commit**, at a
+concurrency at least the run's. So there is one machine-check job file per source and
+concurrency, in `inputs/jobs/machine-check/`, named `<source>-<commit7>-c<concurrency>.yaml`
+(examples there). Its output goes to `inputs/machine-check/<same name>.json`.
 
-1. Add the task to `include:` in `inputs/jobs/machine-check.yaml`. **Keep the earlier tasks**:
-   the committed `inputs/machine-check.json` must cover every task any study runs, because HRR
-   refuses to start a run whose tasks the machine check does not list ("task(s) are not
-   included in the machine check"). Keep `nginx-request-logging` as the control
-   that proves port detection works.
+1. Write the job file: the task source and commit, the new tasks in `include` (for a source that
+   keeps tasks in a folder, `path:` under `git:` once HRR supports it, or `tasks/<name>` in
+   `include` for the machine check alone), the study's `limits`, and:
+   - concurrency 4 with `host_ports: none` for tasks not expected to serve on a port, plus
+     `nginx-request-logging` as the control that proves port detection works;
+   - concurrency 1 for tasks that serve on a port, so no two share one.
 2. Commit, push, and on the cluster:
 
    ```sh
-   cd $SCRATCHDIR/loe/repo && git pull --ff-only && sbatch slurm/check-machine.sbatch
+   cd $SCRATCHDIR/loe/repo && git pull --ff-only
+   LOE_MC_JOB=machine-check/<name>.yaml sbatch --time=08:00:00 slurm/check-machine.sbatch
    ```
 
 3. Pass only if the receipt has `overall=0` and, for **every** task in
    `receipts/check-machine-<job>/machine-check.json`, `oracle_reward` is 1.0 and
-   `nothing_reward` is 0.0. A task failing either is not added: record why in its pin and stop.
-4. Copy that `machine-check.json` to `inputs/machine-check.json`, commit its `summary.txt` under
-   `receipts/check-machine-<job>/`, and fill the pin's `[image]` and `[machine_check]` (step 2).
+   `nothing_reward` is 0.0. A task failing either is not used: record why (step 4 below
+   records it in its pin) and replace it.
+4. Copy that file to `inputs/machine-check/<name>.json` and commit it with the receipt's
+   `summary.txt` under `receipts/check-machine-<job>/`. In the task repository, run
+   `python scripts/import_tasks.py record <that json> "<study repo> receipts/check-machine-<job>" <study commit>`
+   and commit the updated pins.
 
-Then choose the concurrency:
+Concurrency is then chosen per task by `make_blocks.py` from the machine check:
 
-| `listen_ports` for the task | Concurrency | Blocks take |
+| `listen_ports` for the task | Block concurrency | Blocks take |
 | --- | --- | --- |
-| `[]` (opens no ports) | 4: all versions at the same time; set `host_ports = "none"` | about one trial's time |
+| `[]` (opens no ports) | the study's (4): all versions at the same time, `host_ports: none` | about one trial's time |
 | anything else | 1: versions one after another, in the block's shuffled order | about four trials' time |
 
 The cluster's Docker shares the host network, so two copies of a task that listens on a port
@@ -76,15 +81,14 @@ would collide. HRR refuses concurrency above 1 unless the job declares `host_por
    name = "pilot-log-summary"
    seed = 20261202                 # any integer; it fixes the version order in every block
    repetitions = 5                 # N: one block per repetition
-   concurrency = 4                 # from step 3
+   concurrency = 4                 # the most a block may use; port tasks get 1 (step 3)
    model = "opencodego/deepseek-v4.1-flash"
    variant = "high"
 
    [tasks]
    pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
-   pins_commit = "<task-repo commit with the filled pin>"
-   include = ["<task>"]
-   host_ports = "none"             # only when concurrency > 1
+   pins_commit = "<task commit>"
+   include = ["<task>", "..."]     # one task, or a whole wave
 
    [limits]
    memory_warn_multiplier = 1.0    # record use above the task's declared memory
@@ -98,8 +102,12 @@ would collide. HRR refuses concurrency above 1 unless the job declares `host_por
    python scripts/make_blocks.py inputs/studies/<study>/study.toml
    ```
 
-   It writes `block-01.yaml` … `block-NN.yaml` (every version, in a seeded shuffled order) and
-   `order.txt`, and prints the order. Running it again must give the same bytes: run it twice and
+   With one task it writes `block-01.yaml` … `block-NN.yaml`. With several it writes
+   `block-RR-II-<task>.yaml`: repetition first (every task's repetition 1 runs before any
+   repetition 2, which spreads time drift evenly), tasks in a seeded order within a repetition.
+   Every block has every version in a seeded shuffled order; each block's source, machine check
+   and concurrency come from the task's pin and machine check (step 3). It writes `order.txt` and
+   prints the order. Running it again must give the same bytes: run it twice and
    check `git status` shows no change after the second run.
 3. Create `inputs/studies/<study>/attempts.md` with an empty table (columns: job, study commit,
    result).
