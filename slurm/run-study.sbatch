@@ -18,7 +18,9 @@
 # <block>.run-id while a block is resumable, <block>.done once hrr exits 0 or 3. Evidence bundles
 # go to $LOE_ROOT/evidence/<study>/<block>/. hrr exit 2 is either the deadline (submit again to
 # resume) or a quota halt (quota_exhausted in the proxy ledger): then the job stops, writes
-# quota_halt=1 and nothing is resumed or scored until the owner says so.
+# quota_halt=1 and nothing is resumed or scored until the owner says so. Any other failure writes
+# <state>/failed; later jobs of the study refuse to start until it is read and removed, so a chain
+# of queued jobs (sbatch --dependency=afterany) stops at the first failed block.
 # See docs/how-to/how-to-run-on-isambard.md.
 job_kind=study
 # shellcheck source=slurm/common.sh
@@ -31,6 +33,7 @@ margin_min="${LOE_STOP_MARGIN_MIN:-30}"
 mkdir -p "$state" "$evidence"
 printf 'study=%s margin_min=%s\n' "$study" "$margin_min" >>"$receipt/summary.txt"
 [ -f "$state/quota-halt" ] && { echo "refusing: $study halted on quota; see $state/quota-halt" >>"$receipt/summary.txt"; exit 1; }
+[ -f "$state/failed" ] && { echo "refusing: a block of $study failed; see $state/failed" >>"$receipt/summary.txt"; exit 1; }
 
 end_epoch="$(date -d "$(squeue -h -j "$job_id" -o %e)" +%s)"
 stop_epoch=$((end_epoch - margin_min * 60))
@@ -76,7 +79,9 @@ for job in block-*.yaml; do
                 echo "quota_halt=1" >>"$receipt/summary.txt"
             fi
             rc=2; break ;;
-        *) rc=1; break ;;
+        *)
+            printf 'job=%s block=%s run=%s rc=%s\n' "$job_id" "$block" "$run_id" "$block_rc" >"$state/failed"
+            rc=1; break ;;
     esac
 done
 echo "overall=$rc" >>"$receipt/summary.txt"

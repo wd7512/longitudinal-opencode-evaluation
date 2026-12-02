@@ -122,6 +122,17 @@ cd $SCRATCHDIR/loe/repo && git pull --ff-only
 LOE_STUDY=<study> sbatch slurm/run-study.sbatch
 ```
 
+A study longer than one allocation can be queued as a chain: each job resumes where the last
+stopped, a job with nothing left to run exits at once, and a failed block or a quota halt stops
+the rest of the chain (they refuse to start):
+
+```sh
+prev=$(LOE_STUDY=<study> sbatch --parsable --time=24:00:00 slurm/run-study.sbatch)
+for i in 2 3 4 5 6 7 8; do
+  prev=$(LOE_STUDY=<study> sbatch --parsable --time=24:00:00 --dependency=afterany:$prev slurm/run-study.sbatch)
+done
+```
+
 The job runs the blocks in order, one `hrr run` each. Every run starts with the canary for every
 version; a block only scores trials once all canaries pass. Read
 `receipts/study-<job>/summary.txt` when it ends:
@@ -132,7 +143,7 @@ version; a block only scores trials once all canaries pass. Read
 | `block-NN=3` | finished, but some slots lack a valid trial | still complete; report it |
 | `overall=2`, no `quota_halt` | the allocation ran out; the current block is resumable | submit the same command again; it resumes |
 | `quota_halt=1` | the model quota ran out | **stop**; tell the owner; do not resume or score |
-| `overall=1` | a block failed (often a canary) | read `receipts/study-<job>/block-NN.log`; see "Known problems" in the Isambard guide |
+| `overall=1` | a block failed (often a canary) | read `receipts/study-<job>/block-NN.log`; see "Known problems" in the Isambard guide; then delete `runs/<study>/failed` on scratch before resubmitting |
 
 Add a line to `attempts.md` for **every** job, including failed and aborted ones, and commit it.
 A failed attempt that launched no study trial is set aside on scratch

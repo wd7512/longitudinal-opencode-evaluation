@@ -1,0 +1,25 @@
+# Wave 1: the first 10 panel tasks, 4 releases x 5 repetitions (50 blocks, 200 study trials).
+# Tasks pinned at the task-repo commit the HRR 0.1.7 machine check tested (receipts/check-machine-91711).
+# Concurrency 4; kv-store-grpc and torch-tensor-parallelism listen on ports, so their blocks run at 1.
+# Memory (spec v0.2 change 10): kill above 4x the task's declared memory, warn above 1x.
+name = "wave-1"
+seed = 20261203
+repetitions = 5
+concurrency = 4
+model = "opencodego/deepseek-v4.1-flash"
+variant = "high"
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "b7da4b5236206019ac1b297137cad91170455766"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "algotune-optimize-matrix-sqrt",
+]
+host_ports = "none"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0
