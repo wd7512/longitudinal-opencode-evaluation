@@ -28,7 +28,10 @@ import os, socket, sys, threading
 path, port = sys.argv[1], int(sys.argv[2])
 def pipe(a, b):
     try:
-        while (data := a.recv(65536)):
+        while True:
+            data = a.recv(65536)
+            if not data:
+                break
             b.sendall(data)
     except OSError:
         pass
@@ -47,8 +50,11 @@ EOF
 python3 "$work/forward.py" "$work/sock/proxy.sock" 18080 >>"$log" 2>&1 & fw=$!
 
 loe_start_engine || exit 1
-printf 'FROM alpine:3.20\nRUN apk add --no-cache socat iproute2\n' >"$work/Dockerfile"
-echo "relay_image_built=$(docker build -q --network host -t loe-relay "$work" >>"$log" 2>&1 && echo 1 || echo 0)" >>"$r"
+# Build context in its own folder: $work holds the engine's sockets, which a build cannot read.
+mkdir -p "$work/relay-ctx"
+printf 'FROM alpine:3.20\nRUN apk add --no-cache socat iproute2\n' >"$work/relay-ctx/Dockerfile"
+echo "relay_image_built=$(docker build -q --network host -t loe-relay "$work/relay-ctx" >>"$log" 2>&1 && echo 1 || echo 0)" >>"$r"
+echo "forwarder_running=$(kill -0 "$fw" 2>/dev/null && echo 1 || echo 0)" >>"$r"
 docker pull -q alpine:3.20 >>"$log" 2>&1
 
 docker run -d --name relay --network none --cap-add NET_ADMIN -v "$work/sock:/run/hrr" loe-relay \
