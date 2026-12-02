@@ -77,13 +77,21 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 
 ## Qualifying a new HRR release
 
-1. Run the tests at the candidate commit:
-   `HRR_REF=<40-hex commit> sbatch slurm/hrr-dev-tests.sbatch`. Require `overall=0`.
-2. Build the arms at the same commit with `HRR_REF` set the same way, and run the canaries
-   and machine check.
-3. When everything passes, tag the release in HRR from that exact commit, set
-   `inputs/hrr-ref.txt` to the tag, and commit. Later jobs use the tag, which resolves to the
-   tested commit (`hrr_commit` in each summary).
+A release is qualified on the **head commit of its release branch** (`release/X`, cut from
+`main` with `dev` merged `--no-ff`), not on `dev`: that is the commit that becomes `main` and is
+tagged. Use the full 40-hex SHA of that head as `HRR_REF` for every job below.
+
+1. Tests: `sbatch slurm/hrr-dev-tests.sbatch`. Require `overall=0`.
+2. Builds: `sbatch slurm/build-arms.sbatch`. Require `overall=0`; copy the receipt's
+   `harness-manifest.toml` to `inputs/` and commit it before the next jobs.
+3. Machine check: `sbatch slurm/check-machine.sbatch`. Require `overall=0`, oracle 1.0 and
+   do-nothing 0.0 for every task; commit the receipt's `machine-check.json` to `inputs/`.
+4. Canary: `sbatch slurm/canary.sbatch`. Require `overall=0` (every `audit-<version>=0`).
+5. Commit each receipt's `summary.txt` under `receipts/<job>/` and link them in the release PR.
+6. If anything fails, fix it on `dev` by PR, merge `dev` into the release branch again, and
+   repeat 1–4 on the new head.
+7. After the owner merges and tags, set `inputs/hrr-ref.txt` to the tag and commit, after
+   checking the tag resolves to the tested commit (`hrr_commit` in each summary).
 
 ## Change log
 
@@ -93,3 +101,4 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 - 2026-12-01: end-to-end tests dropped from `hrr-dev-tests.sbatch`: 45 of 49 need a Docker bridge (HRR #267).
 - 2026-12-01: job files need `limits: {}`. `build-arms.sbatch` overwrites each image's cache archive, because builds are not byte-reproducible (digests differed between two builds of the same commits). Cleanup removes rootless Docker data through rootlesskit.
 - 2026-12-02: the canary runs one job file per version (`inputs/jobs/canary/`) and audits each run's requests into the receipt. The key file is `$SCRATCHDIR/.secrets/loe-opencode-go.env`.
+- 2026-12-02: releases are qualified on the release branch head, not on dev; the steps now list each job's pass condition and where its receipt goes.
