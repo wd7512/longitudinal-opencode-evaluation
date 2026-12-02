@@ -4,9 +4,9 @@ withdrawn = false
 
 ["opencode"."01237c5325f5c3eda142f459b22f902b5aa07d7c".images.amd64]
 ref = "hrr/opencode:01237c5325f5-amd64"
-digest = "sha256:a03f41fef80c5e008dc8cc3963a01c1bd412ee1f1be7b3ae3155804089386286"
+digest = "sha256:e1c568e485fde097586c4a85d1e80d2c29b3e98b40224286ae69782c54f5edb7"
 build_method = "source"
-built_at = "2026-12-01"
+built_at = "2026-12-02"
 
 ["opencode"."4e517ca4987fd57daffef1b47dd16c31c165b114"]
 version = "2.4.3"
@@ -14,7 +14,7 @@ withdrawn = false
 
 ["opencode"."4e517ca4987fd57daffef1b47dd16c31c165b114".images.amd64]
 ref = "hrr/opencode:4e517ca4987f-amd64"
-digest = "sha256:b64ac61b862482db1735aad36d9b8c6d8051bd0b86593fbbbbf1b7de0d12484a"
+digest = "sha256:5c15c56762aaa14b49f40043ececa8a29c8118d60d7f2805025365759065becc"
 build_method = "source"
 built_at = "2026-12-02"
 
@@ -24,7 +24,7 @@ withdrawn = false
 
 ["opencode"."843a6c514e606b436a7fe713422ace0a93ad3d61".images.amd64]
 ref = "hrr/opencode:843a6c514e60-amd64"
-digest = "sha256:9e314169d6dfe53d2ae6e4c2d68a95df5cd000093f18bf88114e73b4018a76cc"
+digest = "sha256:f59c83fafe8a068293128327a8764c5a1cc70a615082093c9944182b822a2b21"
 build_method = "source"
 built_at = "2026-12-02"
 
@@ -34,6 +34,6 @@ withdrawn = false
 
 ["opencode"."f4e363c8295fa90a03dddc451882fffe8fbce357".images.amd64]
 ref = "hrr/opencode:f4e363c8295f-amd64"
-digest = "sha256:4987ac9166190d9c222ab0dc3bd689526eb2ddadd81f8bc9da29fd6d588ee2bf"
+digest = "sha256:88a7ee59da9448d4c94d65e7d2a1841883e67dcae5b49a6e51b785410d3b698c"
 build_method = "source"
 built_at = "2026-12-02"
