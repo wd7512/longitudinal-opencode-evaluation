@@ -1,0 +1,19 @@
+job=92476 kind=build-arms started=2026-12-02T20:07:04+00:00
+study_commit=c45ec595e96c01536c6c89f94eb6e2401f8a1375
+node=x3002c0s20b2m0 partition=milan arch=x86_64 cpus=128 mem_mb=245760 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=540f823c407029cac7091fe656bd5b8b07e4e01c hrr_commit=540f823c407029cac7091fe656bd5b8b07e4e01c
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.8
+build-01237c5325f5=0
+build-f4e363c8295f=0
+build-843a6c514e60=0
+build-4e517ca4987f=0
+cached hrr/opencode:01237c5325f5-amd64 sha256:760bc877ba73d4e415d56c227db852e131a2ffc7b9299bd04ac24166525d1adf
+cached hrr/opencode:4e517ca4987f-amd64 sha256:c584cc9e7d7906f7a0fdc90dceae3a0d6608d0c1b2fb103c1d783b9a15b8862a
+cached hrr/opencode:843a6c514e60-amd64 sha256:c846b52aad63fc2b71bd476af1dd9eb2a714a490bd0321c1a750a85ff290ffc8
+cached hrr/opencode:f4e363c8295f-amd64 sha256:6d21ba36ef48373c0e86db5de629348178cd1b87a7c8991c8b2c1578ad0e751d
+overall=0
+work_removed=1
+finished=2026-12-02T20:20:54+00:00
