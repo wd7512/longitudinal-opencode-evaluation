@@ -1,0 +1,13 @@
+job=92478 kind=check-machine started=2026-12-02T20:07:04+00:00
+study_commit=c45ec595e96c01536c6c89f94eb6e2401f8a1375
+node=x3002c0s22b3m0 partition=milan arch=x86_64 cpus=128 mem_mb=245760 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=540f823c407029cac7091fe656bd5b8b07e4e01c hrr_commit=540f823c407029cac7091fe656bd5b8b07e4e01c
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.8
+mc_job=machine-check/tasks-b7da4b5-c4.yaml
+check-machine=0
+overall=0
+work_removed=1
+finished=2026-12-02T20:24:51+00:00
