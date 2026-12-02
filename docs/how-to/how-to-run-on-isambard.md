@@ -84,6 +84,7 @@ driver.
 | `slurm/run-study.sbatch` | `LOE_STUDY=<name>`: runs or resumes every `block-NN.yaml` in `inputs/studies/<name>/`, in order, one `hrr run` each, with `--stop-launching-at` `LOE_STOP_MARGIN_MIN` (default 30) minutes before the allocation ends. State on scratch in `runs/<name>/`; bundles in `evidence/<name>/<block>/`. `overall=2` without `quota_halt=1`: submit again to resume. `quota_halt=1`: stop, tell the owner, never resume or score until they decide. | yes |
 | `slurm/clean-node.sbatch` | Removes `/tmp/loe-*` folders that earlier jobs left on one node, deleting through the rootlesskit user namespace. Submit with `sbatch --nodelist=<node> slurm/clean-node.sbatch`. Pass: `overall=0`, `leftover_after=0`. | none |
 | `slurm/probe-network.sbatch` | Probes container networking on one node: the pinned engine (host network) and rootless Docker with its default bridge. Tests internet, host services via `10.0.2.2` and the node IP, `--network none`, and nftables in a NET_ADMIN container. No key, no tasks. | none |
+| `slurm/probe-relay.sbatch` | Probes proxy-only networking on the pinned engine: a `--network none` relay container forwards `10.0.2.2:8766` to a host Unix socket, and a task container joins its namespace. Tests that the task container reaches the proxy and nothing else. No key, no tasks. | none |
 
 ## Choosing a partition
 
@@ -128,4 +129,5 @@ See [how-to-qualify-an-hrr-release.md](how-to-qualify-an-hrr-release.md).
 - 2026-12-02: guides split: this page is the cluster reference; adding a task and running it, and qualifying an HRR release, have their own guides (index: `docs/how-to/README.md`). Fixed the key path in the layout and added the scratch `runs/` and `evidence/` folders and a known-problems table.
 - 2026-12-02: added `slurm/clean-node.sbatch` to remove `/tmp/loe-*` folders left by jobs that ran before the cleanup fix (milan nodes x3002c0s20b1m0, x3002c0s20b2m0, x3002c0s22b4m0).
 - 2026-12-02: added `slurm/probe-network.sbatch` to find out whether tasks that declare no network can be enforced on the cluster (bridge network, nftables).
+- 2026-12-02: `probe-network` (job 91271) found no iptables nat table and no nftables in the user namespace, so no bridge network or egress filter is possible; added `slurm/probe-relay.sbatch` to test proxy-only networking through a relay namespace instead.
 - 2026-12-02: `check-machine.sbatch` takes `LOE_MC_JOB` (a job file under `inputs/jobs/`); machine checks for the 50-task panel are one job file per task source and concurrency in `inputs/jobs/machine-check/`, with output in `inputs/machine-check/`. HRR accepts a run only against a machine check of the same task source and commit, at no lower concurrency.
