@@ -37,16 +37,35 @@ printf 'hrr_ref=%s hrr_commit=%s\n' "$hrr_ref" "$hrr_commit" >>"$receipt/summary
 # shellcheck source=/dev/null
 . "$hrr_src/scripts/slurm/registry.sh"
 
+# Run a command inside a rootlesskit user namespace (as namespace root, which owns the mapped
+# subuids), so it can read and delete files that rootless containers wrote.
+loe_userns() {
+    "$work/docker-rootless-extras/rootlesskit" --net=host "$@"
+}
+
+# Copy a run folder tree between node-local /tmp and scratch, reading subuid-owned files through
+# the user namespace. Ownership is not kept: scratch (Lustre) refuses chown to mapped subuids.
+loe_copy_runs() {
+    mkdir -p "$2"
+    loe_userns cp -r --preserve=mode,timestamps "$1/." "$2/" >>"$log" 2>&1 \
+        || echo "warning: copy $1 -> $2 incomplete" >>"$receipt/summary.txt"
+}
+
 loe_cleanup() {
     stop_docker_engine
-    # Rootless Docker writes image layers as mapped (sub)uids, which only a process inside a
-    # rootlesskit user namespace can delete.
-    if [ -x "$work/docker/rootlesskit" ] && [ -d "$work/data" ]; then
-        "$work/docker/rootlesskit" --net=host rm -rf "$work/data" "$work/exec" >>"$log" 2>&1 \
+    # Rootless Docker writes image layers and container files as mapped subuids, which only a
+    # process inside a rootlesskit user namespace can delete.
+    if [ -x "$work/docker-rootless-extras/rootlesskit" ]; then
+        loe_userns rm -rf "$work/data" "$work/exec" "$work/runs" >>"$log" 2>&1 \
             || echo "warning: rootless data not fully removed" >>"$receipt/summary.txt"
     fi
     chmod -R u+w "$work" 2>/dev/null || true
-    rm -rf "$work"
+    rm -rf "$work" 2>>"$log"
+    if [ -e "$work" ]; then
+        echo "warning: $work left on $(hostname)" >>"$receipt/summary.txt"
+    else
+        echo "work_removed=1" >>"$receipt/summary.txt"
+    fi
     printf 'finished=%s\n' "$(date -Is)" >>"$receipt/summary.txt"
 }
 

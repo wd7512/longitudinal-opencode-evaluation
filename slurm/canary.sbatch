@@ -17,7 +17,7 @@ job_kind=canary
 # shellcheck source=slurm/common.sh
 . "$SLURM_SUBMIT_DIR/slurm/common.sh"
 runs_keep="$LOE_ROOT/runs/$job_kind-$job_id"
-trap 'mkdir -p "$runs_keep"; cp -a "$work/runs/." "$runs_keep/" 2>/dev/null; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
+trap 'loe_copy_runs "$work/runs" "$runs_keep"; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
 loe_start_engine || exit 1
 load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1

@@ -11,7 +11,10 @@
 # Runs, or resumes, every block of one study, in block order, inside one allocation.
 #   LOE_STUDY=<name>  the study folder inputs/studies/<name>/ (study.toml, block-NN.yaml), committed
 #   LOE_STOP_MARGIN_MIN  minutes before the allocation ends to stop launching trials (default 30)
-# A block is one job file and one `hrr run`. State lives on scratch in $LOE_ROOT/runs/<study>/:
+# A block is one job file and one `hrr run`. hrr runs on node-local /tmp ($work/runs): trial
+# containers mount their log folders from the run folder, and scratch (Lustre) refuses the chown
+# that agents' archive extraction needs under rootless Docker. Run folders are copied from scratch
+# at start and back after each block and on exit. State lives on scratch in $LOE_ROOT/runs/<study>/:
 # <block>.run-id while a block is resumable, <block>.done once hrr exits 0 or 3. Evidence bundles
 # go to $LOE_ROOT/evidence/<study>/<block>/. hrr exit 2 is either the deadline (submit again to
 # resume) or a quota halt (quota_exhausted in the proxy ledger): then the job stops, writes
@@ -35,7 +38,10 @@ stop_epoch=$((end_epoch - margin_min * 60))
 stop_at="$(date -d "@$stop_epoch" --iso-8601=seconds)"
 echo "stop_at=$stop_at" >>"$receipt/summary.txt"
 
-trap 'save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
+runs_local="$work/runs"
+mkdir -p "$state/runs" "$runs_local"
+cp -a "$state/runs/." "$runs_local/" 2>>"$log"
+trap 'loe_copy_runs "$runs_local" "$state/runs"; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
 loe_start_engine || exit 1
 load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1
@@ -50,21 +56,22 @@ for job in block-*.yaml; do
     if [ -s "$state/$block.run-id" ]; then
         run_id="$(cat "$state/$block.run-id")"
         stage "$block" hrr run --resume "$run_id" --manifest "$LOE_REPO/inputs/harness-manifest.toml" \
-            --runs-dir "$state/runs" --evidence-dir "$evidence/$block" --stop-launching-at "$stop_at"
+            --runs-dir "$runs_local" --evidence-dir "$evidence/$block" --stop-launching-at "$stop_at"
         block_rc=$?
     else
-        before="$(ls -1 "$state/runs" 2>/dev/null)"
+        before="$(ls -1 "$runs_local" 2>/dev/null)"
         stage "$block" hrr run "$job" --manifest "$LOE_REPO/inputs/harness-manifest.toml" \
-            --runs-dir "$state/runs" --evidence-dir "$evidence/$block" --stop-launching-at "$stop_at"
+            --runs-dir "$runs_local" --evidence-dir "$evidence/$block" --stop-launching-at "$stop_at"
         block_rc=$?
-        run_id="$(comm -13 <(printf '%s\n' "$before" | sort) <(ls -1 "$state/runs" 2>/dev/null | sort) | tail -1)"
+        run_id="$(comm -13 <(printf '%s\n' "$before" | sort) <(ls -1 "$runs_local" 2>/dev/null | sort) | tail -1)"
         [ -n "$run_id" ] && printf '%s\n' "$run_id" >"$state/$block.run-id"
     fi
     echo "$block-run-id=$run_id" >>"$receipt/summary.txt"
+    loe_copy_runs "$runs_local" "$state/runs"
     case "$block_rc" in
         0|3) touch "$state/$block.done"; rm -f "$state/$block.run-id" ;;
         2)
-            if grep -q '"quota_exhausted"' "$state/runs/$run_id/proxy-ledger.jsonl" 2>/dev/null; then
+            if grep -q '"quota_exhausted"' "$runs_local/$run_id/proxy-ledger.jsonl" 2>/dev/null; then
                 printf 'job=%s block=%s run=%s\n' "$job_id" "$block" "$run_id" >"$state/quota-halt"
                 echo "quota_halt=1" >>"$receipt/summary.txt"
             fi
