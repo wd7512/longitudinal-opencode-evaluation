@@ -2,13 +2,14 @@
 # Fixed settings shared by every job in this folder. Change them only in a commit, and record
 # the reason in docs/how-to/how-to-run-on-isambard.md. Sourced by the .sbatch scripts.
 
-# Host: Isambard 3 MACS, AMD EPYC Milan (x86_64), 128 of a node's 256 CPUs and 240 GB.
-# milan refuses whole-node jobs; these must match the #SBATCH lines in every job.
-# Machine checks ask for less memory (96 GB): they run oracle and do-nothing trials, which need far
-# less, and 240 GB only fits an otherwise empty node. They keep 128 CPUs because HRR compares the
-# CPU count Docker reports with the study run's; it reads the node's total memory, not the job's.
+# Host: Isambard 3 MACS, AMD EPYC Milan (x86_64), 32 of a node's 256 CPUs and 240 GB.
+# milan refuses whole-node jobs; these must match the #SBATCH lines in every job (probes excepted).
+# 32 CPUs: a block runs at most 4 trials of tasks declaring 1-4 CPUs. Containers are not CPU-capped
+# here, so tasks see all 32 (nproc, make -j); every job uses the same count, and HRR refuses a run
+# whose machine check saw a different one. Machine checks ask for less memory (96 GB): oracle and
+# do-nothing trials need far less. HRR reads the node's total memory, not the job's.
 LOE_PARTITION=milan
-LOE_CPUS=128
+LOE_CPUS=32
 LOE_MEM_MB=245760
 LOE_CHECK_MACHINE_MEM_MB=98304
 LOE_ARCH=x86_64
