@@ -1,0 +1,27 @@
+# Machine check (spec §4.3): oracle and do-nothing for the 10 wave-1 tasks on the study host at the
+# study job size (64 CPUs), on the tasks commit with the offline tasks (994a27d). Replaces
+# tasks-b7da4b5-c4 for wave 1's restart. Every task declares no-network, so the whole container,
+# verifier included, is offline (HRR 0.1.8 #276).
+# Output: inputs/machine-check/tasks-994a27d-c4.json.
+name: loe-mc-tasks-994a27d-c4
+model: opencodego/deepseek-v4.1-flash
+variant: high
+task_order: as_listed
+repetitions: 1
+concurrency: 4
+tasks:
+  git:
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 994a27d04adb4cc5579dda89ed48543681994be6
+  include: [log-summary-date-ranges, fix-ocaml-gc, kv-store-grpc, count-dataset-tokens, torch-tensor-parallelism, dna-insert, etree-xml-diff-patch, httpx-streaming-json-iteration, swebenchverified-fix-django-mti-parent-link, algotune-optimize-matrix-sqrt]
+  exclude: []
+  images: prebuilt
+  host_ports: none
+machine_check: ../../machine-check/tasks-994a27d-c4.json
+arms:
+  - {label: oc-1.0.223, harness: opencode, commit: 01237c5325f5c3eda142f459b22f902b5aa07d7c}
+  - {label: oc-1.19.6, harness: opencode, commit: f4e363c8295fa90a03dddc451882fffe8fbce357}
+  - {label: oc-2.0.32, harness: opencode, commit: 843a6c514e606b436a7fe713422ace0a93ad3d61}
+  - {label: oc-2.4.3, harness: opencode, commit: 4e517ca4987fd57daffef1b47dd16c31c165b114}
+proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}
