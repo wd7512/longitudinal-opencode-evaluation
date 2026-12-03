@@ -1,0 +1,27 @@
+# Offline task variants: oracle and do-nothing for the 28 panel tasks that had internet, now declaring
+# network_mode = "no-network" (whole container offline on Isambard, verifier included, HRR 0.1.8 #276).
+# Task repo branch offline-tasks: the 11 Terminal-Bench tasks build FROM their published image plus what they
+# need offline (test tools, solution packages, sources, Hugging Face data). Passes if every task that passed
+# online (tasks-b7da4b5-internet28-online-c4) passes here. Not a study input until the owner decides.
+name: loe-mc-tasks-17a1936-offline28-c4
+model: opencodego/deepseek-v4.1-flash
+variant: high
+task_order: as_listed
+repetitions: 1
+concurrency: 4
+tasks:
+  git:
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 17a19364046fb0ad23a722c188fa3162e7b9418f
+  include: [count-dataset-tokens, fix-ocaml-gc, kv-store-grpc, log-summary-date-ranges, torch-tensor-parallelism, dna-insert, build-pov-ray, cybergym-arvo-368, dacode-predict-essay-scores, hf-model-inference, large-scale-text-editing, nginx-request-logging, pypi-server, bix-cpg-density-jackdaw, cybergym-ossfuzz-42m, algotune-optimize-matrix-sqrt, codepde-solve-navier-stokes-1d, featurebench-add-feature-lightning-hooks, gso-speedup-numpy-strings, algotune-optimize-lti-sim, algotune-optimize-ode-seirs, bix-diff-expr-mirna, build-word2vec-pipeline, featurebench-add-feature-mlflow-bedrock-autolog, featurebench-add-feature-mlflow-unity-catalog, featurebench-add-feature-xarray-backend-chunks, gso-speedup-pandas-merge, qcircuitbench-design-ternary-simon-circuit-n3]
+  exclude: []
+  images: prebuilt
+  host_ports: none
+machine_check: ../../machine-check/tasks-17a1936-offline28-c4.json
+arms:
+  - {label: oc-1.0.223, harness: opencode, commit: 01237c5325f5c3eda142f459b22f902b5aa07d7c}
+  - {label: oc-1.19.6, harness: opencode, commit: f4e363c8295fa90a03dddc451882fffe8fbce357}
+  - {label: oc-2.0.32, harness: opencode, commit: 843a6c514e606b436a7fe713422ace0a93ad3d61}
+  - {label: oc-2.4.3, harness: opencode, commit: 4e517ca4987fd57daffef1b47dd16c31c165b114}
+proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}
