@@ -1,5 +1,6 @@
-# Wave 1: the first 10 panel tasks, 4 releases x 5 repetitions (50 blocks, 200 study trials).
-# Tasks pinned at the task-repo commit the HRR 0.1.7 machine check tested (receipts/check-machine-91711).
+# Wave 1: the first panel tasks (9 since the speed tasks were dropped), 4 releases x 5 repetitions
+# (45 blocks, 180 study trials). Restarted 2026-12-03 on the offline tasks with prebuilt images,
+# at 64 CPUs and 160 GB (see attempts.md); pinned at the commit machine check tasks-824800a-c4 tested.
 # Concurrency 4; kv-store-grpc and torch-tensor-parallelism listen on ports, so their blocks run at 1.
 # Memory (spec v0.2 change 10): kill above 4x the task's declared memory, warn above 1x.
 name = "wave-1"
@@ -11,12 +12,11 @@ variant = "high"
 
 [tasks]
 pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
-pins_commit = "b7da4b5236206019ac1b297137cad91170455766"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
 include = [
   "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
   "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
   "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
-  "algotune-optimize-matrix-sqrt",
 ]
 host_ports = "none"
 

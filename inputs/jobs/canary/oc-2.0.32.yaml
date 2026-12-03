@@ -1,5 +1,6 @@
 # Wiring check for one version: HRR's say-hello canary, then one trial of the pilot task.
 # One job file per version, so each version's wiring is qualified in a run of its own.
+# The pilot task is the offline version (no-network): the agent reaches the model only through HRR's relay.
 name: loe-canary-oc-2.0.32
 model: opencodego/deepseek-v4.1-flash
 variant: high
@@ -8,12 +9,12 @@ repetitions: 1
 concurrency: 1
 tasks:
   git:
-    url: https://github.com/wd7512/tb21-arm64.git
-    commit: bbc977328556e13ee4fac239d628d5f91473d322
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 824800aec4110f9cc8b7cb03061738e0d7ab7c57
   include: [log-summary-date-ranges]
   exclude: []
   images: prebuilt
-machine_check: ../../machine-check.json
+machine_check: ../../machine-check/tasks-824800a-c4.json
 arms:
   - {label: oc-2.0.32, harness: opencode, commit: 843a6c514e606b436a7fe713422ace0a93ad3d61}
 proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
