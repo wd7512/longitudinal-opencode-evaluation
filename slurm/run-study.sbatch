@@ -50,7 +50,10 @@ loe_start_engine || exit 1
 trap 'loe_copy_runs "$runs_local" "$state/runs"; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_userns rm -rf "$runs_local" >>"$log" 2>&1; loe_cleanup' EXIT
 [ -e "$runs_local" ] && { loe_userns rm -rf "$runs_local" >>"$log" 2>&1 || { echo "refusing: stale $runs_local on $(hostname) cannot be removed" >>"$receipt/summary.txt"; exit 1; }; }
 mkdir -p "$runs_local"
-cp -a "$state/runs/." "$runs_local/" 2>>"$log"
+for kept in "$state/runs"/*/; do
+    case "$kept" in *.copying/) continue ;; esac
+    [ -d "$kept" ] && cp -a "$kept" "$runs_local/" 2>>"$log"
+done
 load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1
 loe_load_key || exit 1

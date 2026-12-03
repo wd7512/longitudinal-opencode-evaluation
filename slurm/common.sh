@@ -43,13 +43,28 @@ loe_userns() {
     "$work/docker-rootless-extras/rootlesskit" --net=host "$@"
 }
 
-# Copy a run folder tree between node-local /tmp and scratch, reading subuid-owned files through
-# the user namespace. Ownership is not kept: scratch (Lustre) refuses chown to mapped subuids.
+# Copy each run folder from node-local /tmp to scratch, reading subuid-owned files through the user
+# namespace. Ownership is not kept: scratch (Lustre) refuses chown to mapped subuids. Each folder is
+# copied to <name>.copying and then swapped in, so the scratch copy mirrors the node (folders HRR
+# moved, such as set-aside trials, do not linger) and a failed copy leaves the previous one intact.
 loe_copy_runs() {
+    local src name copying failed=0
     mkdir -p "$2"
-    chmod -R u+w "$2" 2>>"$log"
-    loe_userns cp -r --preserve=mode,timestamps "$1/." "$2/" >>"$log" 2>&1 \
-        || echo "warning: copy $1 -> $2 incomplete" >>"$receipt/summary.txt"
+    for src in "$1"/*/; do
+        [ -d "$src" ] || continue
+        name="$(basename "$src")"
+        case "$name" in *.copying) continue ;; esac
+        copying="$2/$name.copying"
+        if [ -e "$copying" ]; then chmod -R u+w "$copying"; rm -rf "$copying"; fi
+        if loe_userns cp -r --preserve=mode,timestamps "$src" "$copying" >>"$log" 2>&1; then
+            if [ -e "$2/$name" ]; then chmod -R u+w "$2/$name"; rm -rf "$2/$name"; fi
+            mv "$copying" "$2/$name"
+        else
+            failed=1
+            echo "warning: copy $src -> $2/$name failed; previous copy kept, partial copy in $copying" >>"$receipt/summary.txt"
+        fi
+    done 2>>"$log"
+    return "$failed"
 }
 
 # True when the run's latest halt (this pass, not an earlier one of a resumed run) is a quota halt.
