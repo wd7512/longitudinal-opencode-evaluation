@@ -72,6 +72,10 @@ git clone https://github.com/wd7512/longitudinal-opencode-evaluation $SCRATCHDIR
 `slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node,
 partition, CPU count or memory differs, the uv checksum or version differs, or the engine started with another
 driver.
+Every job asks for 128 CPUs and 240 GB, except machine checks, which ask for 128 CPUs and 96 GB
+(2026-12-03): 240 GB fits only an otherwise empty node, and on a busy `milan` a check queued for
+10 hours. Oracle and do-nothing trials need far less. The CPU count stays the same because HRR
+refuses a study run whose machine check saw a different CPU count.
 
 ## Jobs
 

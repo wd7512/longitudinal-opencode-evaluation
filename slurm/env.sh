@@ -4,9 +4,13 @@
 
 # Host: Isambard 3 MACS, AMD EPYC Milan (x86_64), 128 of a node's 256 CPUs and 240 GB.
 # milan refuses whole-node jobs; these must match the #SBATCH lines in every job.
+# Machine checks ask for less memory (96 GB): they run oracle and do-nothing trials, which need far
+# less, and 240 GB only fits an otherwise empty node. They keep 128 CPUs because HRR compares the
+# CPU count Docker reports with the study run's; it reads the node's total memory, not the job's.
 LOE_PARTITION=milan
 LOE_CPUS=128
 LOE_MEM_MB=245760
+LOE_CHECK_MACHINE_MEM_MB=98304
 LOE_ARCH=x86_64
 
 # Tools. uv is the pre-staged static build; its tarball sha256 is checked before use.
@@ -31,11 +35,12 @@ LOE_ENV_FILE="$SCRATCHDIR/.secrets/loe-opencode-go.env"
 
 # Refuse to run unless everything above holds; then print the identity lines for summary.txt.
 loe_preflight() {
-    local fail=0
+    local fail=0 mem_mb="$LOE_MEM_MB"
+    [ "$job_kind" = check-machine ] && mem_mb="$LOE_CHECK_MACHINE_MEM_MB"
     [ "$(uname -m)" = "$LOE_ARCH" ] || { echo "refusing: arch $(uname -m) != $LOE_ARCH"; fail=1; }
     [ "${SLURM_JOB_PARTITION:-}" = "$LOE_PARTITION" ] || { echo "refusing: partition ${SLURM_JOB_PARTITION:-none} != $LOE_PARTITION"; fail=1; }
     [ "${SLURM_CPUS_PER_TASK:-}" = "$LOE_CPUS" ] || { echo "refusing: cpus ${SLURM_CPUS_PER_TASK:-none} != $LOE_CPUS"; fail=1; }
-    [ "${SLURM_MEM_PER_NODE:-}" = "$LOE_MEM_MB" ] || { echo "refusing: mem ${SLURM_MEM_PER_NODE:-none} != $LOE_MEM_MB"; fail=1; }
+    [ "${SLURM_MEM_PER_NODE:-}" = "$mem_mb" ] || { echo "refusing: mem ${SLURM_MEM_PER_NODE:-none} != $mem_mb"; fail=1; }
     [ -z "$(git -C "$LOE_REPO" status --porcelain)" ] || { echo "refusing: $LOE_REPO has uncommitted changes"; fail=1; }
     [ "$(sha256sum "$LOE_UV_TARBALL" | cut -d' ' -f1)" = "$LOE_UV_SHA256" ] || { echo "refusing: uv tarball checksum"; fail=1; }
     [ "$("$LOE_UV_DIR/uv" --version | cut -d' ' -f1-2)" = "$LOE_UV_VERSION" ] || { echo "refusing: uv version"; fail=1; }
