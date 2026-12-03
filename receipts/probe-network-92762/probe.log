@@ -1,0 +1,265 @@
+== A inventory
+6.4.0-150700.53.90-default
+slirp4netns: /usr/bin/slirp4netns
+pasta: missing
+vpnkit: missing
+nft: missing
+iptables: missing
+newuidmap: /usr/bin/newuidmap
+unshare: /usr/bin/unshare
+/boot/config-6.4.0-150700.53.90-default
+/proc/config.gz
+CONFIG_NF_TABLES=m
+CONFIG_NFT_FIB_INET=m
+CONFIG_BRIDGE=m
+CONFIG_VETH=m
+cat: /proc/sys/user/max_net_namespaces: Cannot allocate memory
+== unshare_net: unshare -rn true
+usage: server.py [-h] [--cgi] [--bind ADDRESS] [port]
+server.py: error: unrecognized arguments: --directory /tmp/loe-probe-network-92762
+== b_pull: docker pull -q python:3.13.7-slim-bookworm
+docker.io/library/python:3.13.7-slim-bookworm
+== b_host_internet: docker run --rm --network host python:3.13.7-slim-bookworm python -c import socket; socket.create_connection(("pypi.org", 443), timeout=8); print("reached pypi.org")
+reached pypi.org
+== b_none_internet_blocked: sh -c ! docker run --rm --network none python:3.13.7-slim-bookworm python -c 'import socket; socket.create_connection(("pypi.org", 443), timeout=8); print("reached pypi.org")'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import socket; socket.create_connection(("pypi.org", 443), timeout=8); print("reached pypi.org")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 840, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+== b_none_unix_socket: docker run --rm --network none -v /tmp/loe-probe-network-92762/sock:/sock python:3.13.7-slim-bookworm python -c import socket; s=socket.socket(socket.AF_UNIX); s.connect("/sock/proxy.sock"); s.sendall(b"GET / HTTP/1.0\r\n\r\n"); d=s.recv(200); print(d); assert b"200" in d
+b'HTTP/1.0 200 OK\r\nServer: BaseHTTP/0.6 Python/3.6.15\r\nDate: Thu, 03 Dec 2026 14:06:34 GMT\r\n\r\n'
+== b_default_network_run: docker run --rm python:3.13.7-slim-bookworm true
+== C engine with net=slirp4netns
++ case "$1" in
++ '[' -w /tmp/loe-probe-network-92762/run ']'
++ '[' -d /home/b36cb/wwdennis.b36cb ']'
++ rootlesskit=
++ for f in docker-rootlesskit rootlesskit
++ command -v docker-rootlesskit
++ for f in docker-rootlesskit rootlesskit
++ command -v rootlesskit
++ rootlesskit=rootlesskit
++ break
++ '[' -z rootlesskit ']'
++ : /tmp/loe-probe-network-92762/run/containerd-rootless
++ '[' -e /tmp/loe-probe-network-92762/run/containerd-rootless ']'
++ : /tmp/loe-probe-network-92762/run/dockerd-rootless
++ : slirp4netns
++ : ''
++ : ''
++ : auto
++ : auto
++ : false
++ : true
++ net=slirp4netns
++ port_driver=
++ mtu=
++ '[' -z slirp4netns ']'
++ '[' slirp4netns = host ']'
++ '[' -z '' ']'
++ case "$net" in
++ mtu=65520
++ '[' -z '' ']'
++ '[' slirp4netns = pasta ']'
++ port_driver=builtin
++ host_loopback=--disable-host-loopback
++ '[' false = false ']'
++ host_loopback=
++ dockerd=dockerd
++ '[' -z '' ']'
++ _DOCKERD_ROOTLESS_CHILD=1
++ export _DOCKERD_ROOTLESS_CHILD
+++ id -u
++ '[' 1483808357 = 0 ']'
++ command -v selinuxenabled
++ case "$DOCKERD_ROOTLESS_ROOTLESSKIT_DETACH_NETNS" in
++ DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS='--detach-netns '
++ exec rootlesskit --state-dir=/tmp/loe-probe-network-92762/run/dockerd-rootless --net=slirp4netns --mtu=65520 --slirp4netns-sandbox=auto --slirp4netns-seccomp=auto --port-driver=builtin --copy-up=/etc --copy-up=/run --propagation=rslave --detach-netns /tmp/loe-probe-network-92762/docker-rootless-extras/dockerd-rootless.sh --exec-opt native.cgroupdriver=cgroupfs --host unix:///tmp/loe-probe-network-92762/run/docker.sock --data-root /tmp/loe-probe-network-92762/data --exec-root /tmp/loe-probe-network-92762/exec --pidfile /tmp/loe-probe-network-92762/run/docker.pid --config-file /tmp/loe-probe-network-92762/daemon.json --storage-driver vfs
+time="2026-12-03T14:06:36Z" level=warning msg="[rootlesskit:parent] specifying --disable-host-loopback is highly recommended to prohibit connecting to 127.0.0.1:* on the host namespace (requires pasta, slirp4netns, or VPNKit)"
+time="2026-12-03T14:06:36Z" level=warning msg="[rootlesskit:parent] The host root filesystem is mounted as \"\". Setting child propagation to \"rslave\" is not supported."
++ case "$1" in
++ '[' -w /tmp/loe-probe-network-92762/run ']'
++ '[' -d /home/b36cb/wwdennis.b36cb ']'
++ rootlesskit=
++ for f in docker-rootlesskit rootlesskit
++ command -v docker-rootlesskit
++ for f in docker-rootlesskit rootlesskit
++ command -v rootlesskit
++ rootlesskit=rootlesskit
++ break
++ '[' -z rootlesskit ']'
++ : /tmp/loe-probe-network-92762/run/containerd-rootless
++ '[' -e /tmp/loe-probe-network-92762/run/containerd-rootless ']'
++ : /tmp/loe-probe-network-92762/run/dockerd-rootless
++ : slirp4netns
++ : ''
++ : ''
++ : auto
++ : auto
++ : false
++ : true
++ net=slirp4netns
++ port_driver=
++ mtu=
++ '[' -z slirp4netns ']'
++ '[' slirp4netns = host ']'
++ '[' -z '' ']'
++ case "$net" in
++ mtu=65520
++ '[' -z '' ']'
++ '[' slirp4netns = pasta ']'
++ port_driver=builtin
++ host_loopback=--disable-host-loopback
++ '[' false = false ']'
++ host_loopback=
++ dockerd=dockerd
++ '[' -z 1 ']'
++ '[' 1 = 1 ']'
++ rm -f /run/docker /run/containerd /run/xtables.lock
++ '[' -n '' ']'
+++ stat -c %T -f /etc
++ '[' tmpfs = tmpfs ']'
++ '[' -L /etc/ssl ']'
++ mount_directory /etc/ssl --rbind
++ '[' -z 1 ']'
++ DIRECTORY=/etc/ssl
++ '[' '!' -d /etc/ssl ']'
+++ realpath /etc/ssl
++ DIRECTORY_REALPATH=/etc/.ro492527207/ssl
++ MOUNT_OPTIONS=--rbind
++ rm -rf /etc/ssl
++ mkdir -p /etc/ssl
++ mount --rbind /etc/.ro492527207/ssl /etc/ssl
++ netns=/proc/self/ns/net
++ case "$DOCKERD_ROOTLESS_ROOTLESSKIT_DETACH_NETNS" in
++ netns=/tmp/loe-probe-network-92762/run/dockerd-rootless/netns
++ nsenter -n/tmp/loe-probe-network-92762/run/dockerd-rootless/netns sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
++ nsenter -n/tmp/loe-probe-network-92762/run/dockerd-rootless/netns sysctl -w net.ipv6.conf.all.forwarding=1
+net.ipv6.conf.all.forwarding = 1
++ exec dockerd --exec-opt native.cgroupdriver=cgroupfs --host unix:///tmp/loe-probe-network-92762/run/docker.sock --data-root /tmp/loe-probe-network-92762/data --exec-root /tmp/loe-probe-network-92762/exec --pidfile /tmp/loe-probe-network-92762/run/docker.pid --config-file /tmp/loe-probe-network-92762/daemon.json --storage-driver vfs
+time="2026-12-03T14:06:36.327807074Z" level=info msg="Starting up"
+time="2026-12-03T14:06:36.328428685Z" level=warning msg="Running in rootless mode. This mode has feature limitations."
+time="2026-12-03T14:06:36.328458011Z" level=info msg="Running with RootlessKit integration"
+time="2026-12-03T14:06:36.330130191Z" level=warning msg="could not change group /tmp/loe-probe-network-92762/run/docker.sock to docker: group docker not found"
+time="2026-12-03T14:06:36.330289571Z" level=info msg="containerd not running, starting managed containerd"
+time="2026-12-03T14:06:36.330996794Z" level=info msg="started new containerd process" address=/tmp/loe-probe-network-92762/exec/containerd/containerd.sock binary=/tmp/loe-probe-network-92762/docker/containerd module=supervisor pid=2744930
+time="2026-12-03T14:06:36Z" level=warning msg="Configuration migrated from version 2, use `containerd config migrate` to avoid migration" t="7.644µs"
+time="2026-12-03T14:06:36.343720536Z" level=info msg="starting containerd" revision=b7a25261e029d68978bbf290df0a62fc819b3c51 version=v2.4.2
+time="2026-12-03T14:06:36.343861282Z" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+time="2026-12-03T14:06:36.344100242Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/tmp/loe-probe-network-92762/data/containerd/daemon/io.containerd.content.v1.content
+time="2026-12-03T14:06:36.344138484Z" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+time="2026-12-03T14:06:36.344165124Z" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+time="2026-12-03T14:06:36.344225327Z" level=warning msg="failed to load plugin" error="mkdir /opt/containerd: permission denied" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+time="2026-12-03T14:06:36.344246698Z" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+time="2026-12-03T14:06:36.344264611Z" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+time="2026-12-03T14:06:36.344298706Z" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+time="2026-12-03T14:06:36.344319214Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344391761Z" level=info msg="skip loading plugin" error="no scratch file generator: skip plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344417900Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344437177Z" level=info msg="skip loading plugin" error="devmapper not configured: skip plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344454108Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344543837Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344762539Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344811382Z" level=info msg="skip loading plugin" error="lstat /tmp/loe-probe-network-92762/data/containerd/daemon/io.containerd.snapshotter.v1.zfs: no such file or directory: skip plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.344833313Z" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+time="2026-12-03T14:06:36.346009429Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.346757649Z" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-12-03T14:06:36.346835165Z" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+time="2026-12-03T14:06:36.346908733Z" level=info msg="metadata content store policy set" policy=shared
+time="2026-12-03T14:06:36.355072625Z" level=info msg="loading plugin" id=io.containerd.gc.v1.scheduler type=io.containerd.gc.v1
+time="2026-12-03T14:06:36.355125104Z" level=info msg="loading plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-12-03T14:06:36.355149770Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-12-03T14:06:36.355168676Z" level=info msg="loading plugin" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-12-03T14:06:36.355194104Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-12-03T14:06:36.355212579Z" level=info msg="loading plugin" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-12-03T14:06:36.355231925Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-12-03T14:06:36.355249448Z" level=info msg="loading plugin" id=io.containerd.nri.v1.nri type=io.containerd.nri.v1
+time="2026-12-03T14:06:36.355350439Z" level=info msg="built-in NRI default validator is disabled"
+time="2026-12-03T14:06:36.355395523Z" level=info msg="runtime interface created"
+time="2026-12-03T14:06:36.355412145Z" level=info msg="created NRI interface"
+time="2026-12-03T14:06:36.355429337Z" level=info msg="loading plugin" id=io.containerd.ttrpc.v1.otelttrpc type=io.containerd.ttrpc.v1
+time="2026-12-03T14:06:36.355448363Z" level=info msg="loading plugin" id=io.containerd.service.v1.containers-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.355469373Z" level=info msg="loading plugin" id=io.containerd.service.v1.content-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.355487737Z" level=info msg="loading plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-12-03T14:06:36.355599117Z" level=info msg="skip loading plugin" error="failed to check mkfs.erofs availability: failed to run mkfs.erofs --help: exec: \"mkfs.erofs\": executable file not found in $PATH: skip plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-12-03T14:06:36.355624124Z" level=info msg="loading plugin" id=io.containerd.mount-manager.v1.bolt type=io.containerd.mount-manager.v1
+time="2026-12-03T14:06:36.356214837Z" level=info msg="loading plugin" id=io.containerd.differ.v1.walking type=io.containerd.differ.v1
+time="2026-12-03T14:06:36.356256526Z" level=info msg="loading plugin" id=io.containerd.service.v1.diff-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.356285510Z" level=info msg="loading plugin" id=io.containerd.service.v1.images-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.356307983Z" level=info msg="loading plugin" id=io.containerd.service.v1.introspection-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.356327169Z" level=info msg="loading plugin" id=io.containerd.service.v1.namespaces-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.356345834Z" level=info msg="loading plugin" id=io.containerd.service.v1.snapshots-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.356365431Z" level=info msg="loading plugin" id=io.containerd.shim.v1.manager type=io.containerd.shim.v1
+time="2026-12-03T14:06:36.356385659Z" level=info msg="loading plugin" id=io.containerd.runtime.v2.task type=io.containerd.runtime.v2
+time="2026-12-03T14:06:36.356514482Z" level=info msg="loading plugin" id=io.containerd.service.v1.tasks-service type=io.containerd.service.v1
+time="2026-12-03T14:06:36.356547775Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.containers type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356569095Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.content type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356587149Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.diff type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356606034Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.events type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356625301Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.images type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356644467Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.introspection type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356662922Z" level=info msg="loading plugin" id=io.containerd.lease.v1.manager type=io.containerd.lease.v1
+time="2026-12-03T14:06:36.356681947Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.leases type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356702566Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.mounts type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356721272Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.namespaces type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356747761Z" level=info msg="loading plugin" id=io.containerd.sandbox.controller.v1.shim type=io.containerd.sandbox.controller.v1
+time="2026-12-03T14:06:36.356876724Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandbox-controllers type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356918363Z" level=info msg="loading plugin" id=io.containerd.sandbox.store.v1.local type=io.containerd.sandbox.store.v1
+time="2026-12-03T14:06:36.356952557Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandboxes type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356972505Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.snapshots type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.356990218Z" level=info msg="loading plugin" id=io.containerd.streaming.v1.manager type=io.containerd.streaming.v1
+time="2026-12-03T14:06:36.357009104Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.streaming type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.357034842Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.tasks type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.357056724Z" level=info msg="loading plugin" id=io.containerd.transfer.v1.local type=io.containerd.transfer.v1
+time="2026-12-03T14:06:36.357095887Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.transfer type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.357119241Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.version type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.357138397Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.healthcheck type=io.containerd.grpc.v1
+time="2026-12-03T14:06:36.357157714Z" level=info msg="loading plugin" id=io.containerd.server.v1.ttrpc type=io.containerd.server.v1
+time="2026-12-03T14:06:36.357231262Z" level=info msg="loading plugin" id=io.containerd.monitor.container.v1.restart type=io.containerd.monitor.container.v1
+time="2026-12-03T14:06:36.357299772Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-prometheus type=io.containerd.metrics.v1
+time="2026-12-03T14:06:36.357347431Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-otel type=io.containerd.metrics.v1
+time="2026-12-03T14:06:36.357377708Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc type=io.containerd.server.v1
+time="2026-12-03T14:06:36.359458348Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-12-03T14:06:36.359490439Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-12-03T14:06:36.359509184Z" level=info msg="loading plugin" id=io.containerd.http.v1.pprof type=io.containerd.http.v1
+time="2026-12-03T14:06:36.359556403Z" level=info msg="loading plugin" id=io.containerd.server.v1.debug type=io.containerd.server.v1
+time="2026-12-03T14:06:36.359720422Z" level=info msg=serving... address=/tmp/loe-probe-network-92762/exec/containerd/containerd.sock.ttrpc
+time="2026-12-03T14:06:36.359755658Z" level=info msg="starting GRPC server" address=/tmp/loe-probe-network-92762/exec/containerd/containerd.sock gid=0 uid=0
+time="2026-12-03T14:06:36.359826041Z" level=info msg=serving... address=/tmp/loe-probe-network-92762/exec/containerd/containerd.sock
+time="2026-12-03T14:06:36.359903156Z" level=info msg=serving... address=/tmp/loe-probe-network-92762/exec/containerd/containerd-debug.sock
+time="2026-12-03T14:06:36.359937982Z" level=info msg="containerd successfully booted in 0.017210s"
+time="2026-12-03T14:06:36.362654801Z" level=info msg="started managed containerd" binary=/tmp/loe-probe-network-92762/docker/containerd module=supervisor pid=2744930
+time="2026-12-03T14:06:36.362805525Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-12-03T14:06:36.362997206Z" level=info msg="CDI directory does not exist, skipping" dir=/tmp/loe-probe-network-92762/run/cdi
+time="2026-12-03T14:06:36.363024868Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-12-03T14:06:36.363042892Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-12-03T14:06:36.363059303Z" level=info msg="CDI directory does not exist, skipping" dir=/home/b36cb/wwdennis.b36cb/.config/cdi
+time="2026-12-03T14:06:36.377148869Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-12-03T14:06:36.377220975Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-12-03T14:06:36.377250701Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-12-03T14:06:36.377595661Z" level=info msg="Creating a containerd client" address=/tmp/loe-probe-network-92762/exec/containerd/containerd.sock timeout=1m0s
+time="2026-12-03T14:06:36.378109890Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/tmp/loe-probe-network-92762/data/plugins/storage
+time="2026-12-03T14:06:36.380154782Z" level=info msg="Loading containers: start."
+time="2026-12-03T14:06:36.380205117Z" level=info msg="NRI is disabled"
+time="2026-12-03T14:06:36.380233260Z" level=info msg="[graphdriver] trying configured driver: vfs"
+time="2026-12-03T14:06:36.381683222Z" level=info msg="Restoring containers: start."
+time="2026-12-03T14:06:36.394923598Z" level=info msg="Deleting nftables IPv4 rules" error="running nft: ../../src/mnl.c:45: Unable to initialize Netlink socket: Protocol not supported\n exit status 3"
+time="2026-12-03T14:06:36.406609396Z" level=info msg="Deleting nftables IPv6 rules" error="running nft: ../../src/mnl.c:45: Unable to initialize Netlink socket: Protocol not supported\n exit status 3"
+time="2026-12-03T14:06:36.406643240Z" level=info msg="skipping firewalld management for rootless mode"
+time="2026-12-03T14:06:37.643650877Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-12-03T14:06:37.644168493Z" level=info msg="stopping containerd healthcheck following graceful shutdown" binary=/tmp/loe-probe-network-92762/docker/containerd module=supervisor pid=2744930
+time="2026-12-03T14:06:37.644447658Z" level=info msg="stopping event stream following graceful shutdown" error="context canceled" module=libcontainerd namespace=plugins.moby
+time="2026-12-03T14:06:38.645265514Z" level=info msg="Daemon shutdown complete" error="failed to start daemon: Error initializing network controller: error obtaining controller instance: failed to register \"bridge\" driver: failed to create NAT chain DOCKER: iptables failed: iptables --wait -t nat -N DOCKER: iptables v1.8.7 (legacy): can't initialize iptables table `nat': Table does not exist (do you need to insmod?)\nPerhaps iptables or your kernel needs to be upgraded.\n (exit status 3)"
+failed to start daemon: Error initializing network controller: error obtaining controller instance: failed to register "bridge" driver: failed to create NAT chain DOCKER: iptables failed: iptables --wait -t nat -N DOCKER: iptables v1.8.7 (legacy): can't initialize iptables table `nat': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+ (exit status 3)
+[rootlesskit:child ] error: command [/tmp/loe-probe-network-92762/docker-rootless-extras/dockerd-rootless.sh --exec-opt native.cgroupdriver=cgroupfs --host unix:///tmp/loe-probe-network-92762/run/docker.sock --data-root /tmp/loe-probe-network-92762/data --exec-root /tmp/loe-probe-network-92762/exec --pidfile /tmp/loe-probe-network-92762/run/docker.pid --config-file /tmp/loe-probe-network-92762/daemon.json --storage-driver vfs] exited: exit status 1
+[rootlesskit:parent] error: child exited: exit status 1

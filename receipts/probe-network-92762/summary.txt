@@ -1,0 +1,40 @@
+job=92762 kind=probe-network started=2026-12-03T14:06:20+00:00
+study_commit=d8d9db0eae5bd20cebbb3a84827991859d358f90
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=128 mem_mb=245760 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.8 hrr_commit=25f8bdc8b65e3e901d87794053696f85b5f2b6db
+has_slirp4netns=yes
+has_pasta=no
+has_vpnkit=no
+has_nft=no
+unshare_net=pass
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+b_pull=pass
+b_host_internet=pass
+b_none_internet_blocked=pass
+b_none_unix_socket=pass
+b_default_network_run=pass
+c_slirp4netns_engine=fail
+time="2026-12-03T14:06:36.377220975Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-12-03T14:06:36.377250701Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-12-03T14:06:36.377595661Z" level=info msg="Creating a containerd client" address=/tmp/loe-probe-network-92762/exec/containerd/containerd.sock timeout=1m0s
+time="2026-12-03T14:06:36.378109890Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/tmp/loe-probe-network-92762/data/plugins/storage
+time="2026-12-03T14:06:36.380154782Z" level=info msg="Loading containers: start."
+time="2026-12-03T14:06:36.380205117Z" level=info msg="NRI is disabled"
+time="2026-12-03T14:06:36.380233260Z" level=info msg="[graphdriver] trying configured driver: vfs"
+time="2026-12-03T14:06:36.381683222Z" level=info msg="Restoring containers: start."
+time="2026-12-03T14:06:36.394923598Z" level=info msg="Deleting nftables IPv4 rules" error="running nft: ../../src/mnl.c:45: Unable to initialize Netlink socket: Protocol not supported\n exit status 3"
+time="2026-12-03T14:06:36.406609396Z" level=info msg="Deleting nftables IPv6 rules" error="running nft: ../../src/mnl.c:45: Unable to initialize Netlink socket: Protocol not supported\n exit status 3"
+time="2026-12-03T14:06:36.406643240Z" level=info msg="skipping firewalld management for rootless mode"
+time="2026-12-03T14:06:37.643650877Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-12-03T14:06:37.644168493Z" level=info msg="stopping containerd healthcheck following graceful shutdown" binary=/tmp/loe-probe-network-92762/docker/containerd module=supervisor pid=2744930
+time="2026-12-03T14:06:37.644447658Z" level=info msg="stopping event stream following graceful shutdown" error="context canceled" module=libcontainerd namespace=plugins.moby
+time="2026-12-03T14:06:38.645265514Z" level=info msg="Daemon shutdown complete" error="failed to start daemon: Error initializing network controller: error obtaining controller instance: failed to register \"bridge\" driver: failed to create NAT chain DOCKER: iptables failed: iptables --wait -t nat -N DOCKER: iptables v1.8.7 (legacy): can't initialize iptables table `nat': Table does not exist (do you need to insmod?)\nPerhaps iptables or your kernel needs to be upgraded.\n (exit status 3)"
+failed to start daemon: Error initializing network controller: error obtaining controller instance: failed to register "bridge" driver: failed to create NAT chain DOCKER: iptables failed: iptables --wait -t nat -N DOCKER: iptables v1.8.7 (legacy): can't initialize iptables table `nat': Table does not exist (do you need to insmod?)
+Perhaps iptables or your kernel needs to be upgraded.
+ (exit status 3)
+[rootlesskit:child ] error: command [/tmp/loe-probe-network-92762/docker-rootless-extras/dockerd-rootless.sh --exec-opt native.cgroupdriver=cgroupfs --host unix:///tmp/loe-probe-network-92762/run/docker.sock --data-root /tmp/loe-probe-network-92762/data --exec-root /tmp/loe-probe-network-92762/exec --pidfile /tmp/loe-probe-network-92762/run/docker.pid --config-file /tmp/loe-probe-network-92762/daemon.json --storage-driver vfs] exited: exit status 1
+[rootlesskit:parent] error: child exited: exit status 1
+overall=done
+work_removed=1
+finished=2026-12-03T14:06:39+00:00

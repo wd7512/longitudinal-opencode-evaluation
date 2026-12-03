@@ -1,0 +1,3 @@
+job=92761 kind=probe-network started=2026-12-03T14:05:31+00:00
+refusing: cpus 16 != 128
+refusing: mem 32768 != 245760
