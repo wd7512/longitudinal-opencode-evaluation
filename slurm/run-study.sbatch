@@ -11,13 +11,16 @@
 # Runs, or resumes, every block of one study, in block order, inside one allocation.
 #   LOE_STUDY=<name>  the study folder inputs/studies/<name>/ (study.toml, block-NN.yaml), committed
 #   LOE_STOP_MARGIN_MIN  minutes before the allocation ends to stop launching trials (default 30)
-# A block is one job file and one `hrr run`. hrr runs on node-local /tmp ($work/runs): trial
+# A block is one job file and one `hrr run`. hrr runs on node-local /tmp (/tmp/loe-runs/<study>,
+# the same path in every job, because Harbor records the absolute job folder and a resume in a
+# later job must find it at that path; HRR's Slurm guide requires it): trial
 # containers mount their log folders from the run folder, and scratch (Lustre) refuses the chown
 # that agents' archive extraction needs under rootless Docker. Run folders are copied from scratch
 # at start and back after each block and on exit. State lives on scratch in $LOE_ROOT/runs/<study>/:
 # <block>.run-id while a block is resumable, <block>.done once hrr exits 0 or 3. Evidence bundles
 # go to $LOE_ROOT/evidence/<study>/<block>/. hrr exit 2 is either the deadline (submit again to
-# resume) or a quota halt (quota_exhausted in the proxy ledger): then the job stops, writes
+# resume) or a quota halt (the run's latest `halt` event in run-events.jsonl has reason
+# quota_exhausted; older passes of a resumed run do not count): then the job stops, writes
 # quota_halt=1 and nothing is resumed or scored until the owner says so. Any other failure writes
 # <state>/failed; later jobs of the study refuse to start until it is read and removed, so a chain
 # of queued jobs (sbatch --dependency=afterany) stops at the first failed block.
@@ -41,11 +44,13 @@ stop_epoch=$((end_epoch - margin_min * 60))
 stop_at="$(date -d "@$stop_epoch" --iso-8601=seconds)"
 echo "stop_at=$stop_at" >>"$receipt/summary.txt"
 
-runs_local="$work/runs"
-mkdir -p "$state/runs" "$runs_local"
-cp -a "$state/runs/." "$runs_local/" 2>>"$log"
-trap 'loe_copy_runs "$runs_local" "$state/runs"; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
+runs_local="/tmp/loe-runs/$study"
+mkdir -p "$state/runs"
 loe_start_engine || exit 1
+trap 'loe_copy_runs "$runs_local" "$state/runs"; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_userns rm -rf "$runs_local" >>"$log" 2>&1; loe_cleanup' EXIT
+[ -e "$runs_local" ] && { loe_userns rm -rf "$runs_local" >>"$log" 2>&1 || { echo "refusing: stale $runs_local on $(hostname) cannot be removed" >>"$receipt/summary.txt"; exit 1; }; }
+mkdir -p "$runs_local"
+cp -a "$state/runs/." "$runs_local/" 2>>"$log"
 load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1
 loe_load_key || exit 1
@@ -74,7 +79,7 @@ for job in block-*.yaml; do
     case "$block_rc" in
         0|3) touch "$state/$block.done"; rm -f "$state/$block.run-id" ;;
         2)
-            if grep -q '"quota_exhausted"' "$runs_local/$run_id/proxy-ledger.jsonl" 2>/dev/null; then
+            if loe_quota_halt "$runs_local/$run_id/run-events.jsonl"; then
                 printf 'job=%s block=%s run=%s\n' "$job_id" "$block" "$run_id" >"$state/quota-halt"
                 echo "quota_halt=1" >>"$receipt/summary.txt"
             fi

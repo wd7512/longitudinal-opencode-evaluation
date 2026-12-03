@@ -47,8 +47,23 @@ loe_userns() {
 # the user namespace. Ownership is not kept: scratch (Lustre) refuses chown to mapped subuids.
 loe_copy_runs() {
     mkdir -p "$2"
+    chmod -R u+w "$2" 2>>"$log"
     loe_userns cp -r --preserve=mode,timestamps "$1/." "$2/" >>"$log" 2>&1 \
         || echo "warning: copy $1 -> $2 incomplete" >>"$receipt/summary.txt"
+}
+
+# True when the run's latest halt (this pass, not an earlier one of a resumed run) is a quota halt.
+loe_quota_halt() {
+    python3 - "$1" <<'PY'
+import json, sys
+halts = []
+with open(sys.argv[1]) as events:
+    for line in events:
+        event = json.loads(line)
+        if event.get("type") == "halt":
+            halts.append(event)
+sys.exit(0 if halts and halts[-1].get("reason") == "quota_exhausted" else 1)
+PY
 }
 
 loe_cleanup() {
