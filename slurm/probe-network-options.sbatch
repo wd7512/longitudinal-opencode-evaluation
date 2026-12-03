@@ -3,8 +3,8 @@
 #SBATCH --partition=milan
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=128
-#SBATCH --mem=240G
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=160G
 #SBATCH --time=00:45:00
 #SBATCH --output=../receipts/slurm-%x-%j.out
 

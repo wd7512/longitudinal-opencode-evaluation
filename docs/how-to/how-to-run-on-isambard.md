@@ -17,7 +17,7 @@ change log at the end of this page.
 | Item | Value | Why |
 | --- | --- | --- |
 | System | Isambard 3 MACS (`b36cb.macs3.isambard`) | x86_64 nodes; the task images are amd64. The main Isambard 3 `grace` partition is aarch64. |
-| Partition | `milan`, 32 CPUs and 240 GB on one node (machine checks: 96 GB) | AMD EPYC 7713. milan refuses whole-node jobs (about 128 CPUs per job at most) but has the most free nodes. Other users' jobs may share the node. |
+| Partition | `milan`, 32 CPUs and 160 GB on one node (machine checks: 96 GB) | AMD EPYC 7713. milan refuses whole-node jobs (about 128 CPUs per job at most) but has the most free nodes. Other users' jobs may share the node. |
 | uv | 0.12.13 static build at `$SCRATCHDIR/tools/`, tarball sha256 checked | Same Python resolver on every job. |
 | Python | uv-managed only (`UV_PYTHON_PREFERENCE=only-managed`) | Ignores the node's system Python. |
 | Docker | rootless 29.9.3, Compose 2.39.4, `overlay2` | Started by HRR's `scripts/slurm/docker-engine.sh`; no fallback to another engine or driver. |
@@ -72,12 +72,15 @@ git clone https://github.com/wd7512/longitudinal-opencode-evaluation $SCRATCHDIR
 `slurm/common.sh` refuses the job if the checkout has uncommitted changes, the node,
 partition, CPU count or memory differs, the uv checksum or version differs, or the engine started with another
 driver.
-Every job asks for 32 CPUs and 240 GB, except machine checks, which ask for 32 CPUs and 96 GB
-(2026-12-03): 240 GB fits only an otherwise empty node, and on a busy `milan` a check queued for
+Every job asks for 32 CPUs and 160 GB, except machine checks, which ask for 32 CPUs and 96 GB
+(2026-12-03). 160 GB is a block's worst case with a margin: four trials of an 8 GB task, each
+killed by HRR's watchdog at 4× (128 GB), plus about 10 GB for Docker and HRR, so the watchdog acts
+before Slurm's out-of-memory killer. The measured peak over 17 wave-1 blocks was 73 GB (job 92493).
+The earlier 240 GB fitted only an otherwise empty node, and on a busy `milan` a check queued for
 10 hours; oracle and do-nothing trials need far less. The CPU count is the same for every job
 because HRR refuses a study run whose machine check saw a different CPU count, and because
 containers are not CPU-capped here: tasks see the job's CPUs (`nproc`, `make -j`). Until
-2026-12-03 jobs asked for 128 CPUs; wave-1 blocks run at 128 are not mixed with ones at 32.
+2026-12-03 jobs asked for 128 CPUs and 240 GB; wave-1 blocks run at 128 are not mixed with ones at 32.
 
 ## Jobs
 
