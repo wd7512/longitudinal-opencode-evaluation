@@ -1,0 +1,7 @@
+job=92675 kind=study started=2026-12-03T10:59:00+00:00
+study_commit=7ec0b3ca4d7366e89224d47fb090d50ae03a3bb8
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=128 mem_mb=245760 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.8 hrr_commit=25f8bdc8b65e3e901d87794053696f85b5f2b6db
+study=wave-1 margin_min=30
+refusing: wave-1 halted on quota; see /scratch/b36cb/wwdennis.b36cb/loe/runs/wave-1/quota-halt
