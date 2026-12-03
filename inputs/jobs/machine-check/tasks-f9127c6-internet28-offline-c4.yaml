@@ -1,3 +1,8 @@
+# RESULT (2026-12-03): not valid as a network test. Isambard's rootless Docker has no bridge network, so HRR
+# runs every container on the host network (host_profile container_network: host) and Harbor cannot isolate one
+# container's network. The allowlist probe (check-machine-92741) was refused outright: "network_mode='allowlist'
+# is not supported by EnvironmentType.DOCKER environment". The offline probe ran, but whatever its egress rules
+# did was not confined to one trial, so its pass/fail split is not evidence of which tasks need internet.
 # Internet probe (offline): oracle and do-nothing for the 28 panel tasks whose agent phase has internet
 # (allow_internet = true, or no setting and Harbor's public default; panel-50.csv).
 # Offline: task repo branch probe/agent-offline adds [agent] network_mode = "no-network" to each; the
