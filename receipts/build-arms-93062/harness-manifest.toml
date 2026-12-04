@@ -1,0 +1,39 @@
+["opencode"."01237c5325f5c3eda142f459b22f902b5aa07d7c"]
+version = "1.0.223"
+withdrawn = false
+
+["opencode"."01237c5325f5c3eda142f459b22f902b5aa07d7c".images.amd64]
+ref = "hrr/opencode:01237c5325f5-amd64"
+digest = "sha256:5385594af88bd98704535ab2a8b9ed8dd853842162039e40eacc7c4473908134"
+build_method = "source"
+built_at = "2026-12-04"
+
+["opencode"."4e517ca4987fd57daffef1b47dd16c31c165b114"]
+version = "2.4.3"
+withdrawn = false
+
+["opencode"."4e517ca4987fd57daffef1b47dd16c31c165b114".images.amd64]
+ref = "hrr/opencode:4e517ca4987f-amd64"
+digest = "sha256:5aef636d7e653c638ae530959a97457ea6391f9c3e743959d3e02025357bc049"
+build_method = "source"
+built_at = "2026-12-04"
+
+["opencode"."843a6c514e606b436a7fe713422ace0a93ad3d61"]
+version = "2.0.32"
+withdrawn = false
+
+["opencode"."843a6c514e606b436a7fe713422ace0a93ad3d61".images.amd64]
+ref = "hrr/opencode:843a6c514e60-amd64"
+digest = "sha256:1d736ddbb87768ba124c8dcb1f8747fdee28c6568a5fefaf5a3a415925a962e7"
+build_method = "source"
+built_at = "2026-12-04"
+
+["opencode"."f4e363c8295fa90a03dddc451882fffe8fbce357"]
+version = "1.19.6"
+withdrawn = false
+
+["opencode"."f4e363c8295fa90a03dddc451882fffe8fbce357".images.amd64]
+ref = "hrr/opencode:f4e363c8295f-amd64"
+digest = "sha256:ebcff28133eefd0dca88e92b36503d6be74d22100971c7b94faf5989e83b8bb1"
+build_method = "source"
+built_at = "2026-12-04"
