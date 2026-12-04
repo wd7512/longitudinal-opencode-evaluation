@@ -1,6 +1,8 @@
 # Wave 1: the first panel tasks (9 since the speed tasks were dropped), 4 releases x 5 repetitions
 # (45 blocks, 180 study trials). Restarted 2026-12-03 on the offline tasks with prebuilt images,
 # at 64 CPUs and 160 GB (see attempts.md); pinned at the commit machine check tasks-824800a-c4 tested.
+# Exception: the five swebenchverified-fix-django-mti-parent-link blocks are hand-pinned to a3cbf21
+# (its agent environment offline), machine check tasks-a3cbf21-django-c4; see attempts.md.
 # Concurrency 4; kv-store-grpc and torch-tensor-parallelism listen on ports, so their blocks run at 1.
 # Memory (spec v0.2 change 10): kill above 4x the task's declared memory, warn above 1x.
 name = "wave-1"
