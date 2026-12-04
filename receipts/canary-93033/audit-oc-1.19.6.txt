@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/scratch/b36cb/wwdennis.b36cb/loe/repo/scripts/audit_canary.py", line 73, in <module>
+    raise SystemExit(main(Path(sys.argv[1]), Path(sys.argv[2])))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/b36cb/wwdennis.b36cb/loe/repo/scripts/audit_canary.py", line 35, in main
+    for line in (evidence_dir / "trials.jsonl").read_text().splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lfs1i3/home/b36cb/wwdennis.b36cb/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lfs1i3/home/b36cb/wwdennis.b36cb/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'trials.jsonl'

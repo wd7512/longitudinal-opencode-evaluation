@@ -1,0 +1,2 @@
+ok canary-job oc-1.0.223 say-hello__PtSyuP2 requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+audit=pass

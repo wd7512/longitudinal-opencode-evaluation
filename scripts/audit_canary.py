@@ -3,7 +3,8 @@
 Usage: python audit_canary.py RUN_DIR EVIDENCE_RUN_DIR
 Prints one line per trial and a final `audit=pass` or `audit=fail`. Exit code 0 only on pass.
 
-Pass needs, for every trial: every request sent `reasoning_effort` "high"; every response has a
+Pass needs, for every trial in trials.jsonl: at least one request (a trial whose harness never
+reached the model fails, whatever its reward); every request sent `reasoning_effort` "high"; every response has a
 finish reason and a usage block. Across the run: at least one response with tool calls, and every
 say-hello canary trial scored 1.0. The pilot-task trial's reward is reported, not judged: this
 checks wiring, not ability.
@@ -36,24 +37,30 @@ def main(run_dir: Path, evidence_dir: Path) -> int:
         row = json.loads(line)
         rewards[row["trial"]] = (row["location"], row["arm"], row["reward"], row.get("oom_source"))
     tool_responses = 0
-    for path in sorted(glob.glob(str(run_dir / "request-bodies" / "*.jsonl.gz"))):
-        trial = Path(path).name.removesuffix(".jsonl.gz")
+    bodies = {
+        Path(path).name.removesuffix(".jsonl.gz"): path
+        for path in glob.glob(str(run_dir / "request-bodies" / "*.jsonl.gz"))
+    }
+    for trial in sorted(set(bodies) | set(rewards)):
         effort, finish, usage, requests = Counter(), Counter(), 0, 0
-        with gzip.open(path, "rt") as handle:
-            for line in handle:
-                record = json.loads(line)
-                request = _load(record["request"])
-                response = record.get("response") or ""
-                if not isinstance(response, str):
-                    response = json.dumps(response)
-                requests += 1
-                effort[request.get("reasoning_effort") if isinstance(request, dict) else None] += 1
-                reasons = [r for r in re.findall(r'"finish_reason":"?([a-z_]+)', response) if r != "null"]
-                finish[reasons[-1] if reasons else "missing"] += 1
-                usage += '"usage":{' in response
-                tool_responses += '"tool_calls"' in response
+        lines = []
+        if trial in bodies:
+            with gzip.open(bodies[trial], "rt") as handle:
+                lines = handle.read().splitlines()
+        for line in lines:
+            record = json.loads(line)
+            request = _load(record["request"])
+            response = record.get("response") or ""
+            if not isinstance(response, str):
+                response = json.dumps(response)
+            requests += 1
+            effort[request.get("reasoning_effort") if isinstance(request, dict) else None] += 1
+            reasons = [r for r in re.findall(r'"finish_reason":"?([a-z_]+)', response) if r != "null"]
+            finish[reasons[-1] if reasons else "missing"] += 1
+            usage += '"usage":{' in response
+            tool_responses += '"tool_calls"' in response
         location, arm, reward, oom = rewards.get(trial, ("?", "?", None, None))
-        trial_ok = set(effort) == {"high"} and "missing" not in finish and usage == requests
+        trial_ok = requests > 0 and set(effort) == {"high"} and "missing" not in finish and usage == requests
         if location == "canary-job" and reward != 1.0:
             trial_ok = False
         ok &= trial_ok
