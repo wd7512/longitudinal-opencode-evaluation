@@ -18,4 +18,4 @@ machine_check: ../../machine-check/tasks-824800a-c4.json
 arms:
   - {label: oc-2.4.3, harness: opencode, commit: 4e517ca4987fd57daffef1b47dd16c31c165b114}
 proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
-limits: {}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}
