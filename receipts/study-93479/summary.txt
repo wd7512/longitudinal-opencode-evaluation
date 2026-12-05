@@ -1,0 +1,19 @@
+job=93479 kind=study started=2026-12-05T12:50:58+00:00
+study_commit=38074e5700fc4d2505c90a9018e480dac1f41049
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=64 mem_mb=163840 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=ac0a048b20a8d91450616596500a4fe7b727529a hrr_commit=ac0a048b20a8d91450616596500a4fe7b727529a
+study=check-resume margin_min=30
+stop_at=2026-12-05T13:10:57+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.9
+block-01=done
+block-02=done
+block-03=done
+block-04=done
+block-05=2
+block-05-run-id=check-resume-5-log-summary-date-ranges-20261205T125949087303Z
+overall=2
+work_removed=1
+finished=2026-12-05T13:12:21+00:00
