@@ -8,7 +8,7 @@ apart versions whose pass rates differ by less than about 18 points (see "Statis
 - Study inputs: [`inputs/studies/wave-1/`](../../inputs/studies/wave-1/) (seed 20261203; order in `order.txt`). Every attempt, stop and restart: [`attempts.md`](../../inputs/studies/wave-1/attempts.md).
 - Tasks: [`longitudinal-opencode-tasks`](https://github.com/wd7512/longitudinal-opencode-tasks) at `824800a`; the five Django blocks at `a3cbf21` (that task made offline; see `attempts.md`). Every task runs without internet (`no-network`, model proxy only).
 - Model: `opencodego/deepseek-v4.1-flash`, variant `high`, on the OpenCode Go subscription.
-- HRR: blocks 01-01 to 02-02 on v0.1.9; blocks 02-03 onwards on v0.1.10 (fixes resume of no-network blocks, HRR #293). Each block ran on one HRR version.
+- HRR: blocks 01-01 to 02-02 on v0.1.9; blocks 02-03 onwards on v0.1.10 (fixes resume of no-network blocks, HRR #293). Each block ran on one HRR version. The two versions differ only in where the run keeps its model-proxy socket folder and in a resume check (`git diff v0.1.9 v0.1.10 -- src`: `docker_host/proxy_socket.py`, `run/loop.py`); nothing the agent, model, proxy policy or verifier sees changed, so blocks from both are pooled.
 - Jobs: 93142, 93353, 93413, 93489, 93571, 93572 (milan, 64 CPUs, 160 GB). Receipts in [`receipts/study-<job>/`](../../receipts/). Wave 1 finished 2026-12-06 08:32 UTC.
 - Evidence: [`evidence/wave-1/<block>/<run-id>/`](../../evidence/wave-1/), unedited; all 45 bundles pass `hrr verify-evidence` (HRR v0.1.10).
 - Tables below are produced by [`scripts/summarise.py`](scripts/summarise.py) from the evidence: `python3 analysis/wave-1/scripts/summarise.py`.
