@@ -1,0 +1,62 @@
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:07 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 7s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T134808990288Z/canary-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T134808990288Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T134808990288Z/canary-job`
+
+Collect hook in service 'main' exited with code 1: "cd /app && git add -A && base=$(git rev-parse -q --verify 29c126bb349526b5f1cd78facbe9f25906f18563^{commit} || git rev-parse HEAD) && git diff --no-color --binary $base -- . ':(exclude)solution_patch.diff' > /tmp/agent.patch.tmp 2>/dev/null && mv /tmp/agent.patch.tmp /tmp/agent.patch || true". stdout: service "main" is not running
+ stderr: None
+Collect hook in service 'main' exited with code 1: 'if [ ! -s /tmp/agent.patch ] && [ -s /solution/agent.patch ]; then cp -f /solution/agent.patch /tmp/agent.patch; fi'. stdout: service "main" is not running
+ stderr: None
+  4/4 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:48:56 0:00:00
+adhoc • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      3 │          1 │ 0.000 │  0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     3 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ NonZeroAgentExitCodeError │     1 │
+└───────────────────────────┴───────┘
+
+Job Info
+Total runtime: 48m 56s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T134808990288Z/harbor-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T134808990288Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T134808990288Z/harbor-job`
+

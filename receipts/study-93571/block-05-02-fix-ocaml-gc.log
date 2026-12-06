@@ -1,0 +1,50 @@
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:34 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 34s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-05-02-fix-ocaml-gc-20261206T025534055769Z/cana
+ry-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-05-02-fix-ocaml-gc-20261206T025534055769Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-05-02-fix-ocaml-gc-20261206T025534055769Z/cana
+ry-job`
+
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:19:57 0:00:00
+adhoc • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 19m 57s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-05-02-fix-ocaml-gc-20261206T025534055769Z/harb
+or-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-05-02-fix-ocaml-gc-20261206T025534055769Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-05-02-fix-ocaml-gc-20261206T025534055769Z/harb
+or-job`
+

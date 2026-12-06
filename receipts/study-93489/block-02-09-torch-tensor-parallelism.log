@@ -1,0 +1,52 @@
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:07 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 7s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-02-09-torch-tensor-parallelism-20261205T162712
+562967Z/canary-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-02-09-torch-tensor-parallelism-20261205T162712
+562967Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-02-09-torch-tensor-parallelism-20261205T162712
+562967Z/canary-job`
+
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:34:37 0:00:00
+adhoc • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 34m 37s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-02-09-torch-tensor-parallelism-20261205T162712
+562967Z/harbor-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-02-09-torch-tensor-parallelism-20261205T162712
+562967Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-02-09-torch-tensor-parallelism-20261205T162712
+562967Z/harbor-job`
+

@@ -1,0 +1,4 @@
+job=93476 kind=study started=2026-12-05T12:48:10+00:00
+study_commit=b46b164679ace824077ffbc33748ccbe5145710b
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=64 mem_mb=163840 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2

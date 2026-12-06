@@ -1,0 +1,19 @@
+Loaded image: alexgshaw/build-pov-ray:20251031
+Loaded image: alexgshaw/count-dataset-tokens:20251031
+Loaded image: alexgshaw/dna-insert:20251031
+Loaded image: alexgshaw/fix-ocaml-gc:20251031
+Loaded image: alexgshaw/hf-model-inference:20260430
+Loaded image: alexgshaw/kv-store-grpc:20251031
+Loaded image: alexgshaw/large-scale-text-editing:20251031
+Loaded image: alexgshaw/log-summary-date-ranges:20251031
+Loaded image: alexgshaw/nginx-request-logging:20251031
+Loaded image: alexgshaw/pypi-server:20251031
+Loaded image: alexgshaw/torch-tensor-parallelism:20251031
+Loaded image: fix-ocaml-gc__tqkujbu__env-main:latest
+Loaded image: hrr/opencode:01237c5325f5-amd64
+Loaded image: hrr/opencode:4e517ca4987f-amd64
+Loaded image: hrr/opencode:843a6c514e60-amd64
+Loaded image: hrr/opencode:f4e363c8295f-amd64
+Loaded image: public.ecr.aws/d3j8x8q7/swe-bench-202605:kh73snc7v9x3psk69rg4eqvjgs836v5a-v1.1
+Loaded image: public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7e0e2z02keqh6j7db6bcg1c9822140-v1.1
+image cache: loaded 18

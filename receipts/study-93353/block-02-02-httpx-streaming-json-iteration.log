@@ -1,0 +1,73 @@
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:53 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 53s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T
+162212920368Z/canary-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T
+162212920368Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T
+162212920368Z/canary-job`
+
+/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor/models/task/config.py:861: UserWarning: Artifact sources overlap: '/logs/artifacts' (service 'main') and '/logs/artifacts/model.patch' (service 'main') map to the same location under the shared artifacts dir; on collision the first is kept and the rest are skipped at collection time.
+  validate_artifact_entries(
+/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor/trial/trial.py:1269: UserWarning: Artifact sources overlap: '/logs/artifacts' (service 'main') and '/logs/artifacts/model.patch' (service 'main') map to the same location under the shared artifacts dir; on collision the first is kept and the rest are skipped at collection time.
+  validate_artifact_entries(base_entries, convention_source=convention_source)
+/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor/models/task/config.py:861: UserWarning: Artifact sources overlap: '/logs/artifacts' (service 'main') and '/logs/artifacts/model.patch' (service 'main') map to the same location under the shared artifacts dir; on collision the first is kept and the rest are skipped at collection time.
+  validate_artifact_entries(
+/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor/trial/trial.py:1269: UserWarning: Artifact sources overlap: '/logs/artifacts' (service 'main') and '/logs/artifacts/model.patch' (service 'main') map to the same location under the shared artifacts dir; on collision the first is kept and the rest are skipped at collection time.
+  validate_artifact_entries(base_entries, convention_source=convention_source)
+Artifact collision: source '/logs/artifacts/model.patch' (service 'main') maps to host path /tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T162212920368Z/harbor-job/httpx-streaming-json-iteration__c5UKgdY/artifacts/logs/artifacts/model.patch, which overlaps content already claimed by source '/logs/artifacts'; keeping the first and skipping this one.
+Artifact collision: source '/logs/artifacts/model.patch' (service 'main') maps to host path /tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T162212920368Z/harbor-job/httpx-streaming-json-iteration__d4r6GLc/artifacts/logs/artifacts/model.patch, which overlaps content already claimed by source '/logs/artifacts'; keeping the first and skipping this one.
+Artifact collision: source '/logs/artifacts/model.patch' (service 'main') maps to host path /tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T162212920368Z/harbor-job/httpx-streaming-json-iteration__ZZBTVD7/artifacts/logs/artifacts/model.patch, which overlaps content already claimed by source '/logs/artifacts'; keeping the first and skipping this one.
+Artifact collision: source '/logs/artifacts/model.patch' (service 'main') maps to host path /tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T162212920368Z/harbor-job/httpx-streaming-json-iteration__dyHiLch/artifacts/logs/artifacts/model.patch, which overlaps content already claimed by source '/logs/artifacts'; keeping the first and skipping this one.
+  4/4 F2P: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:59:48 0:00:00
+adhoc • opencode
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃ Tria… ┃ Exce… ┃   F2P ┃ F2P_… ┃ F2P_… ┃   P2P ┃ P2P_… ┃ P2P_… ┃ Part… ┃ Rew… ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     4 │     0 │ 1.000 │ 108.… │ 108.… │ 1.000 │ 1404… │ 1404… │ 1.000 │ 1.0… │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1      │     4 │
+│ 108    │     4 │
+│ 108    │     4 │
+│ 1404   │     4 │
+│ 1404   │     4 │
+│ 1.0    │     4 │
+│ 1.0    │     4 │
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 59m 48s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T
+162212920368Z/harbor-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T
+162212920368Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-02-02-httpx-streaming-json-iteration-20261204T
+162212920368Z/harbor-job`
+
+/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor/models/task/config.py:861: UserWarning: Artifact sources overlap: '/logs/artifacts' (service 'main') and '/logs/artifacts/model.patch' (service 'main') map to the same location under the shared artifacts dir; on collision the first is kept and the rest are skipped at collection time.
+  validate_artifact_entries(

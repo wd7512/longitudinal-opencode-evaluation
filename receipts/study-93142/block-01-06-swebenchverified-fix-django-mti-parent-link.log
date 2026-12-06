@@ -1,0 +1,33 @@
+  4/4 Mean: 0.750 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:24 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      3 │          1 │ 0.750 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     3 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ NonZeroAgentExitCodeError │     1 │
+└───────────────────────────┴───────┘
+
+Job Info
+Total runtime: 1m 24s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T132921165856Z/canary-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T132921165856Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-01-06-swebenchverified-fix-django-mti-parent-l
+ink-20261204T132921165856Z/canary-job`
+
+ERROR: canary failed with Harbor exit code 0: arm oc-1.19.6 canary reward is None; expected 1.0

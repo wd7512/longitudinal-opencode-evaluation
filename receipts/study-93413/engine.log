@@ -1,0 +1,469 @@
++ case "$1" in
++ '[' -w /tmp/loe-study-93413/run ']'
++ '[' -d /home/b36cb/wwdennis.b36cb ']'
++ rootlesskit=
++ for f in docker-rootlesskit rootlesskit
++ command -v docker-rootlesskit
++ for f in docker-rootlesskit rootlesskit
++ command -v rootlesskit
++ rootlesskit=rootlesskit
++ break
++ '[' -z rootlesskit ']'
++ : /tmp/loe-study-93413/run/containerd-rootless
++ '[' -e /tmp/loe-study-93413/run/containerd-rootless ']'
++ : /tmp/loe-study-93413/run/dockerd-rootless
++ : ''
++ : ''
++ : ''
++ : auto
++ : auto
++ : false
++ : false
++ net=
++ port_driver=
++ mtu=
++ '[' -z '' ']'
++ command -v slirp4netns
++ slirp4netns --help
++ grep -qw -- --netns-type
++ net=slirp4netns
++ '[' -z slirp4netns ']'
++ '[' -z slirp4netns ']'
++ '[' -z slirp4netns ']'
++ '[' slirp4netns = host ']'
++ '[' -z '' ']'
++ case "$net" in
++ mtu=65520
++ '[' -z '' ']'
++ '[' slirp4netns = pasta ']'
++ port_driver=builtin
++ host_loopback=--disable-host-loopback
++ '[' false = false ']'
++ host_loopback=
++ dockerd=dockerd
++ '[' -z '' ']'
++ _DOCKERD_ROOTLESS_CHILD=1
++ export _DOCKERD_ROOTLESS_CHILD
+++ id -u
++ '[' 1483808357 = 0 ']'
++ command -v selinuxenabled
++ case "$DOCKERD_ROOTLESS_ROOTLESSKIT_DETACH_NETNS" in
++ exec rootlesskit --state-dir=/tmp/loe-study-93413/run/dockerd-rootless --net=slirp4netns --mtu=65520 --slirp4netns-sandbox=auto --slirp4netns-seccomp=auto --port-driver=builtin --copy-up=/etc --copy-up=/run --propagation=rslave /tmp/loe-study-93413/docker-rootless-extras/dockerd-rootless.sh --exec-opt native.cgroupdriver=cgroupfs --iptables=false --ip6tables=false --bridge=none --ip-forward=false --ip-masq=false --host unix:///tmp/loe-study-93413/run/docker.sock --data-root /tmp/loe-study-93413/data --exec-root /tmp/loe-study-93413/exec --pidfile /tmp/loe-study-93413/run/docker.pid --config-file /tmp/loe-study-93413/daemon.json --storage-driver overlay2
+time="2026-12-05T10:58:37Z" level=warning msg="[rootlesskit:parent] specifying --disable-host-loopback is highly recommended to prohibit connecting to 127.0.0.1:* on the host namespace (requires pasta, slirp4netns, or VPNKit)"
+time="2026-12-05T10:58:37Z" level=warning msg="[rootlesskit:parent] The host root filesystem is mounted as \"\". Setting child propagation to \"rslave\" is not supported."
++ case "$1" in
++ '[' -w /tmp/loe-study-93413/run ']'
++ '[' -d /home/b36cb/wwdennis.b36cb ']'
++ rootlesskit=
++ for f in docker-rootlesskit rootlesskit
++ command -v docker-rootlesskit
++ for f in docker-rootlesskit rootlesskit
++ command -v rootlesskit
++ rootlesskit=rootlesskit
++ break
++ '[' -z rootlesskit ']'
++ : /tmp/loe-study-93413/run/containerd-rootless
++ '[' -e /tmp/loe-study-93413/run/containerd-rootless ']'
++ : /tmp/loe-study-93413/run/dockerd-rootless
++ : ''
++ : ''
++ : ''
++ : auto
++ : auto
++ : false
++ : false
++ net=
++ port_driver=
++ mtu=
++ '[' -z '' ']'
++ command -v slirp4netns
++ slirp4netns --help
++ grep -qw -- --netns-type
++ net=slirp4netns
++ '[' -z slirp4netns ']'
++ '[' -z slirp4netns ']'
++ '[' -z slirp4netns ']'
++ '[' slirp4netns = host ']'
++ '[' -z '' ']'
++ case "$net" in
++ mtu=65520
++ '[' -z '' ']'
++ '[' slirp4netns = pasta ']'
++ port_driver=builtin
++ host_loopback=--disable-host-loopback
++ '[' false = false ']'
++ host_loopback=
++ dockerd=dockerd
++ '[' -z 1 ']'
++ '[' 1 = 1 ']'
++ rm -f /run/docker /run/containerd /run/xtables.lock
++ '[' -n '' ']'
+++ stat -c %T -f /etc
++ '[' tmpfs = tmpfs ']'
++ '[' -L /etc/ssl ']'
++ mount_directory /etc/ssl --rbind
++ '[' -z 1 ']'
++ DIRECTORY=/etc/ssl
++ '[' '!' -d /etc/ssl ']'
+++ realpath /etc/ssl
++ DIRECTORY_REALPATH=/etc/.ro4074832189/ssl
++ MOUNT_OPTIONS=--rbind
++ rm -rf /etc/ssl
++ mkdir -p /etc/ssl
++ mount --rbind /etc/.ro4074832189/ssl /etc/ssl
++ netns=/proc/self/ns/net
++ case "$DOCKERD_ROOTLESS_ROOTLESSKIT_DETACH_NETNS" in
++ nsenter -n/proc/self/ns/net sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
++ nsenter -n/proc/self/ns/net sysctl -w net.ipv6.conf.all.forwarding=1
+net.ipv6.conf.all.forwarding = 1
++ exec dockerd --exec-opt native.cgroupdriver=cgroupfs --iptables=false --ip6tables=false --bridge=none --ip-forward=false --ip-masq=false --host unix:///tmp/loe-study-93413/run/docker.sock --data-root /tmp/loe-study-93413/data --exec-root /tmp/loe-study-93413/exec --pidfile /tmp/loe-study-93413/run/docker.pid --config-file /tmp/loe-study-93413/daemon.json --storage-driver overlay2
+time="2026-12-05T10:58:37.709556262Z" level=info msg="Starting up"
+time="2026-12-05T10:58:37.710164937Z" level=warning msg="Running in rootless mode. This mode has feature limitations."
+time="2026-12-05T10:58:37.710193049Z" level=info msg="Running with RootlessKit integration"
+time="2026-12-05T10:58:37.715401756Z" level=warning msg="could not change group /tmp/loe-study-93413/run/docker.sock to docker: group docker not found"
+time="2026-12-05T10:58:37.715601912Z" level=info msg="containerd not running, starting managed containerd"
+time="2026-12-05T10:58:37.717814884Z" level=info msg="started new containerd process" address=/tmp/loe-study-93413/exec/containerd/containerd.sock binary=/tmp/loe-study-93413/docker/containerd module=supervisor pid=452214
+time="2026-12-05T10:58:37Z" level=warning msg="Configuration migrated from version 2, use `containerd config migrate` to avoid migration" t="7.565µs"
+time="2026-12-05T10:58:37.726946280Z" level=info msg="starting containerd" revision=b7a25261e029d68978bbf290df0a62fc819b3c51 version=v2.4.2
+time="2026-12-05T10:58:37.727061356Z" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+time="2026-12-05T10:58:37.727267284Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/tmp/loe-study-93413/data/containerd/daemon/io.containerd.content.v1.content
+time="2026-12-05T10:58:37.727307469Z" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+time="2026-12-05T10:58:37.727332096Z" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+time="2026-12-05T10:58:37.727372001Z" level=warning msg="failed to load plugin" error="mkdir /opt/containerd: permission denied" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+time="2026-12-05T10:58:37.727394503Z" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+time="2026-12-05T10:58:37.727413429Z" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+time="2026-12-05T10:58:37.727446360Z" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+time="2026-12-05T10:58:37.727466318Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727541169Z" level=info msg="skip loading plugin" error="no scratch file generator: skip plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727566787Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727586494Z" level=info msg="skip loading plugin" error="devmapper not configured: skip plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727603446Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727705889Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727937324Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.727989562Z" level=info msg="skip loading plugin" error="lstat /tmp/loe-study-93413/data/containerd/daemon/io.containerd.snapshotter.v1.zfs: no such file or directory: skip plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.728011664Z" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+time="2026-12-05T10:58:37.728155414Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.728358997Z" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-12-05T10:58:37.728389164Z" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+time="2026-12-05T10:58:37.728457693Z" level=info msg="metadata content store policy set" policy=shared
+time="2026-12-05T10:58:37.731768119Z" level=info msg="loading plugin" id=io.containerd.gc.v1.scheduler type=io.containerd.gc.v1
+time="2026-12-05T10:58:37.731827110Z" level=info msg="loading plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-12-05T10:58:37.731854261Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-12-05T10:58:37.731873678Z" level=info msg="loading plugin" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-12-05T10:58:37.731894267Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-12-05T10:58:37.731911739Z" level=info msg="loading plugin" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-12-05T10:58:37.731929964Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-12-05T10:58:37.731947527Z" level=info msg="loading plugin" id=io.containerd.nri.v1.nri type=io.containerd.nri.v1
+time="2026-12-05T10:58:37.732031946Z" level=info msg="built-in NRI default validator is disabled"
+time="2026-12-05T10:58:37.732053967Z" level=info msg="runtime interface created"
+time="2026-12-05T10:58:37.732069015Z" level=info msg="created NRI interface"
+time="2026-12-05T10:58:37.732085326Z" level=info msg="loading plugin" id=io.containerd.ttrpc.v1.otelttrpc type=io.containerd.ttrpc.v1
+time="2026-12-05T10:58:37.732111756Z" level=info msg="loading plugin" id=io.containerd.service.v1.containers-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.732134549Z" level=info msg="loading plugin" id=io.containerd.service.v1.content-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.732153765Z" level=info msg="loading plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-12-05T10:58:37.732443349Z" level=info msg="skip loading plugin" error="failed to check mkfs.erofs availability: failed to run mkfs.erofs --help: exec: \"mkfs.erofs\": executable file not found in $PATH: skip plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-12-05T10:58:37.732473526Z" level=info msg="loading plugin" id=io.containerd.mount-manager.v1.bolt type=io.containerd.mount-manager.v1
+time="2026-12-05T10:58:37.733042005Z" level=info msg="loading plugin" id=io.containerd.differ.v1.walking type=io.containerd.differ.v1
+time="2026-12-05T10:58:37.733076450Z" level=info msg="loading plugin" id=io.containerd.service.v1.diff-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.733097991Z" level=info msg="loading plugin" id=io.containerd.service.v1.images-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.733117207Z" level=info msg="loading plugin" id=io.containerd.service.v1.introspection-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.733136433Z" level=info msg="loading plugin" id=io.containerd.service.v1.namespaces-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.733154146Z" level=info msg="loading plugin" id=io.containerd.service.v1.snapshots-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.733171619Z" level=info msg="loading plugin" id=io.containerd.shim.v1.manager type=io.containerd.shim.v1
+time="2026-12-05T10:58:37.733190936Z" level=info msg="loading plugin" id=io.containerd.runtime.v2.task type=io.containerd.runtime.v2
+time="2026-12-05T10:58:37.733330258Z" level=info msg="loading plugin" id=io.containerd.service.v1.tasks-service type=io.containerd.service.v1
+time="2026-12-05T10:58:37.733362729Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.containers type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733383047Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.content type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733402373Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.diff type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733420978Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.events type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733438682Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.images type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733456745Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.introspection type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733485770Z" level=info msg="loading plugin" id=io.containerd.lease.v1.manager type=io.containerd.lease.v1
+time="2026-12-05T10:58:37.733506028Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.leases type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733524262Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.mounts type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733541836Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.namespaces type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733560190Z" level=info msg="loading plugin" id=io.containerd.sandbox.controller.v1.shim type=io.containerd.sandbox.controller.v1
+time="2026-12-05T10:58:37.733688732Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandbox-controllers type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733729679Z" level=info msg="loading plugin" id=io.containerd.sandbox.store.v1.local type=io.containerd.sandbox.store.v1
+time="2026-12-05T10:58:37.733751390Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandboxes type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733786616Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.snapshots type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733805972Z" level=info msg="loading plugin" id=io.containerd.streaming.v1.manager type=io.containerd.streaming.v1
+time="2026-12-05T10:58:37.733824227Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.streaming type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733842451Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.tasks type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733861276Z" level=info msg="loading plugin" id=io.containerd.transfer.v1.local type=io.containerd.transfer.v1
+time="2026-12-05T10:58:37.733900039Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.transfer type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733923664Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.version type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733941668Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.healthcheck type=io.containerd.grpc.v1
+time="2026-12-05T10:58:37.733958950Z" level=info msg="loading plugin" id=io.containerd.server.v1.ttrpc type=io.containerd.server.v1
+time="2026-12-05T10:58:37.734014364Z" level=info msg="loading plugin" id=io.containerd.monitor.container.v1.restart type=io.containerd.monitor.container.v1
+time="2026-12-05T10:58:37.734075028Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-prometheus type=io.containerd.metrics.v1
+time="2026-12-05T10:58:37.734119532Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-otel type=io.containerd.metrics.v1
+time="2026-12-05T10:58:37.734148547Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc type=io.containerd.server.v1
+time="2026-12-05T10:58:37.737184677Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-12-05T10:58:37.737252415Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-12-05T10:58:37.737295225Z" level=info msg="loading plugin" id=io.containerd.http.v1.pprof type=io.containerd.http.v1
+time="2026-12-05T10:58:37.737350389Z" level=info msg="loading plugin" id=io.containerd.server.v1.debug type=io.containerd.server.v1
+time="2026-12-05T10:58:37.737571385Z" level=info msg=serving... address=/tmp/loe-study-93413/exec/containerd/containerd.sock.ttrpc
+time="2026-12-05T10:58:37.737615187Z" level=info msg="starting GRPC server" address=/tmp/loe-study-93413/exec/containerd/containerd.sock gid=0 uid=0
+time="2026-12-05T10:58:37.737704004Z" level=info msg=serving... address=/tmp/loe-study-93413/exec/containerd/containerd.sock
+time="2026-12-05T10:58:37.737799233Z" level=info msg=serving... address=/tmp/loe-study-93413/exec/containerd/containerd-debug.sock
+time="2026-12-05T10:58:37.737846131Z" level=info msg="containerd successfully booted in 0.011972s"
+time="2026-12-05T10:58:37.739339660Z" level=info msg="started managed containerd" binary=/tmp/loe-study-93413/docker/containerd module=supervisor pid=452214
+time="2026-12-05T10:58:37.739530269Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-12-05T10:58:37.739719284Z" level=info msg="CDI directory does not exist, skipping" dir=/tmp/loe-study-93413/run/cdi
+time="2026-12-05T10:58:37.739751254Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-12-05T10:58:37.739772815Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-12-05T10:58:37.739792582Z" level=info msg="CDI directory does not exist, skipping" dir=/home/b36cb/wwdennis.b36cb/.config/cdi
+time="2026-12-05T10:58:37.755472835Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-12-05T10:58:37.755516567Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-12-05T10:58:37.755538559Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-12-05T10:58:37.755888867Z" level=info msg="Creating a containerd client" address=/tmp/loe-study-93413/exec/containerd/containerd.sock timeout=1m0s
+time="2026-12-05T10:58:37.756424395Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/tmp/loe-study-93413/data/plugins/storage
+time="2026-12-05T10:58:37.759155602Z" level=info msg="Loading containers: start."
+time="2026-12-05T10:58:37.759206197Z" level=info msg="NRI is disabled"
+time="2026-12-05T10:58:37.759236324Z" level=info msg="[graphdriver] trying configured driver: overlay2"
+time="2026-12-05T10:58:38.484207155Z" level=info msg="Restoring containers: start."
+time="2026-12-05T10:58:38.499691779Z" level=warning msg="Could not load necessary modules for IPSEC rules: protocol not supported"
+time="2026-12-05T10:58:38.544945316Z" level=warning msg="Could not load necessary modules for Conntrack: protocol not supported"
+time="2026-12-05T10:58:38.547529306Z" level=info msg="Loading containers: done."
+time="2026-12-05T10:58:38.678662592Z" level=info msg="skipping firewalld management for rootless mode"
+time="2026-12-05T10:58:38.678872757Z" level=warning msg="WARNING: Running in rootless-mode without cgroups. Systemd is required to enable cgroups in rootless-mode."
+time="2026-12-05T10:58:38.678937899Z" level=info msg="Docker daemon" commit=70efc0e containerd-snapshotter=false storage-driver=overlay2 version=29.9.3
+time="2026-12-05T10:58:38.679160989Z" level=info msg="Initializing buildkit"
+time="2026-12-05T10:58:38.679514744Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/tmp/loe-study-93413/data/buildkit/content
+time="2026-12-05T10:58:38.775280999Z" level=info msg="Completed buildkit initialization"
+time="2026-12-05T10:58:38.778853659Z" level=info msg="Daemon has completed initialization"
+time="2026-12-05T10:58:38.778914423Z" level=info msg="API listen on /tmp/loe-study-93413/run/docker.sock"
+time="2026-12-05T11:10:17.712423715Z" level=warning msg="healthcheck failed" actualDuration="335.802µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=321ff17644a9c172 timeout=15s traceID=ed6eea7e8739b54c8c8931a6cfe37ff0
+time="2026-12-05T11:10:18.263400173Z" level=info msg="connecting to shim f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6" address="unix:///run/containerd/s/273c85bb8197ccb008a33425042d28d3a7e368fb7f4674a22c046d40d3aec988" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:10:18.314639402Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=08415e12a6a6 ep=say-hello__zfrk53t__env-main-1 net=host nid=d6a3850314b8 spanID=e9946f0908c2daa8 traceID=1632883020086b5cf403a39c66aa298a
+time="2026-12-05T11:10:18.445212822Z" level=info msg="connecting to shim c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd" address="unix:///run/containerd/s/3bfa6c66041cddb9a94b769822368e9ba27bfacb71ad10f4de791e743bfe0420" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:10:18.495880766Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=f4f14996d481 ep=say-hello__ty8arna__env-main-1 net=host nid=d6a3850314b8 spanID=c640426be41cbe2a traceID=aecbad2e8f61379817d558df591e8612
+time="2026-12-05T11:10:18.607646789Z" level=info msg="connecting to shim a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0" address="unix:///run/containerd/s/80eeb77461a109f6bd08b47634c3e01d16dbf0fa491f53a4a4db4f40d9162dc4" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:10:18.656453702Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b2c12bfce1ae ep=say-hello__gjwcjxz__env-main-1 net=host nid=d6a3850314b8 spanID=305f7b2e63762003 traceID=22f62d3509075be0afc49cbf0d410397
+time="2026-12-05T11:10:18.785843635Z" level=info msg="connecting to shim c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a" address="unix:///run/containerd/s/5affde2e6ecd4c69b0c9fe21c9dece8a33c51764eacc3aa408791448497a7030" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:10:18.834955110Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d584abdb51df ep=say-hello__iujym7v__env-main-1 net=host nid=d6a3850314b8 spanID=ad2850141f2b4cf6 traceID=b2a3210047d56dc556afd4a2e49a01ca
+time="2026-12-05T11:10:19.354942510Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=f345610185a9854a status=500 traceID=4cfb9e2fe77bc444942b664bdac7818f vars="map[name:f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 version:1.51]"
+time="2026-12-05T11:10:19.504035847Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=f01df474c9f8e573 status=500 traceID=12dc8cee71cdda27e3968377eb724b38 vars="map[name:c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd version:1.51]"
+time="2026-12-05T11:10:22.712318871Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=321ff17644a9c172 traceID=ed6eea7e8739b54c8c8931a6cfe37ff0
+time="2026-12-05T11:10:22.732380158Z" level=warning msg="healthcheck failed" actualDuration="119.325µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=b409dfdf60bd8c9d timeout=15s traceID=ed6eea7e8739b54c8c8931a6cfe37ff0
+time="2026-12-05T11:10:23.049537424Z" level=warning msg="healthcheck failed" actualDuration="326.264µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=eb849dbc31c35ffd timeout=15s traceID=aa98d0d6e1d1b43a1a5843457c81213a
+time="2026-12-05T11:10:23.065533842Z" level=warning msg="healthcheck failed" actualDuration="115.548µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=2ecf2c68870813a9 timeout=15s traceID=aa98d0d6e1d1b43a1a5843457c81213a
+time="2026-12-05T11:10:23.186723165Z" level=warning msg="healthcheck failed" actualDuration="123.562µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=84c4974e1add7347 timeout=15s traceID=1632883020086b5cf403a39c66aa298a
+time="2026-12-05T11:10:23.196979543Z" level=warning msg="healthcheck failed" actualDuration="165.932µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=e3b2c43054a03c1e timeout=15s traceID=1632883020086b5cf403a39c66aa298a
+time="2026-12-05T11:10:23.222225013Z" level=warning msg="healthcheck failed" actualDuration="234.451µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=1e6ce12034d82632 timeout=15s traceID=bd44efe807ab037663adb2b1289f5a86
+time="2026-12-05T11:10:23.237441544Z" level=warning msg="healthcheck failed" actualDuration="200.477µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=c0055bc8aebecc16 timeout=15s traceID=bd44efe807ab037663adb2b1289f5a86
+time="2026-12-05T11:10:23.368633818Z" level=warning msg="healthcheck failed" actualDuration="115.498µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=c0f2e854c3a9cd75 timeout=15s traceID=aecbad2e8f61379817d558df591e8612
+time="2026-12-05T11:10:23.383857743Z" level=warning msg="healthcheck failed" actualDuration="130.446µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=5a0f41ae5b241167 timeout=15s traceID=aecbad2e8f61379817d558df591e8612
+time="2026-12-05T11:10:23.400049739Z" level=warning msg="healthcheck failed" actualDuration="119.445µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=b06931cd0a30d449 timeout=15s traceID=5ee7b7ece0bf3ed783eb31a31bedc775
+time="2026-12-05T11:10:23.416228230Z" level=warning msg="healthcheck failed" actualDuration="101.191µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=73ca1457d74349c6 timeout=15s traceID=5ee7b7ece0bf3ed783eb31a31bedc775
+time="2026-12-05T11:10:23.539531932Z" level=warning msg="healthcheck failed" actualDuration="122.681µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=70ac6173b5edccc9 timeout=15s traceID=22f62d3509075be0afc49cbf0d410397
+time="2026-12-05T11:10:23.549710874Z" level=warning msg="healthcheck failed" actualDuration="141.456µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=ee10ddb82fa644a9 timeout=15s traceID=22f62d3509075be0afc49cbf0d410397
+time="2026-12-05T11:10:23.714134464Z" level=warning msg="healthcheck failed" actualDuration="228.319µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=20c9105a9b60e041 timeout=15s traceID=b2a3210047d56dc556afd4a2e49a01ca
+time="2026-12-05T11:10:23.728229094Z" level=warning msg="healthcheck failed" actualDuration="126.187µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=f2a6e2f3b6ad64d0 timeout=15s traceID=b2a3210047d56dc556afd4a2e49a01ca
+time="2026-12-05T11:10:27.732637736Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=b409dfdf60bd8c9d traceID=ed6eea7e8739b54c8c8931a6cfe37ff0
+time="2026-12-05T11:10:28.049308988Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=eb849dbc31c35ffd traceID=aa98d0d6e1d1b43a1a5843457c81213a
+time="2026-12-05T11:10:28.065542773Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=2ecf2c68870813a9 traceID=aa98d0d6e1d1b43a1a5843457c81213a
+time="2026-12-05T11:10:28.186868092Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=84c4974e1add7347 traceID=1632883020086b5cf403a39c66aa298a
+time="2026-12-05T11:10:28.197193670Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=e3b2c43054a03c1e traceID=1632883020086b5cf403a39c66aa298a
+time="2026-12-05T11:10:28.222460290Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=1e6ce12034d82632 traceID=bd44efe807ab037663adb2b1289f5a86
+time="2026-12-05T11:10:28.236859984Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=c0055bc8aebecc16 traceID=bd44efe807ab037663adb2b1289f5a86
+time="2026-12-05T11:10:28.368341262Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=c0f2e854c3a9cd75 traceID=aecbad2e8f61379817d558df591e8612
+time="2026-12-05T11:10:28.383557512Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=5a0f41ae5b241167 traceID=aecbad2e8f61379817d558df591e8612
+time="2026-12-05T11:10:28.399684516Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=b06931cd0a30d449 traceID=5ee7b7ece0bf3ed783eb31a31bedc775
+time="2026-12-05T11:10:28.416104601Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=73ca1457d74349c6 traceID=5ee7b7ece0bf3ed783eb31a31bedc775
+time="2026-12-05T11:10:28.539501268Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=70ac6173b5edccc9 traceID=22f62d3509075be0afc49cbf0d410397
+time="2026-12-05T11:10:28.549770650Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=ee10ddb82fa644a9 traceID=22f62d3509075be0afc49cbf0d410397
+time="2026-12-05T11:10:28.713241959Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=20c9105a9b60e041 traceID=b2a3210047d56dc556afd4a2e49a01ca
+time="2026-12-05T11:10:28.728683783Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" spanID=f2a6e2f3b6ad64d0 traceID=b2a3210047d56dc556afd4a2e49a01ca
+time="2026-12-05T11:10:56.262253482Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=7769c94104887a89 status=500 traceID=cd12e2598f2713108ec420ed1cbcadf7 vars="map[name:a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 version:1.51]"
+time="2026-12-05T11:11:10.101594966Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=32ac6433cffe91c4 status=500 traceID=f887cae99113761c15ffb10df1201ffd vars="map[name:c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a version:1.51]"
+time="2026-12-05T11:11:27.797555506Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a/archive?noOverwriteDirNonDir=true&path=%2F" spanID=7966b8d6f3d53c23 status=500 traceID=f05cfb5f6674a65fbc89c4b24f161a72 vars="map[name:c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a version:1.51]"
+time="2026-12-05T11:11:29.013136091Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0/archive?noOverwriteDirNonDir=true&path=%2F" spanID=d2968f4e33b06198 status=500 traceID=6d16883ad0b7bf19f970fc281b8ac20b vars="map[name:a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 version:1.51]"
+time="2026-12-05T11:11:30.462520513Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd/archive?noOverwriteDirNonDir=true&path=%2F" spanID=68c742327edc3134 status=500 traceID=52b2c364346988cf9e7438425d9e5d27 vars="map[name:c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd version:1.51]"
+time="2026-12-05T11:11:36.405876573Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6/archive?noOverwriteDirNonDir=true&path=%2F" spanID=543dcb2f48f2783d status=500 traceID=db4dedb41409e93aa78abb4cb5037d08 vars="map[name:f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 version:1.51]"
+time="2026-12-05T11:11:38.829173407Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a spanID=0775eee96889e8d5 traceID=1efe5b7902c9e453605fb73915fdf718
+time="2026-12-05T11:11:38.853190656Z" level=info msg="received task-delete event from containerd" container=c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:11:38.853526287Z" level=info msg="shim disconnected" id=c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a namespace=moby
+time="2026-12-05T11:11:38.853606879Z" level=info msg="cleaning up after shim disconnected" id=c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a namespace=moby
+time="2026-12-05T11:11:38.853632817Z" level=info msg="cleaning up dead shim" id=c59c7250d24f1df1dd525a532004151040d7fb427496b9a36fc6d9b268cc8d2a namespace=moby
+time="2026-12-05T11:11:40.040560983Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 spanID=769361e304299f55 traceID=6a9215974ada4931e63e456a921e57af
+time="2026-12-05T11:11:40.729133295Z" level=info msg="shim disconnected" id=a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 namespace=moby
+time="2026-12-05T11:11:40.729201143Z" level=info msg="received task-delete event from containerd" container=a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:11:40.729229707Z" level=info msg="cleaning up after shim disconnected" id=a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 namespace=moby
+time="2026-12-05T11:11:40.729326759Z" level=info msg="cleaning up dead shim" id=a22afb14ae9dcee78cae6cd243f6ee28e76b3aca33c8deee9294bb6793f0bfd0 namespace=moby
+time="2026-12-05T11:11:41.479232589Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd spanID=c9bd0097a49f73ba traceID=21a8ca80fbb441ee6b98ecbd0001402b
+time="2026-12-05T11:11:42.128493197Z" level=info msg="shim disconnected" id=c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd namespace=moby
+time="2026-12-05T11:11:42.128583807Z" level=info msg="cleaning up after shim disconnected" id=c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd namespace=moby
+time="2026-12-05T11:11:42.128606560Z" level=info msg="received task-delete event from containerd" container=c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:11:42.128614956Z" level=info msg="cleaning up dead shim" id=c74f30d34fabb472e0e8d79f13e43d5118ff6cc6a14575f7d824ccd08dd663dd namespace=moby
+time="2026-12-05T11:11:47.415300237Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 spanID=7af3593f0874ae20 traceID=155cd61600b4ad36b96dd1c174196f38
+time="2026-12-05T11:11:47.457380621Z" level=info msg="shim disconnected" id=f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 namespace=moby
+time="2026-12-05T11:11:47.457464609Z" level=info msg="received task-delete event from containerd" container=f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:11:47.457515264Z" level=info msg="cleaning up after shim disconnected" id=f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 namespace=moby
+time="2026-12-05T11:11:47.457567212Z" level=info msg="cleaning up dead shim" id=f31ada9c8985996edd23db20ff69d1b2ec02f7ed3599b701822368796f3d2be6 namespace=moby
+time="2026-12-05T11:11:57.148902132Z" level=info msg="connecting to shim e843403eb8aa32aadc5728cfdf8688ce17a7aabc132e8e85836fef0a7b34bd90" address="unix:///run/containerd/s/dc360035cfa69626e9a5c2c72520823e4d1ea8bd39df7de88c50a3e52541393a" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:11:57.235980308Z" level=info msg="shim disconnected" id=e843403eb8aa32aadc5728cfdf8688ce17a7aabc132e8e85836fef0a7b34bd90 namespace=moby
+time="2026-12-05T11:11:57.236016095Z" level=info msg="received task-delete event from containerd" container=e843403eb8aa32aadc5728cfdf8688ce17a7aabc132e8e85836fef0a7b34bd90 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:11:57.236069626Z" level=info msg="cleaning up after shim disconnected" id=e843403eb8aa32aadc5728cfdf8688ce17a7aabc132e8e85836fef0a7b34bd90 namespace=moby
+time="2026-12-05T11:11:57.236168522Z" level=info msg="cleaning up dead shim" id=e843403eb8aa32aadc5728cfdf8688ce17a7aabc132e8e85836fef0a7b34bd90 namespace=moby
+time="2026-12-05T11:11:57.497760180Z" level=warning msg="canonical references cannot be resolved: harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-agent-03507f873aaf29e49b17048e7206d908e6dd6ad5@sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:57.549460113Z" level=warning msg="canonical references cannot be resolved: harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-agent-03507f873aaf29e49b17048e7206d908e6dd6ad5@sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:57.597549652Z" level=warning msg="canonical references cannot be resolved: harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-agent-03507f873aaf29e49b17048e7206d908e6dd6ad5@sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:57.648933188Z" level=warning msg="canonical references cannot be resolved: harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-agent-03507f873aaf29e49b17048e7206d908e6dd6ad5@sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:58.109257388Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe locked for 4.963919ms (since 2026-12-05 11:11:58.104259705 +0000 UTC m=+800.385739004): unavailable" expected="sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe" ref="unknown-sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe"
+time="2026-12-05T11:11:58.109348629Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00 locked for 1.582447ms (since 2026-12-05 11:11:58.107731597 +0000 UTC m=+800.389210856): unavailable" expected="sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00" ref="unknown-sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:58.109382874Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe locked for 5.108321ms (since 2026-12-05 11:11:58.104259705 +0000 UTC m=+800.385739004): unavailable" expected="sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe" ref="unknown-sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe"
+time="2026-12-05T11:11:58.109413501Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00 locked for 1.669221ms (since 2026-12-05 11:11:58.107731597 +0000 UTC m=+800.389210856): unavailable" expected="sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00" ref="unknown-sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:58.131508552Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00 locked for 23.74235ms (since 2026-12-05 11:11:58.107731597 +0000 UTC m=+800.389210856): unavailable" expected="sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00" ref="unknown-sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+time="2026-12-05T11:11:58.147915692Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe locked for 43.633325ms (since 2026-12-05 11:11:58.104259705 +0000 UTC m=+800.385739004): unavailable" expected="sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe" ref="unknown-sha256:c95c67c1b4860a195bb2ea1351cb8388e1ec1bf4636633ccac7e0d19661ed5fe"
+time="2026-12-05T11:11:58.550612667Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/manifest-sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6 locked for 8.851484ms (since 2026-12-05 11:11:58.541728942 +0000 UTC m=+800.823208231): unavailable" expected="sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6" ref="manifest-sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6" total=672
+time="2026-12-05T11:11:58.550824245Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/manifest-sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6 locked for 9.068202ms (since 2026-12-05 11:11:58.541728942 +0000 UTC m=+800.823208231): unavailable" expected="sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6" ref="manifest-sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6" total=672
+time="2026-12-05T11:11:58.558343261Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/manifest-sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4 locked for 1.344049ms (since 2026-12-05 11:11:58.55697645 +0000 UTC m=+800.838455729): unavailable" expected="sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4" ref="manifest-sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4" total=3904
+time="2026-12-05T11:11:58.558409015Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/manifest-sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4 locked for 1.409612ms (since 2026-12-05 11:11:58.55697645 +0000 UTC m=+800.838455729): unavailable" expected="sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4" ref="manifest-sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4" total=3904
+time="2026-12-05T11:11:58.575217510Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/manifest-sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4 locked for 18.211084ms (since 2026-12-05 11:11:58.55697645 +0000 UTC m=+800.838455729): unavailable" expected="sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4" ref="manifest-sha256:1f6a178dc64d182b0de10805b77939aa0a55a7b4ebc2d2bc54b72d48ed4b3fd4" total=3904
+time="2026-12-05T11:11:58.591027436Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/manifest-sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6 locked for 49.283787ms (since 2026-12-05 11:11:58.541728942 +0000 UTC m=+800.823208231): unavailable" expected="sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6" ref="manifest-sha256:13b31e89c2b60711333283375941f722daaf991939e857f6b165b29bf0ae34a6" total=672
+time="2026-12-05T11:12:36.192563645Z" level=info msg="connecting to shim bcc4059ce178b59843b4bf5c766540dbd41427a94f1c7cdf4da8552338a8ce9e" address="unix:///run/containerd/s/626f1c6c3b4f58993ab38c4cd789805a4cdc31d3d88e9ebc47d59437dd9fef74" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.194249326Z" level=info msg="connecting to shim b8d191b5b896d7d9e4ae967d4461805130d4059996c19d57d69d6cba0b5d06c8" address="unix:///run/containerd/s/5eca613d2113138194dbd9471c5ccc82ec94aa113d6e2b6e27e8391889b68468" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.194382286Z" level=info msg="connecting to shim 9649bc3a37ca1a3c71e2b00c5d4ae55415fa44eef7210af0ab3080a5bb79970c" address="unix:///run/containerd/s/ac03cbd6d9c049f1e9aeb8b6533685772efa60ea85afdc03419f2800518907b7" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.194856048Z" level=info msg="connecting to shim bf09d477dce906d3061422c4a540b2a7177b3106d838538fb4fe2a772781237a" address="unix:///run/containerd/s/1428968f8b019a97cbae281e18c240f4965b4abba3ea48f8279abd6b2edeb154" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.245573662Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=66053d2ca0e6 ep=swebenchverified-fix-django-mti__ugjnqcg__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=06c03e16d5d8c413 traceID=d2ffe5902363c2bd03b5e893ed4de9ce
+time="2026-12-05T11:12:36.246217323Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4a67d9286e15 ep=swebenchverified-fix-django-mti__33n7maa__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=ab09e1f602c53085 traceID=f906c7fb9b1a1f6062d69f6f3877d48d
+time="2026-12-05T11:12:36.248994048Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=af86f2a658b5 ep=swebenchverified-fix-django-mti__soisn6x__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=012370b5ce1d24ae traceID=dba0eba547b48aedcadb3fc3ad2fba3c
+time="2026-12-05T11:12:36.249610177Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=91874735de60 ep=swebenchverified-fix-django-mti__jwsdt8n__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=5c4403ad133f7c9e traceID=7ad1fa25b3585d468e3975ef982eede1
+time="2026-12-05T11:12:36.268667002Z" level=info msg="connecting to shim 5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c" address="unix:///run/containerd/s/cda8462209f270e5ed6ea293274b9c5d4b0a92a8de86389613042be953cf3098" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.270009168Z" level=info msg="connecting to shim 3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895" address="unix:///run/containerd/s/00f395993e3c5f25d4c4db4f0bc9706d0c5e645c67c7b3be8c6c302b5b7612d5" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.272481008Z" level=info msg="connecting to shim 1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d" address="unix:///run/containerd/s/5556d9390c9f6a8b2e6f4637741f6590c0f339728e5be61e218607d1e3523dc4" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:36.274134970Z" level=info msg="connecting to shim 39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365" address="unix:///run/containerd/s/bfb2457e2c25ce114bcaaae164a12d0cd7f6921f05854db78418b1d07afa28bc" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:12:37.292390421Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=84ece1f6ff724a5f status=500 traceID=c2e0635a7f1e7a6d227415d6e42cf5c1 vars="map[name:5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c version:1.51]"
+time="2026-12-05T11:12:37.312858021Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=9c3bdcb2e86c3f84 status=500 traceID=6834b8a89386a8659924f6a703ff7073 vars="map[name:3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895 version:1.51]"
+time="2026-12-05T11:12:37.396045747Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=43d923bda4041a9e status=500 traceID=f0a48dcbdf8206bf9e92c62d8442af65 vars="map[name:39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365 version:1.51]"
+time="2026-12-05T11:12:37.414189504Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=8c3ae08e5785a620 status=500 traceID=1c7f3b4352a9d534ef726cfec44a3c52 vars="map[name:1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d version:1.51]"
+time="2026-12-05T11:15:01.993444878Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895 spanID=4a46d22dedc7dcbf traceID=cb8ea7239716432f514e85c4608529bf
+time="2026-12-05T11:15:02.087844702Z" level=info msg="shim disconnected" id=3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895 namespace=moby
+time="2026-12-05T11:15:02.087860452Z" level=info msg="received task-delete event from containerd" container=3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:15:02.087967904Z" level=info msg="cleaning up after shim disconnected" id=3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895 namespace=moby
+time="2026-12-05T11:15:02.088059657Z" level=info msg="cleaning up dead shim" id=3d536d8311500959edcae44f8f70ac1a8c360e24e06c678412e2c0461e5af895 namespace=moby
+time="2026-12-05T11:15:02.375429246Z" level=info msg="shim disconnected" id=bcc4059ce178b59843b4bf5c766540dbd41427a94f1c7cdf4da8552338a8ce9e namespace=moby
+time="2026-12-05T11:15:02.375476505Z" level=info msg="received task-delete event from containerd" container=bcc4059ce178b59843b4bf5c766540dbd41427a94f1c7cdf4da8552338a8ce9e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:15:02.375543912Z" level=info msg="cleaning up after shim disconnected" id=bcc4059ce178b59843b4bf5c766540dbd41427a94f1c7cdf4da8552338a8ce9e namespace=moby
+time="2026-12-05T11:15:02.375659128Z" level=info msg="cleaning up dead shim" id=bcc4059ce178b59843b4bf5c766540dbd41427a94f1c7cdf4da8552338a8ce9e namespace=moby
+time="2026-12-05T11:15:02.562945530Z" level=warning msg="canonical references cannot be resolved: harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-verifier-e31fdfe0830889242f56c1b805d8782d1731df87@sha256:c4bca255cde30b5ab924acb42e22dce24420cc2a9b1a78e9fb7b062794f4fefa"
+time="2026-12-05T11:15:22.392981078Z" level=info msg="connecting to shim e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6" address="unix:///run/containerd/s/03e37021ad66b0db7e9983d0c23b9102892ac1486f26c304bce9848a0cac8295" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:15:22.444014809Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=5688b24c161d ep=swebenchverified-fix-django-mti__33n7maa__verifier__trial-main-1 net=none nid=62d7dcc65a39 spanID=422c872cdaff681d traceID=3b1a5b02d9b9acf95436b02631bf0402
+time="2026-12-05T11:15:23.569687223Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"agent.patch\" for UID 1483808357, GID 1483808357: lchownat agent.patch: invalid argument" method=PUT module=api request-url="/v1.51/containers/e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6/archive?noOverwriteDirNonDir=true&path=%2Ftmp" spanID=68a3032ab0d65b3d status=500 traceID=1cb69bbf63d6f9c29ff3f46118e068f1 vars="map[name:e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6 version:1.51]"
+time="2026-12-05T11:15:39.880968576Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6 spanID=e0b0720cf7191c40 traceID=6ae8ef2a0f537a98b57e59f311463469
+time="2026-12-05T11:15:39.903101369Z" level=info msg="shim disconnected" id=e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6 namespace=moby
+time="2026-12-05T11:15:39.903148638Z" level=info msg="received task-delete event from containerd" container=e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:15:39.903215744Z" level=info msg="cleaning up after shim disconnected" id=e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6 namespace=moby
+time="2026-12-05T11:15:39.903289263Z" level=info msg="cleaning up dead shim" id=e748a4b1d8e6643cae3e1bb1457ab1e7da10157402966b3ff4ed96c696a947a6 namespace=moby
+time="2026-12-05T11:16:52.869804234Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c spanID=a6c36fd2781c22ad traceID=1c55761b7c4b3da95120d64edf5f279d
+time="2026-12-05T11:16:52.892718817Z" level=info msg="shim disconnected" id=5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c namespace=moby
+time="2026-12-05T11:16:52.892835416Z" level=info msg="cleaning up after shim disconnected" id=5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c namespace=moby
+time="2026-12-05T11:16:52.892863509Z" level=info msg="received task-delete event from containerd" container=5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:16:52.892862527Z" level=info msg="cleaning up dead shim" id=5face364c0d72db578e143676d94d26f963f2fa7a43dafaf2e10cf57e98fc28c namespace=moby
+time="2026-12-05T11:16:53.221818157Z" level=info msg="shim disconnected" id=bf09d477dce906d3061422c4a540b2a7177b3106d838538fb4fe2a772781237a namespace=moby
+time="2026-12-05T11:16:53.221838566Z" level=info msg="received task-delete event from containerd" container=bf09d477dce906d3061422c4a540b2a7177b3106d838538fb4fe2a772781237a module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:16:53.221914388Z" level=info msg="cleaning up after shim disconnected" id=bf09d477dce906d3061422c4a540b2a7177b3106d838538fb4fe2a772781237a namespace=moby
+time="2026-12-05T11:16:53.222024636Z" level=info msg="cleaning up dead shim" id=bf09d477dce906d3061422c4a540b2a7177b3106d838538fb4fe2a772781237a namespace=moby
+time="2026-12-05T11:16:53.585435642Z" level=info msg="connecting to shim 3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f" address="unix:///run/containerd/s/8c555ec19a7a554ce208fe133c9e5ba484e6e3947d9929018c5888cb430a12df" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:16:53.638052167Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=67de405e630c ep=swebenchverified-fix-django-mti__ugjnqcg__verifier__trial-main-1 net=none nid=62d7dcc65a39 spanID=2e8cef1f85017ac7 traceID=b49618469872369bfa528daca4ed5ce3
+time="2026-12-05T11:16:54.775692147Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"agent.patch\" for UID 1483808357, GID 1483808357: lchownat agent.patch: invalid argument" method=PUT module=api request-url="/v1.51/containers/3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f/archive?noOverwriteDirNonDir=true&path=%2Ftmp" spanID=3a939141e0082300 status=500 traceID=378987f6e19dd9b44fddcb3b884b98ff vars="map[name:3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f version:1.51]"
+time="2026-12-05T11:17:11.318322087Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f spanID=e434b4342fa4f93a traceID=648bfb4471b9a539992d4f9ec97d982b
+time="2026-12-05T11:17:11.342746570Z" level=info msg="shim disconnected" id=3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f namespace=moby
+time="2026-12-05T11:17:11.342794060Z" level=info msg="received task-delete event from containerd" container=3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:17:11.342864252Z" level=info msg="cleaning up after shim disconnected" id=3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f namespace=moby
+time="2026-12-05T11:17:11.342941497Z" level=info msg="cleaning up dead shim" id=3315eddd917cb6084270b9f9e75fb7e777456c63ea2f13de57f2bb6cde34ad4f namespace=moby
+time="2026-12-05T11:17:48.718839528Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365 spanID=6726dac38efc9842 traceID=b71b936c69ebf436977e5a4f69ab5ed5
+time="2026-12-05T11:17:48.743306794Z" level=info msg="shim disconnected" id=39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365 namespace=moby
+time="2026-12-05T11:17:48.743352790Z" level=info msg="received task-delete event from containerd" container=39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:17:48.743411270Z" level=info msg="cleaning up after shim disconnected" id=39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365 namespace=moby
+time="2026-12-05T11:17:48.743467265Z" level=info msg="cleaning up dead shim" id=39568d08228644e838d79ad46d8cf2eb4079e6fbf64f16aee94b08254bad9365 namespace=moby
+time="2026-12-05T11:17:49.102292348Z" level=info msg="shim disconnected" id=b8d191b5b896d7d9e4ae967d4461805130d4059996c19d57d69d6cba0b5d06c8 namespace=moby
+time="2026-12-05T11:17:49.102295314Z" level=info msg="received task-delete event from containerd" container=b8d191b5b896d7d9e4ae967d4461805130d4059996c19d57d69d6cba0b5d06c8 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:17:49.102410430Z" level=info msg="cleaning up after shim disconnected" id=b8d191b5b896d7d9e4ae967d4461805130d4059996c19d57d69d6cba0b5d06c8 namespace=moby
+time="2026-12-05T11:17:49.102464552Z" level=info msg="cleaning up dead shim" id=b8d191b5b896d7d9e4ae967d4461805130d4059996c19d57d69d6cba0b5d06c8 namespace=moby
+time="2026-12-05T11:17:49.460945778Z" level=info msg="connecting to shim c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9" address="unix:///run/containerd/s/311eda5a2540937cd34394a86735128e68e5ee76a2cea24a8288b69c9485e814" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:17:49.511969120Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=c9e4c81b09d3 ep=swebenchverified-fix-django-mti__soisn6x__verifier__trial-main-1 net=none nid=62d7dcc65a39 spanID=be36601d31dfce40 traceID=6f6c2369fa3d313244e7c93a59955ade
+time="2026-12-05T11:17:50.650951642Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"agent.patch\" for UID 1483808357, GID 1483808357: lchownat agent.patch: invalid argument" method=PUT module=api request-url="/v1.51/containers/c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9/archive?noOverwriteDirNonDir=true&path=%2Ftmp" spanID=d2f410abf3344cff status=500 traceID=2b994e1e64958dee4534ff231365658b vars="map[name:c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9 version:1.51]"
+time="2026-12-05T11:18:07.026907093Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9 spanID=3555e7ec59fc357f traceID=84b42b86188d9f01ad3a0ea7860afd76
+time="2026-12-05T11:18:07.050535571Z" level=info msg="shim disconnected" id=c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9 namespace=moby
+time="2026-12-05T11:18:07.050555529Z" level=info msg="received task-delete event from containerd" container=c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:18:07.050618106Z" level=info msg="cleaning up after shim disconnected" id=c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9 namespace=moby
+time="2026-12-05T11:18:07.050661749Z" level=info msg="cleaning up dead shim" id=c1bc1b375bc0454ea7db38707b2b8b4a82c540719b8a2746520ab616a0ffb8d9 namespace=moby
+time="2026-12-05T11:35:01.537545636Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d spanID=fa48f58d4842bb7e traceID=4e54ab9a3acaa0c862e29bf783f70bc7
+time="2026-12-05T11:35:01.562904841Z" level=info msg="shim disconnected" id=1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d namespace=moby
+time="2026-12-05T11:35:01.562984831Z" level=info msg="received task-delete event from containerd" container=1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:35:01.563024676Z" level=info msg="cleaning up after shim disconnected" id=1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d namespace=moby
+time="2026-12-05T11:35:01.563096682Z" level=info msg="cleaning up dead shim" id=1c4f65bd5afef5a4c87589f32c7c7a0ddf9f3719b75ab84d90ac28a5f7f7246d namespace=moby
+time="2026-12-05T11:35:02.121687550Z" level=info msg="shim disconnected" id=9649bc3a37ca1a3c71e2b00c5d4ae55415fa44eef7210af0ab3080a5bb79970c namespace=moby
+time="2026-12-05T11:35:02.121763022Z" level=info msg="received task-delete event from containerd" container=9649bc3a37ca1a3c71e2b00c5d4ae55415fa44eef7210af0ab3080a5bb79970c module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:35:02.121803498Z" level=info msg="cleaning up after shim disconnected" id=9649bc3a37ca1a3c71e2b00c5d4ae55415fa44eef7210af0ab3080a5bb79970c namespace=moby
+time="2026-12-05T11:35:02.121875003Z" level=info msg="cleaning up dead shim" id=9649bc3a37ca1a3c71e2b00c5d4ae55415fa44eef7210af0ab3080a5bb79970c namespace=moby
+time="2026-12-05T11:35:02.484171918Z" level=info msg="connecting to shim e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f" address="unix:///run/containerd/s/3ce8f0812c3c5894d72356fc0f57ce8455117286bcd92ba4364c7f07f58d8233" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:35:02.534588155Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=bd5a94db341e ep=swebenchverified-fix-django-mti__jwsdt8n__verifier__trial-main-1 net=none nid=62d7dcc65a39 spanID=e3309a7c9be32e65 traceID=90fe7e354afa8156d90175112c92bacb
+time="2026-12-05T11:35:03.681631212Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"agent.patch\" for UID 1483808357, GID 1483808357: lchownat agent.patch: invalid argument" method=PUT module=api request-url="/v1.51/containers/e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f/archive?noOverwriteDirNonDir=true&path=%2Ftmp" spanID=efb1eee88a1fb99f status=500 traceID=a65a49698134f4d6f64b7c22c11f322f vars="map[name:e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f version:1.51]"
+time="2026-12-05T11:35:19.707183326Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f spanID=f766b332672683f6 traceID=9d2c8b862790b03b8443dc1cb738955b
+time="2026-12-05T11:35:19.743596082Z" level=info msg="shim disconnected" id=e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f namespace=moby
+time="2026-12-05T11:35:19.743645896Z" level=info msg="received task-delete event from containerd" container=e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:35:19.743746465Z" level=info msg="cleaning up after shim disconnected" id=e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f namespace=moby
+time="2026-12-05T11:35:19.743801759Z" level=info msg="cleaning up dead shim" id=e18f3d52bbb4147a4fd68dd49d8048cc2b081e4a2ba9de107bb755c168e5f78f namespace=moby
+time="2026-12-05T11:36:56.808031433Z" level=info msg="connecting to shim ab4e2b03836469b67cb6f62e3500e6e040a6fab9088aecac03f8d5a302de692f" address="unix:///run/containerd/s/9e620b1e2222a11357532e6b383136371abb911da33fbadec122dbbeff346b0a" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:36:56.899684547Z" level=info msg="shim disconnected" id=ab4e2b03836469b67cb6f62e3500e6e040a6fab9088aecac03f8d5a302de692f namespace=moby
+time="2026-12-05T11:36:56.899703352Z" level=info msg="received task-delete event from containerd" container=ab4e2b03836469b67cb6f62e3500e6e040a6fab9088aecac03f8d5a302de692f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:36:56.899787971Z" level=info msg="cleaning up after shim disconnected" id=ab4e2b03836469b67cb6f62e3500e6e040a6fab9088aecac03f8d5a302de692f namespace=moby
+time="2026-12-05T11:36:56.899885154Z" level=info msg="cleaning up dead shim" id=ab4e2b03836469b67cb6f62e3500e6e040a6fab9088aecac03f8d5a302de692f namespace=moby
+time="2026-12-05T11:36:57.429179703Z" level=warning msg="canonical references cannot be resolved: ghcr.io/wd7512/longitudinal-opencode-tasks@sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:36:57.478811552Z" level=warning msg="canonical references cannot be resolved: ghcr.io/wd7512/longitudinal-opencode-tasks@sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:36:57.529297809Z" level=warning msg="canonical references cannot be resolved: ghcr.io/wd7512/longitudinal-opencode-tasks@sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:36:57.579033144Z" level=warning msg="canonical references cannot be resolved: ghcr.io/wd7512/longitudinal-opencode-tasks@sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:36:57.913768036Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd locked for 2.776212ms (since 2026-12-05 11:36:57.910955455 +0000 UTC m=+2300.192434735): unavailable" expected="sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd" ref="unknown-sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:36:57.914349780Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd locked for 3.295589ms (since 2026-12-05 11:36:57.910955455 +0000 UTC m=+2300.192434735): unavailable" expected="sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd" ref="unknown-sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:36:57.914619939Z" level=error msg="(*service).Write failed" error="rpc error: code = Unavailable desc = ref moby/1/unknown-sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd locked for 3.591455ms (since 2026-12-05 11:36:57.910955455 +0000 UTC m=+2300.192434735): unavailable" expected="sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd" ref="unknown-sha256:39280571a4f3a65e0dcfe0fae467dd1a7013fb5a95f242f46356d90b8f0e7dfd"
+time="2026-12-05T11:37:19.245024560Z" level=info msg="connecting to shim 16c3da67faeaab1b67b3172c40e2bef3012e16c398a38dd70c94e396654accbc" address="unix:///run/containerd/s/ed8fd61305e85c9c757410929d4f19388fdbfad4140b98465574e3ad910e1922" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.245199889Z" level=info msg="connecting to shim 9c159e3241015eba10138dbf813619486a6fed8f33f2bff31cfc30b10ad9d38d" address="unix:///run/containerd/s/e796fcd18ebfb52437941eda51c999cb34c03a0a1533bcda6d7671b0f94ea096" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.246616494Z" level=info msg="connecting to shim ae964cd08d28ae6ca488fa3033608e16c49aa36b24c086649ef3c69d2753c832" address="unix:///run/containerd/s/c41ad9773baea358cdd8fa4daa7c52d558c07495f7b0312ab801904e69895bd8" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.247172881Z" level=info msg="connecting to shim 2f08a428b8b3cbe9fa2f10309bc4e7a3d4a82e083180e717a88ceb47e8c1a0f6" address="unix:///run/containerd/s/589b6ceeffc149f2dbb15527870dc51c4d08a3abe0578acb6884821c004680d0" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.300084701Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=aa353c278247 ep=fix-ocaml-gc__zoucgxu__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=e4d8819a773f4421 traceID=4f8b98c3ffbb901250affcc94d952b9b
+time="2026-12-05T11:37:19.300674741Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=cbb63c5e3382 ep=fix-ocaml-gc__sb9viyj__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=5061b90a63bbb5a3 traceID=c207f7196e8feb19ea3ae7ad20a22163
+time="2026-12-05T11:37:19.302276234Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=e6a002b75fe9 ep=fix-ocaml-gc__pvbckt6__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=ab386ae8e448b6aa traceID=9028cad39c3f50c19695450d90d76fee
+time="2026-12-05T11:37:19.302748292Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=efe7a20efada ep=fix-ocaml-gc__fbg5vs2__env-hrr-proxy-relay-1 net=none nid=62d7dcc65a39 spanID=a8649e8d5e6b1bd8 traceID=6411f39c3058043e2a4234dfd5cf454c
+time="2026-12-05T11:37:19.321913342Z" level=info msg="connecting to shim 6928e540134fb15f346d721a0c105b862076b4282bba197a9bb3f6874be096d7" address="unix:///run/containerd/s/9a86aabf8b047a953f0ea26ad635b3f4a481f5c7f215cb28a06b5d81b050a7b8" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.322924494Z" level=info msg="connecting to shim e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33" address="unix:///run/containerd/s/c7610cc8c0f9569ec296b1ad3fcf2c6bd3a11f10af0e21b104df9eb5443152ee" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.324381855Z" level=info msg="connecting to shim 17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444" address="unix:///run/containerd/s/ee17496ff1a4564fc332827df5149e8602df365cd82b8eaf127fc0052fc41614" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:19.324527299Z" level=info msg="connecting to shim d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8" address="unix:///run/containerd/s/eb23580907969cc8c146e7be48b93b0fa3a17827b3b2184a284d18bd3f8c0446" namespace=moby protocol=ttrpc version=3
+time="2026-12-05T11:37:20.355803370Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/6928e540134fb15f346d721a0c105b862076b4282bba197a9bb3f6874be096d7/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=444deaca2db38df2 status=500 traceID=22dda96093d1cdc24c4185549297dcde vars="map[name:6928e540134fb15f346d721a0c105b862076b4282bba197a9bb3f6874be096d7 version:1.51]"
+time="2026-12-05T11:37:20.546438295Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=14ee0aec4a9a9c82 status=500 traceID=70b1d32ec6c3cd8bf4e16234ad24268c vars="map[name:e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 version:1.51]"
+time="2026-12-05T11:37:20.626305911Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=6ee40f02c845ed94 status=500 traceID=2ccacf712c42b22d51c369d192d10a7a vars="map[name:17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 version:1.51]"
+time="2026-12-05T11:37:20.633400045Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"CHANGELOG.md\" for UID 1483808357, GID 1483808357: lchownat CHANGELOG.md: invalid argument" method=PUT module=api request-url="/v1.51/containers/d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8/archive?noOverwriteDirNonDir=true&path=%2Fusr%2Flocal" spanID=9e9b220d566c190f status=500 traceID=e17dc3945d307a95fa6b4068747f6d3e vars="map[name:d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 version:1.51]"
+time="2026-12-05T11:39:05.611258717Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444/archive?noOverwriteDirNonDir=true&path=%2F" spanID=947147e0aaabdc61 status=500 traceID=70e05fc5ac593c89b0703a4d006020ca vars="map[name:17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 version:1.51]"
+time="2026-12-05T11:39:23.666468699Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33/archive?noOverwriteDirNonDir=true&path=%2F" spanID=dc58dc08feb1bb06 status=500 traceID=a09dbe0cec479f92252a27679cbc6adb vars="map[name:e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 version:1.51]"
+time="2026-12-05T11:39:26.422630697Z" level=error msg="Handler for PUT /containers/{name:.*}/archive returned error" error-response="failed to Lchown \"tests\" for UID 1483808357, GID 1483808357: lchownat tests: invalid argument" method=PUT module=api request-url="/v1.51/containers/d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8/archive?noOverwriteDirNonDir=true&path=%2F" spanID=1aff00177b9e3e3e status=500 traceID=edcb157ab758123507ea9dd5d2b07028 vars="map[name:d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 version:1.51]"
+time="2026-12-05T11:39:36.485498152Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 spanID=237ac4c0ded7b52b traceID=94b4c09e0f2ed8c511ab2337e0abf86f
+time="2026-12-05T11:39:36.509773358Z" level=info msg="shim disconnected" id=17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 namespace=moby
+time="2026-12-05T11:39:36.509793355Z" level=info msg="received task-delete event from containerd" container=17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:39:36.509875710Z" level=info msg="cleaning up after shim disconnected" id=17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 namespace=moby
+time="2026-12-05T11:39:36.509942195Z" level=info msg="cleaning up dead shim" id=17c674751585f0417b0c990199fdffd2f9ee742c530e7d6dee2c4a5b0914d444 namespace=moby
+time="2026-12-05T11:39:37.494325806Z" level=info msg="shim disconnected" id=2f08a428b8b3cbe9fa2f10309bc4e7a3d4a82e083180e717a88ceb47e8c1a0f6 namespace=moby
+time="2026-12-05T11:39:37.494440913Z" level=info msg="cleaning up after shim disconnected" id=2f08a428b8b3cbe9fa2f10309bc4e7a3d4a82e083180e717a88ceb47e8c1a0f6 namespace=moby
+time="2026-12-05T11:39:37.494449429Z" level=info msg="received task-delete event from containerd" container=2f08a428b8b3cbe9fa2f10309bc4e7a3d4a82e083180e717a88ceb47e8c1a0f6 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:39:37.494463255Z" level=info msg="cleaning up dead shim" id=2f08a428b8b3cbe9fa2f10309bc4e7a3d4a82e083180e717a88ceb47e8c1a0f6 namespace=moby
+time="2026-12-05T11:39:54.764382789Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 spanID=5c11767c73a7d859 traceID=7164375306445c7f69ab9630c33fb52f
+time="2026-12-05T11:39:54.819030893Z" level=info msg="shim disconnected" id=e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 namespace=moby
+time="2026-12-05T11:39:54.819108779Z" level=info msg="cleaning up after shim disconnected" id=e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 namespace=moby
+time="2026-12-05T11:39:54.819103710Z" level=info msg="received task-delete event from containerd" container=e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:39:54.819135419Z" level=info msg="cleaning up dead shim" id=e9358b1fb1fd1b4caefe0edfc6433f57f0a388dda3052a42c3924a4d191c0e33 namespace=moby
+time="2026-12-05T11:39:55.371671133Z" level=info msg="received task-delete event from containerd" container=16c3da67faeaab1b67b3172c40e2bef3012e16c398a38dd70c94e396654accbc module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:39:55.371681873Z" level=info msg="shim disconnected" id=16c3da67faeaab1b67b3172c40e2bef3012e16c398a38dd70c94e396654accbc namespace=moby
+time="2026-12-05T11:39:55.371872782Z" level=info msg="cleaning up after shim disconnected" id=16c3da67faeaab1b67b3172c40e2bef3012e16c398a38dd70c94e396654accbc namespace=moby
+time="2026-12-05T11:39:55.371893762Z" level=info msg="cleaning up dead shim" id=16c3da67faeaab1b67b3172c40e2bef3012e16c398a38dd70c94e396654accbc namespace=moby
+time="2026-12-05T11:39:57.691585638Z" level=info msg="Container failed to exit within 10s of signal 15 - using the force" container=d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 spanID=f4bb71cbd08bff76 traceID=38eda485bba920452272c095703a088e
+time="2026-12-05T11:39:57.715071179Z" level=info msg="shim disconnected" id=d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 namespace=moby
+time="2026-12-05T11:39:57.715129498Z" level=info msg="received task-delete event from containerd" container=d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:39:57.715172309Z" level=info msg="cleaning up after shim disconnected" id=d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 namespace=moby
+time="2026-12-05T11:39:57.715219047Z" level=info msg="cleaning up dead shim" id=d5b969715eaafae84d565999b8abfeb8acc49d06144a2e793105e175135169a8 namespace=moby
+time="2026-12-05T11:39:58.264917743Z" level=info msg="received task-delete event from containerd" container=9c159e3241015eba10138dbf813619486a6fed8f33f2bff31cfc30b10ad9d38d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-05T11:39:58.265161903Z" level=info msg="shim disconnected" id=9c159e3241015eba10138dbf813619486a6fed8f33f2bff31cfc30b10ad9d38d namespace=moby
+time="2026-12-05T11:39:58.265221114Z" level=info msg="cleaning up after shim disconnected" id=9c159e3241015eba10138dbf813619486a6fed8f33f2bff31cfc30b10ad9d38d namespace=moby
+time="2026-12-05T11:39:58.265248456Z" level=info msg="cleaning up dead shim" id=9c159e3241015eba10138dbf813619486a6fed8f33f2bff31cfc30b10ad9d38d namespace=moby

@@ -1,0 +1,44 @@
+  4/4 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:43 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│      4 │          0 │ 1.000 │  1.000 │  1.000 │
+└────────┴────────────┴───────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     4 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 43s
+Results written to 
+/tmp/loe-runs/wave-1/wave-1-block-02-03-fix-ocaml-gc-20261204T172537430551Z/cana
+ry-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/wave-1/wave-1-block-02-03-fix-ocaml-gc-20261204T172537430551Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/wave-1/wave-1-block-02-03-fix-ocaml-gc-20261204T172537430551Z/cana
+ry-job`
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor_research_runner/run/harbor_guard.py", line 64, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor_research_runner/run/harbor_guard.py", line 60, in main
+    return run_guard(command, arguments.lifeline_fd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/loe-study-93353/uv-tools/harbor-research-runner/lib/python3.12/site-packages/harbor_research_runner/run/harbor_guard.py", line 25, in run_guard
+    ready = selector.select(timeout=0.1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lfs1i3/home/b36cb/wwdennis.b36cb/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+agent stop script: rc=0 stdout='bash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nkilled=3 survivors=0' stderr=''
+agent stop script: rc=0 stdout='bash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nbash: line 29: warning: command substitution: ignored null byte in input\nkilled=13 survivors=0' stderr=''
+  4/4 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:07:06 0:00:00

@@ -1,0 +1,52 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:48 0:00:00
+canary_task • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 48s
+Results written to 
+/tmp/loe-runs/check-resume/check-resume-4-log-summary-date-ranges-20261205T12363
+5143896Z/canary-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/check-resume/check-resume-4-log-summary-date-ranges-20261205T12363
+5143896Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/check-resume/check-resume-4-log-summary-date-ranges-20261205T12363
+5143896Z/canary-job`
+
+  12/12 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:09:54 0:00:00
+adhoc • opencode
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃ Pass@5 ┃ Pass@8 ┃ Pass@10 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━┩
+│     12 │          0 │ 1.000 │  1.000 │  1.000 │  1.000 │  1.000 │   1.000 │
+└────────┴────────────┴───────┴────────┴────────┴────────┴────────┴─────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │    12 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 9m 54s
+Results written to 
+/tmp/loe-runs/check-resume/check-resume-4-log-summary-date-ranges-20261205T12363
+5143896Z/harbor-job/result.json
+Inspect results by running `harbor view 
+/tmp/loe-runs/check-resume/check-resume-4-log-summary-date-ranges-20261205T12363
+5143896Z`
+Share results by running `harbor upload 
+/tmp/loe-runs/check-resume/check-resume-4-log-summary-date-ranges-20261205T12363
+5143896Z/harbor-job`
+
