@@ -1,0 +1,29 @@
+# Wave 2: the 15 panel tasks ready on 2026-12-06 (offline, oracle 1.0 and do-nothing 0.0 in machine
+# check tasks-824800a-offline23-c4), 4 releases x 5 repetitions (75 blocks, 300 study trials).
+# Same model, variant, releases, job size (64 CPUs, 160 GB), memory policy and HRR (v0.1.10) as
+# wave 1. The other 21 panel tasks are not ready (7 offline tasks never machine-checked, 3 scicode
+# tasks with no network setting, 2 cybergym tasks without a machine-check result, 9 with internet).
+# Port tasks (hf-model-inference, nginx-request-logging, pypi-server) run at concurrency 1.
+name = "wave-2"
+seed = 20261206
+repetitions = 5
+concurrency = 4
+model = "opencodego/deepseek-v4.1-flash"
+variant = "high"
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores",
+  "featurebench-add-feature-lightning-hooks", "featurebench-add-feature-mlflow-bedrock-autolog",
+  "featurebench-add-feature-mlflow-unity-catalog", "featurebench-add-feature-xarray-backend-chunks",
+  "hf-model-inference", "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0

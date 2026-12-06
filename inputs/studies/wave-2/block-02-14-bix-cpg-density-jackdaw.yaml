@@ -1,0 +1,25 @@
+# Block 02-14-bix-cpg-density-jackdaw of study wave-2: one repetition of every arm on one task.
+# Written by scripts/make_blocks.py from study.toml (seed 20261206); do not edit.
+# Tasks pinned in https://github.com/wd7512/longitudinal-opencode-tasks at 824800aec4110f9cc8b7cb03061738e0d7ab7c57.
+name: wave-2-block-02-14-bix-cpg-density-jackdaw
+model: opencodego/deepseek-v4.1-flash
+variant: high
+task_order: as_listed
+repetitions: 1
+concurrency: 4
+tasks:
+  git:
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 824800aec4110f9cc8b7cb03061738e0d7ab7c57
+  include: [bix-cpg-density-jackdaw]
+  exclude: []
+  images: prebuilt
+  host_ports: none
+machine_check: ../../machine-check/tasks-824800a-offline23-c4.json
+arms:
+  - {label: oc-2.4.3, harness: opencode, commit: 4e517ca4987fd57daffef1b47dd16c31c165b114}
+  - {label: oc-1.19.6, harness: opencode, commit: f4e363c8295fa90a03dddc451882fffe8fbce357}
+  - {label: oc-2.0.32, harness: opencode, commit: 843a6c514e606b436a7fe713422ace0a93ad3d61}
+  - {label: oc-1.0.223, harness: opencode, commit: 01237c5325f5c3eda142f459b22f902b5aa07d7c}
+proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}
