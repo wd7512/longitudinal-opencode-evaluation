@@ -1,0 +1,33 @@
+{"pid":2427282,"t":1796571134.7211359,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-94222/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796571134.7214847,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796571134.7215385,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796571134.7215736,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796571134.7216022,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796571134.721629,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796571134.721653,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796571134.721675,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796571134.7216978,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796571134.7217195,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796571134.7217407,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796571134.7217627,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796571134.721784,"type":"launch_check"}
+{"detail":"required_memory_mb=36864 fits Docker memory; concurrency=4, max_task_memory_mb=32768, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796571134.7218053,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796571134.721827,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796571134.7218482,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1796571134.721869,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1796571134.7218902,"type":"launch_check"}
+{"command":"/tmp/loe-study-94222/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-01-09-featurebench-add-feature-mlflow-unity-catalog-20261206T153214721136Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-01-09-featurebench-add-feature-mlflow-unity-catalog-20261206T153214721136Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-01-09-featurebench-add-feature-mlflow-unity-catalog-20261206T153214721136Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796571135.241159,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796571278.9239585,"type":"harbor_exit"}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571278.9248989,"task":"say-hello","trial":"say-hello__8huiJET","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571278.9248989,"task":"say-hello","trial":"say-hello__ByidzCh","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571278.9248989,"task":"say-hello","trial":"say-hello__JZPbr5a","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571278.9248989,"task":"say-hello","trial":"say-hello__sj5NgBJ","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796571278.938556,"time":"2026-12-06T19:53:25+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-94222/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-01-09-featurebench-add-feature-mlflow-unity-catalog-20261206T153214721136Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-01-09-featurebench-add-feature-mlflow-unity-catalog-20261206T153214721136Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-01-09-featurebench-add-feature-mlflow-unity-catalog-20261206T153214721136Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-06T19:53:25+00:00","job":"main","pass":0,"t":1796571278.9394011,"type":"harbor_start"}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571494.0241199,"task":"featurebench-add-feature-mlflow-unity-catalog","trial":"featurebench-add-feature-mlflow__hrxqrrG","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571514.0385113,"task":"featurebench-add-feature-mlflow-unity-catalog","trial":"featurebench-add-feature-mlflow__w8xuGsC","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796571564.0623662,"task":"featurebench-add-feature-mlflow-unity-catalog","trial":"featurebench-add-feature-mlflow__P3KuiEE","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":["timed_out","no_requests"],"measured":true,"oom_source":null,"reason":null,"t":1796573194.741843,"task":"featurebench-add-feature-mlflow-unity-catalog","trial":"featurebench-add-feature-mlflow__88yG2o2","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1796573204.7583382,"type":"harbor_exit"}
+{"t":1796573204.9194934,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":4,"slots_incomplete":0,"t":1796573204.9324863,"type":"finish"}

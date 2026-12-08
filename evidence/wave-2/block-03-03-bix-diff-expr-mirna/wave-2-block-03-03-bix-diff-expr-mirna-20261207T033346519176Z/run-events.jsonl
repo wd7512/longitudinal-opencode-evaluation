@@ -1,0 +1,36 @@
+{"pid":2806634,"t":1796614426.5191758,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-94223/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796614426.5195413,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796614426.5196,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796614426.5196383,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796614426.519672,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796614426.5197036,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796614426.5197346,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796614426.5197632,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796614426.519791,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796614426.519817,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796614426.5198438,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796614426.5198722,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796614426.5198994,"type":"launch_check"}
+{"detail":"required_memory_mb=36864 fits Docker memory; concurrency=4, max_task_memory_mb=32768, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796614426.5199268,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796614426.5199542,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796614426.5199804,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1796614426.5200064,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1796614426.5200331,"type":"launch_check"}
+{"command":"/tmp/loe-study-94223/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-03-03-bix-diff-expr-mirna-20261207T033346519176Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-03-03-bix-diff-expr-mirna-20261207T033346519176Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-03-03-bix-diff-expr-mirna-20261207T033346519176Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796614427.0382812,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796614518.1388793,"type":"harbor_exit"}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614518.1395183,"task":"say-hello","trial":"say-hello__2tvGznA","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614518.1395183,"task":"say-hello","trial":"say-hello__Bt86amP","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614518.1395183,"task":"say-hello","trial":"say-hello__d6Pc34L","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614518.1395183,"task":"say-hello","trial":"say-hello__hxjXT4d","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796614518.152208,"time":"2026-12-07T03:38:31+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-94223/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-03-03-bix-diff-expr-mirna-20261207T033346519176Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-03-03-bix-diff-expr-mirna-20261207T033346519176Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-03-03-bix-diff-expr-mirna-20261207T033346519176Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-07T03:38:31+00:00","job":"main","pass":0,"t":1796614518.15307,"type":"harbor_start"}
+{"arm":"oc-1.19.6","instrument":null,"labels":["exit_nonzero"],"measured":true,"oom_source":null,"reason":null,"t":1796614673.2527504,"task":"bix-diff-expr-mirna","trial":"bix-diff-expr-mirna__4fjxPKn","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614703.2693806,"task":"bix-diff-expr-mirna","trial":"bix-diff-expr-mirna__nQWgDte","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614788.308554,"task":"bix-diff-expr-mirna","trial":"bix-diff-expr-mirna__r3Yhcgt","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796614853.339237,"task":"bix-diff-expr-mirna","trial":"bix-diff-expr-mirna__wueufnp","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"detail":"launch deadline passed at 1796614711.000 with no in-flight trials","reason":"deadline","t":1796614853.339237,"type":"halt"}
+{"job":"main","pass":0,"returncode":0,"t":1796614853.348047,"type":"harbor_exit"}
+{"t":1796614853.5083256,"type":"telemetry_stopped"}
+{"pid":2919209,"t":1796615630.0084667,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"resume"}
+{"t":1796615630.184938,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":4,"slots_incomplete":0,"t":1796615630.192384,"type":"finish"}

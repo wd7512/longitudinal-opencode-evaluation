@@ -1,0 +1,7 @@
+job=94226 kind=study started=2026-12-07T05:29:16+00:00
+study_commit=5fab9c1a23eb648e66a8974409731f7037b7e04e
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=64 mem_mb=163840 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.10 hrr_commit=8fb87756f5243f48d31750f106b6a12e6d8587e0
+study=wave-2 margin_min=30
+refusing: a block of wave-2 failed; see /scratch/b36cb/wwdennis.b36cb/loe/runs/wave-2/failed

@@ -1,0 +1,33 @@
+{"pid":2549092,"t":1796612625.9428754,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-94223/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796612625.9432032,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796612625.9432511,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796612625.9432836,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796612625.9433117,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796612625.9433367,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796612625.94336,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796612625.9433823,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796612625.9434037,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796612625.9434242,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796612625.9434452,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796612625.943466,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796612625.9434872,"type":"launch_check"}
+{"detail":"required_memory_mb=20480 fits Docker memory; concurrency=4, max_task_memory_mb=16384, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796612625.9435081,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796612625.9435291,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796612625.943551,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1796612625.9435725,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1796612625.943594,"type":"launch_check"}
+{"command":"/tmp/loe-study-94223/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-03-01-qcircuitbench-design-ternary-simon-circuit-n3-20261207T030345942875Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-03-01-qcircuitbench-design-ternary-simon-circuit-n3-20261207T030345942875Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-03-01-qcircuitbench-design-ternary-simon-circuit-n3-20261207T030345942875Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796612626.4621773,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796612723.8309443,"type":"harbor_exit"}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796612723.8315132,"task":"say-hello","trial":"say-hello__23F8Uwm","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796612723.8315132,"task":"say-hello","trial":"say-hello__5DttSM6","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796612723.8315132,"task":"say-hello","trial":"say-hello__GijeqCo","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796612723.8315132,"task":"say-hello","trial":"say-hello__NzqudwX","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796612723.8430953,"time":"2026-12-07T03:38:31+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-94223/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-03-01-qcircuitbench-design-ternary-simon-circuit-n3-20261207T030345942875Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-03-01-qcircuitbench-design-ternary-simon-circuit-n3-20261207T030345942875Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-03-01-qcircuitbench-design-ternary-simon-circuit-n3-20261207T030345942875Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-07T03:38:31+00:00","job":"main","pass":0,"t":1796612723.8437867,"type":"harbor_start"}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796613589.1839883,"task":"qcircuitbench-design-ternary-simon-circuit-n3","trial":"qcircuitbench-design-ternary-sim__qQanxPo","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":["timed_out"],"measured":true,"oom_source":null,"reason":null,"t":1796614024.3677003,"task":"qcircuitbench-design-ternary-simon-circuit-n3","trial":"qcircuitbench-design-ternary-sim__7TSxyqk","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":["timed_out"],"measured":true,"oom_source":null,"reason":null,"t":1796614024.3677003,"task":"qcircuitbench-design-ternary-simon-circuit-n3","trial":"qcircuitbench-design-ternary-sim__ASCyi7d","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":["timed_out"],"measured":true,"oom_source":null,"reason":null,"t":1796614029.410562,"task":"qcircuitbench-design-ternary-simon-circuit-n3","trial":"qcircuitbench-design-ternary-sim__2KSGGkc","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1796614034.4343264,"type":"harbor_exit"}
+{"t":1796614034.610747,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":4,"slots_incomplete":0,"t":1796614034.6285217,"type":"finish"}

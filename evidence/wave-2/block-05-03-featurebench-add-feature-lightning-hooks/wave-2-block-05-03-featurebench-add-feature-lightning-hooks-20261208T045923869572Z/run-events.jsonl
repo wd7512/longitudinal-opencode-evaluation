@@ -1,0 +1,33 @@
+{"pid":2231781,"t":1796705963.8695717,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-95055/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796705963.869892,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796705963.8699405,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796705963.8699732,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796705963.87,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796705963.870025,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796705963.8700485,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796705963.8700707,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796705963.8700924,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796705963.8701134,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796705963.8701344,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796705963.8701563,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796705963.8701782,"type":"launch_check"}
+{"detail":"required_memory_mb=36864 fits Docker memory; concurrency=4, max_task_memory_mb=32768, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796705963.8702002,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796705963.870222,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796705963.870243,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1796705963.8702648,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1796705963.870286,"type":"launch_check"}
+{"command":"/tmp/loe-study-95055/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-05-03-featurebench-add-feature-lightning-hooks-20261208T045923869572Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-05-03-featurebench-add-feature-lightning-hooks-20261208T045923869572Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-05-03-featurebench-add-feature-lightning-hooks-20261208T045923869572Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796705964.3919723,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796706075.0321605,"type":"harbor_exit"}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796706075.0328264,"task":"say-hello","trial":"say-hello__4REfk6b","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796706075.0328264,"task":"say-hello","trial":"say-hello__99mvgjT","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796706075.0328264,"task":"say-hello","trial":"say-hello__B84ArD2","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796706075.0328264,"task":"say-hello","trial":"say-hello__ktk4HAM","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796706075.0469413,"time":"2026-12-08T07:19:07+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-95055/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-05-03-featurebench-add-feature-lightning-hooks-20261208T045923869572Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-05-03-featurebench-add-feature-lightning-hooks-20261208T045923869572Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-05-03-featurebench-add-feature-lightning-hooks-20261208T045923869572Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-08T07:19:07+00:00","job":"main","pass":0,"t":1796706075.0478706,"type":"harbor_start"}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796707856.7679012,"task":"featurebench-add-feature-lightning-hooks","trial":"featurebench-add-feature-lightni__LGiJvRk","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796708262.0181282,"task":"featurebench-add-feature-lightning-hooks","trial":"featurebench-add-feature-lightni__WmoGd42","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":["timed_out"],"measured":true,"oom_source":null,"reason":null,"t":1796708337.1012924,"task":"featurebench-add-feature-lightning-hooks","trial":"featurebench-add-feature-lightni__3PEHiYT","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":["timed_out","no_requests"],"measured":true,"oom_source":null,"reason":null,"t":1796708337.1012924,"task":"featurebench-add-feature-lightning-hooks","trial":"featurebench-add-feature-lightni__Jqt8cJZ","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1796708342.1652167,"type":"harbor_exit"}
+{"t":1796708342.3454108,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":4,"slots_incomplete":0,"t":1796708342.3715985,"type":"finish"}

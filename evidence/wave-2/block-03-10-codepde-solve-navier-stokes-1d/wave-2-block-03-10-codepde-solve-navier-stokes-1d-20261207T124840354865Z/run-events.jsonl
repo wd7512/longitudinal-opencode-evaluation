@@ -1,0 +1,33 @@
+{"pid":204464,"t":1796647720.3548648,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-95014/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796647720.3569381,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796647720.3569913,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796647720.3570242,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796647720.3570511,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796647720.3570747,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796647720.3570964,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796647720.3571181,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796647720.3571408,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796647720.3571615,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796647720.3571815,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796647720.3572016,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796647720.3572216,"type":"launch_check"}
+{"detail":"required_memory_mb=20480 fits Docker memory; concurrency=4, max_task_memory_mb=16384, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796647720.3572419,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796647720.3572626,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796647720.3572826,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1796647720.357302,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1796647720.357322,"type":"launch_check"}
+{"command":"/tmp/loe-study-95014/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-03-10-codepde-solve-navier-stokes-1d-20261207T124840354865Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-03-10-codepde-solve-navier-stokes-1d-20261207T124840354865Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-03-10-codepde-solve-navier-stokes-1d-20261207T124840354865Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796647720.90625,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796647825.7386053,"type":"harbor_exit"}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796647825.7399676,"task":"say-hello","trial":"say-hello__Qj2cgDC","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796647825.7399676,"task":"say-hello","trial":"say-hello__sKnC8Lh","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796647825.7399676,"task":"say-hello","trial":"say-hello__yGpcaJF","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796647825.7399676,"task":"say-hello","trial":"say-hello__zPMG8zZ","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796647825.7537053,"time":"2026-12-07T18:30:36+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-95014/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/wave-2/wave-2-block-03-10-codepde-solve-navier-stokes-1d-20261207T124840354865Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/wave-2/wave-2-block-03-10-codepde-solve-navier-stokes-1d-20261207T124840354865Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/wave-2/wave-2-block-03-10-codepde-solve-navier-stokes-1d-20261207T124840354865Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-07T18:30:36+00:00","job":"main","pass":0,"t":1796647825.7545426,"type":"harbor_start"}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796650532.0037813,"task":"codepde-solve-navier-stokes-1d","trial":"codepde-solve-navier-stokes-1d__eZ6FisC","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796651737.5868933,"task":"codepde-solve-navier-stokes-1d","trial":"codepde-solve-navier-stokes-1d__ost6i6c","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796653083.228185,"task":"codepde-solve-navier-stokes-1d","trial":"codepde-solve-navier-stokes-1d__QJ7bAhU","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":["timed_out"],"measured":true,"oom_source":null,"reason":null,"t":1796654108.7211382,"task":"codepde-solve-navier-stokes-1d","trial":"codepde-solve-navier-stokes-1d__GwdNNB2","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1796654113.757914,"type":"harbor_exit"}
+{"t":1796654113.9284363,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":4,"slots_incomplete":0,"t":1796654113.9650059,"type":"finish"}
