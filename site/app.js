@@ -108,11 +108,12 @@ function pareto(stats, versions, axis) {
 }
 
 function bars(id, versions, values, cis, fmt, label, ceiling) {
-  const H = 107, T = 20, B = 22, L = 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])} (95% ${fmt(cis[i][0])}–${fmt(cis[i][1])}).`).join(" "));
-  const band = (W - L * 2) / versions.length, max = ceiling || Math.max(...cis.map((c) => c[1])), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
-  root.append(svg("line", { x1: L, x2: W - L, y1: base, y2: base, class: "axis" }));
+  const H = 107, T = 12, B = 22, L = ceiling ? 40 : 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])} (95% ${fmt(cis[i][0])}–${fmt(cis[i][1])}).`).join(" "));
+  const band = (W - L - 8) / versions.length, max = ceiling || Math.max(...cis.map((c) => c[1])), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
+  if (ceiling) [0.5, 1].forEach((r) => root.append(svg("line", { x1: L, x2: W - 8, y1: y(r), y2: y(r), class: "grid" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, fmt(r))));
+  root.append(svg("line", { x1: L, x2: W - 8, y1: base, y2: base, class: "axis" }), ...(ceiling ? [svg("text", { x: L - 8, y: base + 4, "text-anchor": "end" }, fmt(0))] : []));
   versions.forEach((v, i) => {
-    const cx = L + band * (i + 0.5), top = y(values[i]), w = 22, r = Math.min(4, base - top), x0 = cx - w / 2;
+    const cx = L + band * (i + 0.5), top = y(values[i]), w = Math.min(56, band * 0.35), r = Math.min(4, base - top), x0 = cx - w / 2;
     const g = svg("g"), [lo, hi] = cis[i].map(y);
     g.append(svg("title", {}, `OpenCode ${v}: ${fmt(values[i])}, 95% interval ${fmt(cis[i][0])}–${fmt(cis[i][1])}`), svg("path", { d: `M${x0},${base} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${base} Z`,
       fill: series(v).fill, stroke: series(v).edge, "stroke-width": 1.5 }),
