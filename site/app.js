@@ -39,15 +39,15 @@ function table(id, head, rows) {
   $(id).tHead.append(tr(head, "th"));
   $(id).tBodies[0].append(...rows.map((cells) => tr(cells, "td")));
 }
-function marker(version, cx, cy, r) {
+function marker(version, cx, cy, r, paint) {
   const { fill, edge, shape } = series(version);
-  const attrs = { fill, stroke: edge, "stroke-width": 1.5 };
+  const attrs = { fill: paint || fill, stroke: paint || edge, "stroke-width": 1.5 };
   return shape === "circle" ? svg("circle", { cx, cy, r, ...attrs })
     : svg("polygon", { points: `${cx},${cy - r * 1.3} ${cx + r * 1.3},${cy} ${cx},${cy + r * 1.3} ${cx - r * 1.3},${cy}`, ...attrs });
 }
-function key(version) {
+function key(version, paint) {
   const icon = svg("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true", class: "key" });
-  icon.append(marker(version, 7, 7, 5));
+  icon.append(marker(version, 7, 7, 5, paint));
   return icon;
 }
 function versionCell(version) {
@@ -71,7 +71,8 @@ function pareto(stats, versions, axis) {
   const frontier = [...versions].sort((a, b) => xv(a) - xv(b) || stats[b].rate - stats[a].rate).reduce((f, v) => (!f.length || stats[v].rate > stats[f.at(-1)].rate ? [...f, v] : f), []);
   const label = `Pass rate against ${axis === "cost" ? "estimated cost per trial" : "median agent time"}. ` +
     versions.map((v) => `OpenCode ${v}: ${pct(stats[v].rate)} at ${fmt(xv(v))} (95% ${fmt(xci(v)[0])}–${fmt(xci(v)[1])})${frontier.includes(v) ? ", on the frontier" : ""}.`).join(" ");
-  const H = 320, L = 42, R = 110, T = 16, B = 48, [root, W] = frame("chart", H, label);
+  const H = 320, L = 42, T = 16, B = 48, [root, W] = frame("chart", H, label);
+  const compact = W < 540, R = compact ? 18 : 110;
   const plotRight = W - R, labelX = plotRight + 16;
   const step = niceStep(hi, Math.max(2, Math.min(5, Math.floor((plotRight - L) / 53))));
   const x = (v) => L + (v / hi) * (W - L - R), y = (r) => T + (H - T - B) * (1 - r);
@@ -79,7 +80,14 @@ function pareto(stats, versions, axis) {
   [0, 0.25, 0.5, 0.75, 1].forEach((r) => root.append(svg("line", { x1: L, x2: W - R, y1: y(r), y2: y(r), class: r ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, pct(r))));
   ticks.forEach((v) => root.append(svg("text", { x: x(v), y: H - B + 20, "text-anchor": "middle" }, isCost ? `$${v.toFixed(Math.max(2, -Math.floor(Math.log10(step))))}` : `${v}`)));
   root.append(svg("text", { x: (L + plotRight) / 2, y: H - 8, "text-anchor": "middle" }, isCost ? "Cost per trial" : "Median time (min)"));
-  const pts = versions.map((v) => ({ v, px: x(xv(v)), py: y(stats[v].rate) }));
+  const pts = versions.map((v, i) => ({ v, px: x(xv(v)), py: y(stats[v].rate), paint: `var(--plot-${i + 1}, ${series(v).edge})` }));
+  // Use the full plotting width on phones; put precise values in a keyed list below.
+  $("plot-key").hidden = !compact;
+  $("plot-key").replaceChildren(...(compact ? pts.map(({ v, paint }) => {
+    const row = el("li");
+    row.append(key(v, paint), el("span", v), el("strong", pct(stats[v].rate)), el("span", fmt(xv(v))));
+    return row;
+  }) : []));
   const at = Object.fromEntries(pts.map((p) => [p.v, p]));
   root.append(svg("polyline", { points: frontier.map((v) => at[v].px + "," + at[v].py).join(" "), class: "frontier" }));
   // Pack labels into an outside column; do not nudge measured point coordinates.
@@ -88,16 +96,21 @@ function pareto(stats, versions, axis) {
   for (let i = annotations.length - 1; i >= 0; i--) {
     annotations[i].ly = Math.min(annotations[i].ly, i === annotations.length - 1 ? H - B - 6 : annotations[i + 1].ly - gap);
   }
-  for (const { v, px, py } of pts) {
+  for (const { v, px, py, paint } of pts) {
     const s = stats[v];
-    root.append(svg("line", { x1: px, x2: px, y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: series(v).edge, class: "whisker" }));
+    root.append(svg("line", { x1: px, x2: px, y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: paint, class: "whisker" }));
   }
-  for (const { v, px, py, ly } of annotations) {
-    root.append(svg("polyline", { points: [px + "," + py, (plotRight + 4) + "," + py, (labelX - 4) + "," + ly].join(" "), stroke: series(v).edge, class: "label-leader" }),
+  if (!compact) for (const { v, px, py, ly, paint } of annotations) {
+    root.append(svg("polyline", { points: [px + "," + py, (labelX - 4) + "," + ly].join(" "), stroke: paint, class: "label-leader" }),
       svg("text", { x: labelX, y: ly + 4, "text-anchor": "start", class: "value pareto-label" }, v + " · " + pct(stats[v].rate)));
   }
-  for (const { v, px, py } of pts) {
-    const s = stats[v], mark = marker(v, px, py, 6);
+  for (const { v, px, py, paint } of pts) {
+    // Shrink nearby markers rather than shifting the measured coordinates.
+    const nearest = Math.min(...pts.filter((p) => p.v !== v).map((p) => Math.hypot(px - p.px, py - p.py)));
+    const radius = Math.min(6, Math.max(1.25, (nearest - 2) / 2.6));
+    const mark = marker(v, px, py, radius, paint);
+    mark.setAttribute("data-version", v);
+    const s = stats[v];
     mark.append(svg("title", {}, v + ": " + s.k + "/" + s.n + " passed (" + pct(s.rate) + ", 95% " + pct(s.ci[0]) + "–" + pct(s.ci[1]) + "); " +
       money(s.cost) + " per trial (95% " + money(s.costCi[0]) + "–" + money(s.costCi[1]) + "); median " + s.minutes.toFixed(1) +
       " min (95% " + s.minutesCi[0].toFixed(1) + "–" + s.minutesCi[1].toFixed(1) + ")."));
@@ -121,17 +134,16 @@ function bars(id, versions, values, fmt, label, ceiling) {
   });
 }
 
-let data, wave = "all", axis = "cost", pick = [];
+let data, axis = "cost", pick = [];
 function render() {
-  const observed = data.trials.filter((t) => wave === "all" || t.wave === wave);
   const versions = data.releases.map((r) => r.version);
-  const grouped = Object.values(Object.groupBy(observed, (t) => t.wave + "/" + t.block));
+  const grouped = Object.values(Object.groupBy(data.trials, (t) => t.wave + "/" + t.block));
   const matched = grouped.filter((rows) => rows.length === versions.length && versions.every((v) => rows.some((t) => t.version === v && !t.no_request)));
   const trials = matched.flat();
   const blocks = matched.map((rows) => Object.fromEntries(rows.map((t) => [t.version, t])));
   if (!trials.length) {
     ["rate", "time", "cost", "chart", "versions", "tasks", "pair", "verdict"].forEach((id) => $(id).replaceChildren());
-    $("subtitle").textContent = "No complete blocks in which all releases reached the model.";
+    $("sample").textContent = "No complete blocks in which all releases reached the model.";
     return;
   }
   const stats = Object.fromEntries(data.releases.map((r) => {
@@ -142,8 +154,8 @@ function render() {
       minutes: median(kept.map((t) => t.minutes)), minutesCi: bootstrap(kept, (ts) => median(ts.map((t) => t.minutes))) }];
   }));
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
-  $("subtitle").textContent = `${wave === "all" ? "All waves" : wave.replace("wave-", "Wave ")}: ${tasks.length} tasks, ${blocks.length} blocks, ` +
-    `${trials.length} matched trials. Marker: pass rate; vertical line: 95% bootstrap interval (2,000 resamples of whole tasks). ` +
+  $("sample").textContent = `${tasks.length} tasks · ${blocks.length} matched blocks · ${trials.length} trials`;
+  $("subtitle").textContent = "Vertical lines show 95% bootstrap intervals (2,000 resamples of whole tasks). " +
     "Grey line: the frontier, releases that no other release beats on both pass rate and " + (axis === "cost" ? "cost." : "time.");
   $("chart-title").textContent = `Pass rate against ${axis === "cost" ? "cost" : "time"}`;
   pareto(stats, versions, axis);
@@ -159,7 +171,7 @@ function render() {
     const kept = blocks;
     const net = Object.values(Object.groupBy(kept, (r) => r[a].task)).map((rs) => sum(rs, (r) => r[a].pass - r[b].pass));
     const count = (f) => sum(kept, (r) => +f(r[a].pass, r[b].pass)), onlyA = count((p, q) => p > q), onlyB = count((p, q) => q > p);
-    return { a, b, n: kept.length, both: count((p, q) => p && q), neither: count((p, q) => !p && !q), onlyA, onlyB, p: mcnemar(onlyA, onlyB),
+    return { a, b, both: count((p, q) => p && q), neither: count((p, q) => !p && !q), onlyA, onlyB, p: mcnemar(onlyA, onlyB),
       tasksA: net.filter((d) => d > 0).length, tasksB: net.filter((d) => d < 0).length };
   }));
   holm(pairs.map((r) => r.p)).forEach((h, i) => (pairs[i].holm = h));
@@ -186,7 +198,7 @@ function render() {
     const verdict = r.holm < 0.05 ? `${better} passes more often, at the block level after correcting for all six pairs.`
       : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear after correcting for all six pairs.`;
     $("verdict").replaceChildren(el("p", verdict, { class: "verdict" }),
-      el("p", `${r.n} blocks. Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the six pairs p = ${pv(r.holm)}. Repeats of the same task are not independent.`, { class: "muted" }));
+      el("p", `Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the six pairs p = ${pv(r.holm)}. Repeats of the same task are not independent.`, { class: "muted" }));
   }
 
   table("tasks", ["Task", ...versions], tasks.map((task) => [task, ...versions.map((v) => {
@@ -204,14 +216,11 @@ fetch("data.json").then((r) => r.json()).then((d) => {
   const versions = d.releases.map((r) => r.version);
   pick = [versions[0], versions.at(-1)];
   $("model").textContent = `${d.model}, variant ${d.variant}`;
-  ["all", ...new Set(d.trials.map((t) => t.wave))].forEach((w) =>
-    $("wave").append(el("option", w === "all" ? "All waves" : w.replace("wave-", "Wave "), { value: w })));
   ["pa", "pb"].forEach((id, i) => {
     versions.forEach((v) => $(id).append(el("option", v, { value: v })));
     $(id).value = pick[i];
     $(id).onchange = (e) => { pick[i] = e.target.value; render(); };
   });
-  $("wave").onchange = (e) => { wave = e.target.value; render(); };
   $("axis").onchange = (e) => { axis = e.target.value; render(); };
   let pending;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });

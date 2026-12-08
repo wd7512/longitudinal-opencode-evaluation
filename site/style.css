@@ -1,10 +1,12 @@
 :root {
   color-scheme: light; --page: #fff; --panel: #f4f0fb; --ink: #1f1f1f; --ink2: #444746; --rule: #e0dbe8; --axis: #c8c2d2;
+  --plot-1: #6942aa; --plot-2: #266391; --plot-3: #056854; --plot-4: #a04720;
   --link: #6b3fbf; --hero: #ebe2fb; --hi: #e8ddfb; --s1: #b39ae8; --e1: #7d5bd0; --s2: #6a3fb5; --e2: #6a3fb5;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark; --page: #131314; --panel: #1e1c22; --ink: #e3e3e3; --ink2: #a8abb0; --rule: #3a3542; --axis: #5d5568;
+    --plot-1: #c6a2fa; --plot-2: #8ac6ff; --plot-3: #75d8ba; --plot-4: #ffab83;
     --link: #cdb8f5; --hero: #261c3d; --hi: #2e2445; --s1: #a68ae6; --e1: #a68ae6; --s2: #6a46c4; --e2: #d4c4f7;
   }
 }
@@ -22,9 +24,7 @@ section.panel { background: var(--panel); border-radius: 24px; padding: 28px 32p
 .muted, svg text { color: var(--ink2); fill: var(--ink2); font-size: 14px; }
 .filters { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: var(--ink2); }
 select { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--axis); border-radius: 999px; padding: 6px 14px; margin-left: 8px; }
-.legend { font-size: 14px; color: var(--ink2); }
 .key { vertical-align: -2px; margin-right: 6px; }
-.legend .key:nth-of-type(2) { margin-left: 20px; }
 figure { margin: 0; }
 figure svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 svg .value { fill: var(--ink); font-weight: 500; }
@@ -58,3 +58,9 @@ table.vs td, table.vs thead th:not(:first-child) { text-align: center; }
 }
 .label-leader { fill: none; stroke-width: 1; opacity: 0.55; }
 svg .pareto-label, svg .bar-value { font-size: 12px; }
+
+.sample { font-size: clamp(15px, 3.8vw, 18px); font-weight: 600; }
+#plot-key { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+#plot-key li { display: grid; grid-template-columns: 14px minmax(0, 1fr) 3em minmax(5em, auto); gap: 8px;
+  align-items: center; padding: 6px 4px; border-top: 1px solid var(--rule); }
+#plot-key li span:last-child { text-align: right; }

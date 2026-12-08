@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main>
   <h1>Benchmarking OpenCode releases</h1>
   <p class="lede">Does a newer OpenCode release solve more tasks? Every release runs the same offline tasks with the same model,
     side by side on one machine. All numbers are computed from the <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
-  <p class="filters">
-    <label>Data <select id="wave"></select></label>
-  </p>
+  <p id="sample" class="sample" aria-live="polite"></p>
   <p class="muted">Charts compare only blocks in which every release reached the model. <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-2/results.md">Full results, including startup failures</a>.</p>
   <section class="card skinny">
-    <h2 class="small">Pass rate by release</h2><p class="muted">Share of trials passed. Intervals are on the chart below and in the table.</p>
+    <h2 class="small">Pass rate by release</h2><p class="muted">Share of trials passed. Intervals are in the Pareto chart and the release table.</p>
     <figure id="rate"></figure>
   </section>
   <div class="pair-of-charts">
@@ -27,9 +25,8 @@
     <h2 id="chart-title">Pass rate against cost</h2>
     <p class="filters"><label>Compare pass rate with <select id="axis"><option value="cost">estimated cost per trial</option><option value="minutes">median agent time</option></select></label></p>
     <p class="muted" id="subtitle" aria-live="polite"></p>
-    <p class="legend"><svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--s1)" stroke="var(--e1)" stroke-width="1.5"/></svg>OpenCode 1.x (circle)
-      <svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,0.5 13.5,7 7,13.5 0.5,7" fill="var(--s2)" stroke="var(--e2)" stroke-width="1.5"/></svg>OpenCode 2.x (diamond)</p>
     <figure id="chart"></figure>
+    <ul id="plot-key" aria-label="Plotted release values" hidden></ul>
   </section>
   <section><h2 id="versions-title">Per release</h2><div class="wrap"><table id="versions" aria-labelledby="versions-title"></table></div></section>
   <section>
@@ -57,6 +54,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
