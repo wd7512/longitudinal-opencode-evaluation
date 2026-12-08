@@ -9,13 +9,13 @@
 <body>
 <main>
   <h1>Benchmarking OpenCode releases</h1>
-  <p class="muted">Does a newer OpenCode release solve more tasks? Every release runs the same offline tasks with the same model,
+  <p class="lede">Does a newer OpenCode release solve more tasks? Every release runs the same offline tasks with the same model,
     side by side on one machine. All numbers are computed from the <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
   <p class="filters">
     <label>Data <select id="wave"></select></label>
     <label>Trials that never reached the model <select id="mode"><option value="all">count as fails</option><option value="reached">leave out</option></select></label>
   </p>
-  <section>
+  <section class="card">
     <h2>Pass rate by release</h2>
     <p class="muted" id="subtitle" aria-live="polite"></p>
     <p class="legend"><svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--s1)" stroke="var(--e1)" stroke-width="1.5"/></svg>OpenCode 1.x (circle)
@@ -27,7 +27,7 @@
   <section>
     <h2 id="pairs-title">Head to head</h2>
     <p class="muted">Every block runs all releases on one task at the same time, so releases are compared block by block; only blocks
-      where exactly one of the two passed carry information. p: exact McNemar test, Holm-adjusted for six comparisons. The task column is
+      where exactly one of the two passed carry information. p: exact McNemar test, Holm-adjusted for six comparisons; shaded where below 0.05. The task column is
       the cautious view, since repetitions of one task are not independent.</p>
     <div class="wrap"><table id="pairs" aria-labelledby="pairs-title"></table></div>
   </section>
@@ -36,7 +36,7 @@
     <p class="muted">Passes out of the repetitions run; darker is more. NR: trials that never reached the model.</p>
     <div class="wrap"><table id="tasks" aria-labelledby="tasks-title" class="heat"></table></div>
   </section>
-  <section>
+  <section class="panel">
     <h2>How it works</h2>
     <p>The oldest and newest minor line of each OpenCode major version, at its latest patch, built from source. Model:
       <span id="model"></span>, through a recording proxy. Tasks are pinned in

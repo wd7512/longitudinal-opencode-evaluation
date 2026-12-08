@@ -1,6 +1,6 @@
 "use strict";
 const SERIES = { 1: { fill: "var(--s1)", edge: "var(--e1)", shape: "circle" }, 2: { fill: "var(--s2)", edge: "var(--e2)", shape: "diamond" } };
-const HEAT = ["#fdf0e9", "#f8d3c0", "#f1b195", "#e78d6f", "#d6694f", "#b94c39"];
+const HEAT = ["#ffffff", "#e3edfd", "#c2d7fb", "#93b8f7", "#5e97f6", "#0b57d0"];
 const NO_REQUEST_CAUSE = { "1.19.6": "On the large featurebench codebases its startup git snapshot used the whole 30-minute limit." };
 const $ = (id) => document.getElementById(id);
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -108,14 +108,14 @@ function render() {
   }));
   const adjusted = holm(pairs.map((r) => r.p));
   table("pairs", ["Comparison", "Blocks", "Only first passed", "Only second passed", "p", "Holm p", "Tasks favouring first / second"],
-    pairs.map((r, i) => [`${r.a} vs ${r.b}`, `${r.n}`, `${r.onlyA}`, `${r.onlyB}`, pv(r.p), el("td", pv(adjusted[i]), { class: adjusted[i] < 0.05 ? "strong" : "muted" }), r.tasks]));
+    pairs.map((r, i) => [`${r.a} vs ${r.b}`, `${r.n}`, `${r.onlyA}`, `${r.onlyB}`, pv(r.p), el("td", pv(adjusted[i]), adjusted[i] < 0.05 ? { class: "hi" } : {}), r.tasks]));
 
   table("tasks", ["Task", ...versions], tasks.map((task) => [task, ...versions.map((v) => {
     const rows = stats[v].rows.filter((t) => t.task === task), k = sum(rows, (t) => t.pass), nr = sum(rows, (t) => t.no_request);
     const step = Math.round((k / rows.length) * (HEAT.length - 1)), td = el("td", undefined, { class: "cell" });
     const cell = el("span", `${k}/${rows.length}`);
     if (nr) cell.append(" ", el("abbr", `NR ${nr}`, { title: `${nr} never reached the model` }));
-    Object.assign(cell.style, { background: HEAT[step], color: step === HEAT.length - 1 ? "#ffffff" : "#2a1f1c" });
+    Object.assign(cell.style, { background: HEAT[step], color: step === HEAT.length - 1 ? "#ffffff" : "#1f1f1f" });
     td.append(cell);
     return td;
   })]));
