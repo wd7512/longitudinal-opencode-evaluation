@@ -10,7 +10,7 @@ The site (<https://wd7512.github.io/longitudinal-opencode-evaluation/>) is the s
   is missing from `inputs/releases.toml` or the waves differ in model or variant.
 - **Preview:** `uv run --python 3.12 python scripts/build_site_data.py && cd site && python3 -m http.server`,
   then open <http://localhost:8000/>.
-- **Changing the page:** check light mode, dark mode and a narrow window. The pastel 1.x/2.x colours (`--s1`, `--s2` in
+- **Changing the page:** check light mode, dark mode and a narrow window. The pastel red (1.x) and orange (2.x) colours (`--s1`, `--s2` in
   `style.css`) passed a colour-blind-separation check on the page's light and dark cards; re-check any new
   colour the same way. Add a cause to `NO_REQUEST_CAUSE` in `app.js` only once it has been checked in the evidence.
 - **Setup (once):** Settings → Pages → Source: GitHub Actions.

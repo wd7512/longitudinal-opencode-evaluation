@@ -1,6 +1,6 @@
 "use strict";
 const COLOR = { 1: "var(--s1)", 2: "var(--s2)" };
-const HEAT = ["#eef4fd", "#dbe8fb", "#c5daf7", "#aecbf3", "#97bcef", "#7fade9"];
+const HEAT = ["#fdf1ea", "#fbdfcf", "#f8c8ad", "#f3ad8c", "#ec9272", "#e2775f"];
 const NO_REQUEST_CAUSE = { "1.19.6": "On the large featurebench codebases its startup git snapshot used the whole 30-minute limit." };
 const $ = (id) => document.getElementById(id);
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -97,7 +97,7 @@ function render() {
     const rows = stats[v].rows.filter((t) => t.task === task), k = sum(rows, (t) => t.pass), nr = sum(rows, (t) => t.no_request);
     const step = Math.round((k / rows.length) * (HEAT.length - 1)), td = el("td", undefined, { class: "cell" });
     const cell = el("span", `${k}/${rows.length}${nr ? ` NR ${nr}` : ""}`);
-    Object.assign(cell.style, { background: HEAT[step], color: "#1b2333" });
+    Object.assign(cell.style, { background: HEAT[step], color: "#2a1f1c" });
     td.append(cell);
     return td;
   })]));
