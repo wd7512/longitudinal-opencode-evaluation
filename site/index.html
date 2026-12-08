@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main>
@@ -16,12 +16,12 @@
     <label>Trials that never reached the model <select id="mode"><option value="all">count as fails</option><option value="reached">leave out</option></select></label>
   </p>
   <section class="card skinny">
-    <h2 class="small">Pass rate by release</h2><p class="muted">Bar: share of trials passed. Line: 95% bootstrap interval (2,000 resamples of whole tasks). Hover a bar for the interval.</p>
+    <h2 class="small">Pass rate by release</h2><p class="muted">Share of trials passed. Intervals are on the chart below and in the table.</p>
     <figure id="rate"></figure>
   </section>
   <div class="pair-of-charts">
-    <section class="card"><h2 class="small">Median agent time per trial</h2><p class="muted">Line: 95% bootstrap interval.</p><figure id="time"></figure></section>
-    <section class="card"><h2 class="small">Estimated cost per trial</h2><p class="muted">Line: 95% bootstrap interval.</p><figure id="cost"></figure></section>
+    <section class="card"><h2 class="small">Median agent time per trial</h2><figure id="time"></figure></section>
+    <section class="card"><h2 class="small">Estimated cost per trial</h2><figure id="cost"></figure></section>
   </div>
   <section class="card">
     <h2 id="chart-title">Pass rate against cost</h2>
@@ -58,6 +58,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
