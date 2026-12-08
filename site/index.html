@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarking OpenCode releases</title>
+<meta name="description" content="A longitudinal benchmark of OpenCode releases: the same model, tasks and runner, release by release.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="viz-root">
+  <header class="page-head">
+    <h1>Benchmarking OpenCode releases</h1>
+    <p class="lede">Does a newer OpenCode release solve more tasks? Each release runs the same tasks with
+      the same model, side by side, on one machine. Everything below is computed from the
+      <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <fieldset class="segmented" id="view-filter">
+      <legend>Data</legend>
+    </fieldset>
+    <fieldset class="segmented" id="mode-filter">
+      <legend>Trials that never reached the model</legend>
+      <label><input type="radio" name="mode" value="all" checked><span>Count as fails</span></label>
+      <label><input type="radio" name="mode" value="reached"><span>Leave out</span></label>
+    </fieldset>
+  </div>
+
+  <section class="card" aria-labelledby="chart-title">
+    <h2 id="chart-title">Pass rate by release</h2>
+    <p class="subtitle" id="chart-subtitle"></p>
+    <ul class="legend" id="chart-legend"></ul>
+    <div class="chart" id="chart"></div>
+    <p class="note" id="chart-note"></p>
+    <div class="tooltip" id="tooltip" role="status" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="versions-title">
+    <h2 id="versions-title">Per release</h2>
+    <p class="subtitle">The chart's values, with time, tokens and cost.</p>
+    <div class="table-wrap"><table id="versions-table"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="pairs-title">
+    <h2 id="pairs-title">Head to head</h2>
+    <p class="subtitle">Every block runs all releases on the same task at the same time, so releases are compared
+      block by block. Only blocks where exactly one of the two passed carry information. p is the exact
+      McNemar test, Holm-adjusted for six comparisons. The last column counts tasks, which is the more cautious view:
+      repetitions of one task are not independent.</p>
+    <div class="table-wrap"><table id="pairs-table"></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="tasks-title">
+    <h2 id="tasks-title">Per task</h2>
+    <p class="subtitle">Passes out of the repetitions run. Darker means more passes.
+      <span class="nr-key">NR</span> marks trials that never reached the model.</p>
+    <div class="table-wrap"><table id="tasks-table" class="heat"></table></div>
+  </section>
+
+  <section class="card about" aria-labelledby="about-title">
+    <h2 id="about-title">How it works</h2>
+    <ul>
+      <li><strong>Releases.</strong> The oldest and newest minor line of each major version, each at its latest patch,
+        built from source at a pinned commit.</li>
+      <li><strong>Model.</strong> <span id="model"></span>, through a recording proxy; every request is logged.</li>
+      <li><strong>Tasks.</strong> Pinned in <a href="https://github.com/wd7512/longitudinal-opencode-tasks">longitudinal-opencode-tasks</a>.
+        Every task runs without internet, so answers cannot be looked up.</li>
+      <li><strong>Blocks.</strong> One block is one task at one repetition, with every release run on it close together in time
+        on one node, in a seeded random order. A "say hello" check runs for each release before every block.</li>
+      <li><strong>Runner.</strong> <a href="https://github.com/wd7512/harbor-research-runner">Harbor Research Runner</a> on the
+        Isambard AI cluster. Trials hit by provider errors are set aside and re-run; quota exhaustion halts the run instead of scoring it.</li>
+      <li><strong>Caveats.</strong> Few tasks, so intervals are wide and a handful of tasks can drive a difference.
+        Costs are estimates at list prices.</li>
+    </ul>
+    <p>Protocol: <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/docs/spec.md">spec</a> ·
+      write-ups: <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-1/results.md">wave 1</a>,
+      <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-2/results.md">wave 2</a> ·
+      <a href="data.json">data.json</a></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

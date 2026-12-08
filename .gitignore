@@ -8,3 +8,4 @@ __pycache__/
 # Task-screening raw sources (rebuild with analysis/task-screening/scripts/fetch_sources.py)
 .cache/
 .venv-analysis/
+site/data.json
