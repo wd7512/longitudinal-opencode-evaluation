@@ -17,23 +17,24 @@
   </p>
   <section>
     <h2>Pass rate by release</h2>
-    <p class="muted" id="subtitle"></p>
-    <p class="legend"><span class="dot" style="background:var(--s1)"></span>OpenCode 1.x <span class="dot" style="background:var(--s2)"></span>OpenCode 2.x</p>
-    <div id="chart"></div>
+    <p class="muted" id="subtitle" aria-live="polite"></p>
+    <p class="legend"><svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--s1)" stroke="var(--e1)" stroke-width="1.5"/></svg>OpenCode 1.x (circle)
+      <svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,0.5 13.5,7 7,13.5 0.5,7" fill="var(--s2)" stroke="var(--e2)" stroke-width="1.5"/></svg>OpenCode 2.x (diamond)</p>
+    <figure id="chart"></figure>
     <p class="muted" id="note"></p>
   </section>
-  <section><h2>Per release</h2><div class="wrap"><table id="versions"></table></div></section>
+  <section><h2 id="versions-title">Per release</h2><div class="wrap"><table id="versions" aria-labelledby="versions-title"></table></div></section>
   <section>
-    <h2>Head to head</h2>
+    <h2 id="pairs-title">Head to head</h2>
     <p class="muted">Every block runs all releases on one task at the same time, so releases are compared block by block; only blocks
       where exactly one of the two passed carry information. p: exact McNemar test, Holm-adjusted for six comparisons. The task column is
       the cautious view, since repetitions of one task are not independent.</p>
-    <div class="wrap"><table id="pairs"></table></div>
+    <div class="wrap"><table id="pairs" aria-labelledby="pairs-title"></table></div>
   </section>
   <section>
-    <h2>Per task</h2>
+    <h2 id="tasks-title">Per task</h2>
     <p class="muted">Passes out of the repetitions run; darker is more. NR: trials that never reached the model.</p>
-    <div class="wrap"><table id="tasks" class="heat"></table></div>
+    <div class="wrap"><table id="tasks" aria-labelledby="tasks-title" class="heat"></table></div>
   </section>
   <section>
     <h2>How it works</h2>

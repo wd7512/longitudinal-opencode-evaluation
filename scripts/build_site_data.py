@@ -31,7 +31,7 @@ def main():
     if unknown or len(settings) != 1:
         raise SystemExit(f"versions not in inputs/releases.toml: {sorted(unknown)}; model/variant per wave: {sorted(settings)}")
     model, variant = settings.pop()
-    releases = sorted(({"version": r["tag"].removeprefix("v"), "date": r["date"]} for r in releases), key=lambda r: r["date"])
+    releases = sorted(({"version": r["tag"].removeprefix("v"), "date": r["date"]} for r in releases), key=lambda r: tuple(map(int, r["version"].split("."))))
     out.write_text(json.dumps({"model": model, "variant": variant, "releases": releases, "trials": trials}) + "\n")
     print(f"wrote {out}: {len(trials)} trials")
 

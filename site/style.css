@@ -1,6 +1,6 @@
-:root { color-scheme: light; --page: #fbf1ec; --card: #fffaf6; --ink: #2a1f1c; --ink2: #6e5e57; --grid: #f1e4dc; --axis: #d9c6ba; --s1: #d65f68; --s2: #e8a24c; }
+:root { color-scheme: light; --page: #fbf1ec; --card: #fffaf6; --ink: #2a1f1c; --ink2: #6e5e57; --grid: #f1e4dc; --axis: #d9c6ba; --s1: #d65f68; --s2: #e8a24c; --e1: #b2414c; --e2: #9a5c1a; }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --page: #171211; --card: #211a19; --ink: #f2e9e5; --ink2: #ab9a93; --grid: #3a2e2b; --axis: #54443f; --s1: #c2525e; --s2: #cc8e3e; }
+  :root { color-scheme: dark; --page: #171211; --card: #211a19; --ink: #f2e9e5; --ink2: #ab9a93; --grid: #3a2e2b; --axis: #54443f; --s1: #c2525e; --s2: #cc8e3e; --e1: #c2525e; --e2: #cc8e3e; }
 }
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 1000px; margin: 0 auto; padding: 32px 16px; }
@@ -12,15 +12,17 @@ section { background: var(--card); border: 1px solid var(--grid); border-radius:
 .filters { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--ink2); }
 select { font: inherit; margin-left: 6px; }
 .legend { font-size: 13px; color: var(--ink2); }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 6px 0 0; }
-.legend .dot:nth-of-type(2) { margin-left: 16px; }
-svg { width: 100%; height: auto; overflow: visible; }
+.key { vertical-align: -2px; margin-right: 6px; }
+.legend .key:nth-of-type(2) { margin-left: 16px; }
+#chart { margin: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+abbr { text-decoration: none; font-weight: 600; }
+tbody th { font-weight: 400; color: var(--ink); text-align: left; }
+#chart svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 svg .value { fill: var(--ink); font-weight: 600; }
 .grid { stroke: var(--grid); }
 .axis { stroke: var(--axis); }
 .whisker { stroke-width: 2; stroke-linecap: round; }
-.mark { stroke: var(--card); stroke-width: 2; }
-g:hover .mark, g:focus .mark { stroke: var(--ink); }
 .wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
 th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
