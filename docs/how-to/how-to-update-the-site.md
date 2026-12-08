@@ -3,7 +3,7 @@
 The site (<https://wd7512.github.io/longitudinal-opencode-evaluation/>) is the static page in `site/`.
 `scripts/build_site_data.py` writes `site/data.json` (never committed) from `evidence/wave-*/` and
 `inputs/releases.toml`; the page computes every rate, test and interval from it in the browser
-(intervals: 95% percentile bootstrap over whole tasks, 2,000 resamples, fixed seed).
+(intervals for pass rate, cost and median time: 95% percentile bootstrap over whole tasks, 2,000 resamples, fixed seed).
 
 - **New wave:** nothing to do. A push to `main` builds and deploys (`.github/workflows/pages.yml`);
   `evidence/wave-N/` appears in the Data filter. Pull requests run the build, which stops if a version
