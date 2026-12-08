@@ -12,6 +12,7 @@ the guide first.
 | Run any job on the cluster, read its receipt, or fix a failed job | [how-to-run-on-isambard.md](how-to-run-on-isambard.md) |
 | Qualify a new HRR release before the study uses it | [how-to-qualify-an-hrr-release.md](how-to-qualify-an-hrr-release.md) |
 | Re-derive the candidate task panel from public sources | [how-to-screen-tasks.md](how-to-screen-tasks.md) |
+| Change or preview the results site | [how-to-update-the-site.md](how-to-update-the-site.md) |
 
 ## The study in one picture
 
