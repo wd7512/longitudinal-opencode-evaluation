@@ -5,6 +5,8 @@ The site (<https://wd7512.github.io/longitudinal-opencode-evaluation/>) is the s
 `inputs/releases.toml`; the page computes every rate, test and interval from it in the browser
 (pass-rate intervals on the chart, cost and time intervals in its hover text: 95% percentile bootstrap over whole tasks, 2,000 resamples, fixed seed).
 
+- **Matched view:** charts and tables use only blocks in which every release reached the model.
+  The page shows exclusions, and the full results retain the startup failures.
 - **New wave:** nothing to do. A push to `main` builds and deploys (`.github/workflows/pages.yml`);
   `evidence/wave-N/` appears in the Data filter. Pull requests run the build, which stops if a version
   is missing from `inputs/releases.toml` or the waves differ in model or variant.
