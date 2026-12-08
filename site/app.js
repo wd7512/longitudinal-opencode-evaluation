@@ -61,54 +61,111 @@ function versionCell(version) {
   return th;
 }
 
-let data, wave = "all", mode = "all";
+function frame(id, H, label) {
+  const W = Math.max(280, $(id).clientWidth);
+  const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": label });
+  $(id).replaceChildren(root);
+  return [root, W];
+}
+function niceStep(max) { return [0.5, 1, 2, 5, 10, 20, 50].find((s) => max / s <= 5); }
+const money = (x) => `$${x < 0.1 ? x.toFixed(3) : x.toFixed(2)}`;
+
+function pareto(stats, versions, axis) {
+  const xv = (v) => stats[v][axis], log = axis === "cost";
+  const lo = Math.min(...versions.map(xv)), hi = Math.max(...versions.map(xv));
+  const dom = log ? [lo / 1.6, hi * 1.6] : [0, hi * 1.15];
+  const frontier = [...versions].sort((a, b) => xv(a) - xv(b)).reduce((f, v) => (!f.length || stats[v].rate > stats[f.at(-1)].rate ? [...f, v] : f), []);
+  const label = `Pass rate against ${axis === "cost" ? "estimated cost per trial" : "median agent time"}. ` +
+    versions.map((v) => `OpenCode ${v}: ${pct(stats[v].rate)} at ${axis === "cost" ? money(xv(v)) : `${xv(v).toFixed(1)} min`}${frontier.includes(v) ? ", on the frontier" : ""}.`).join(" ");
+  const H = 320, L = 44, R = 24, T = 16, B = 48, [root, W] = frame("chart", H, label);
+  const t = (x) => (log ? Math.log(x) : x), x = (v) => L + ((t(v) - t(dom[0])) / (t(dom[1]) - t(dom[0]))) * (W - L - R), y = (r) => T + (H - T - B) * (1 - r);
+  const ticks = log ? [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2].filter((v) => v >= dom[0] && v <= dom[1])
+    : Array.from({ length: Math.floor(dom[1] / niceStep(dom[1])) + 1 }, (_, i) => i * niceStep(dom[1]));
+  [0, 0.25, 0.5, 0.75, 1].forEach((r) => root.append(svg("line", { x1: L, x2: W - R, y1: y(r), y2: y(r), class: r ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, pct(r))));
+  ticks.forEach((v) => root.append(svg("text", { x: x(v), y: H - B + 20, "text-anchor": "middle" }, log ? `$${v}` : `${v}`)));
+  root.append(svg("text", { x: L + (W - L - R) / 2, y: H - 8, "text-anchor": "middle" }, log ? "Estimated cost per trial (log scale) →" : "Median agent time per trial (minutes) →"));
+  const pts = versions.map((v) => ({ v, px: x(xv(v)), py: y(stats[v].rate) })).sort((a, b) => a.px - b.px);
+  pts.forEach((p, i) => { const prev = pts[i - 1]; if (prev && Math.abs(p.px - prev.px) < 12) { prev.px -= 6; p.px += 6; } });
+  const at = Object.fromEntries(pts.map((p) => [p.v, p]));
+  const placed = pts.flatMap((p) => [[p.px - 9, p.px + 9, p.py - 9, p.py + 9], [p.px - 3, p.px + 3, y(stats[p.v].ci[1]), y(stats[p.v].ci[0])]]);
+  root.append(svg("polyline", { points: frontier.map((v) => `${at[v].px},${at[v].py}`).join(" "), class: "frontier" }));
+  pts.forEach(({ v, px, py }) => {
+    const s = stats[v], spots = [[px + 12, py + 4, "start"], [px - 14, py + 4, "end"], [px + 12, py - 12, "start"], [px - 14, py - 12, "end"], [px + 12, py + 20, "start"], [px - 14, py + 20, "end"]];
+    const free = (w) => ([lx, ly, a]) => { const x0 = a === "start" ? lx : lx - w; return !placed.some((b) => x0 < b[1] && b[0] < x0 + w && ly - 11 < b[3] && b[2] < ly + 4); };
+    const [text, spot] = [`${v} · ${pct(s.rate)}`, v].map((t) => [t, spots.find(free(t.length * 7.5))]).find(([, sp]) => sp) || [v, spots[0]];
+    const w = text.length * 7.5, [lx, ly, anchor] = spot;
+    placed.push([anchor === "start" ? lx : lx - w, anchor === "start" ? lx + w : lx, ly - 11, ly + 4]);
+    const g = svg("g");
+    g.append(svg("title", {}, `OpenCode ${v}: ${s.k} of ${s.n} passed (${pct(s.rate)}, 95% ${pct(s.ci[0])}–${pct(s.ci[1])}); ${money(s.cost)} per trial; median ${s.minutes.toFixed(1)} min`),
+      svg("line", { x1: px, x2: px, y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: series(v).edge, class: "whisker" }),
+      marker(v, px, py, 6), svg("text", { x: lx, y: ly, "text-anchor": anchor, class: "value" }, text));
+    root.append(g);
+  });
+}
+
+function bars(id, versions, values, fmt, label) {
+  const H = 107, T = 20, B = 22, L = 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])}.`).join(" "));
+  const band = (W - L * 2) / versions.length, max = Math.max(...values), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
+  root.append(svg("line", { x1: L, x2: W - L, y1: base, y2: base, class: "axis" }));
+  versions.forEach((v, i) => {
+    const cx = L + band * (i + 0.5), top = y(values[i]), w = 22, r = Math.min(4, base - top), x0 = cx - w / 2;
+    root.append(svg("path", { d: `M${x0},${base} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${base} Z`,
+      fill: series(v).fill, stroke: series(v).edge, "stroke-width": 1.5 }),
+      svg("text", { x: cx, y: top - 6, "text-anchor": "middle", class: "value" }, fmt(values[i])),
+      svg("text", { x: cx, y: H - 6, "text-anchor": "middle" }, v));
+  });
+}
+
+let data, wave = "all", mode = "all", axis = "cost", pick = [];
 function render() {
   const trials = data.trials.filter((t) => wave === "all" || t.wave === wave);
   const versions = data.releases.map((r) => r.version);
   const stats = Object.fromEntries(data.releases.map((r) => {
     const rows = trials.filter((t) => t.version === r.version), kept = rows.filter((t) => mode === "all" || !t.no_request);
     const k = sum(kept, (t) => t.pass);
-    return [r.version, { ...r, rows, k, n: kept.length, rate: k / kept.length, ci: bootstrap(kept) }];
+    return [r.version, { ...r, rows, k, n: kept.length, rate: k / kept.length, ci: bootstrap(kept),
+      cost: sum(kept, (t) => t.cost) / kept.length, minutes: median(kept.map((t) => t.minutes)) }];
   }));
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
   const blocks = Object.values(Object.groupBy(trials, (t) => `${t.wave}/${t.block}`)).map((b) => Object.fromEntries(b.map((t) => [t.version, t])));
   $("subtitle").textContent = `${wave === "all" ? "All waves" : wave.replace("wave-", "Wave ")}: ${tasks.length} tasks, ${blocks.length} blocks, ` +
-    `${trials.length} trials. Marker: pass rate; line: 95% bootstrap interval (2,000 resamples of whole tasks). Releases in version order.`;
+    `${trials.length} trials. Marker: pass rate; vertical line: 95% bootstrap interval (2,000 resamples of whole tasks). ` +
+    "Grey line: the frontier, releases that no other release beats on both pass rate and " + (axis === "cost" ? "cost." : "time.");
   const silent = versions.filter((v) => stats[v].rows.some((t) => t.no_request));
   $("note").textContent = silent.map((v) => `OpenCode ${v}: ${sum(stats[v].rows, (t) => t.no_request)} trials never reached the model. ${NO_REQUEST_CAUSE[v] || ""}`).join(" ") +
     (silent.length ? (mode === "all" ? " They count as fails here." : " They are left out here.") : "");
 
-  const W = Math.max(320, $("chart").clientWidth), H = 320, L = 44, T = 16, B = 52, band = (W - L) / versions.length;
-  const x = (i) => L + band * (i + 0.5), y = (v) => T + (H - T - B) * (1 - v);
-  const chart = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `Pass rate by release, ${$("subtitle").textContent} ` +
-    versions.map((v) => `OpenCode ${v}: ${pct(stats[v].rate)} (${stats[v].k} of ${stats[v].n}), 95% interval ${pct(stats[v].ci[0])} to ${pct(stats[v].ci[1])}.`).join(" ") });
-  [0, 0.25, 0.5, 0.75, 1].forEach((v) => chart.append(svg("line", { x1: L, x2: W, y1: y(v), y2: y(v), class: v ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, pct(v))));
-  versions.forEach((v, i) => {
-    const s = stats[v], g = svg("g");
-    g.append(svg("title", {}, `OpenCode ${v}: ${s.k} of ${s.n} passed (${pct(s.rate)}, 95% ${pct(s.ci[0])}–${pct(s.ci[1])})`),
-      svg("rect", { x: x(i) - 40, width: 80, y: T, height: H - T - B, fill: "transparent" }),
-      svg("line", { x1: x(i), x2: x(i), y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: series(v).edge, class: "whisker" }),
-      marker(v, x(i), y(s.rate), 6),
-      svg("text", { x: x(i) + 14, y: y(s.rate) + 4, class: "value" }, pct(s.rate)),
-      svg("text", { x: x(i), y: H - B + 22, "text-anchor": "middle", class: "value" }, v),
-      svg("text", { x: x(i), y: H - B + 40, "text-anchor": "middle" }, date(s.date, { month: "short", year: "numeric" })));
-    chart.append(g);
-  });
-  $("chart").replaceChildren(chart);
+  $("chart-title").textContent = `Pass rate against ${axis === "cost" ? "cost" : "time"}`;
+  pareto(stats, versions, axis);
+  bars("time", versions, versions.map((v) => stats[v].minutes), (m) => `${m.toFixed(1)} min`, "Median agent time per trial");
+  bars("cost", versions, versions.map((v) => stats[v].cost), money, "Estimated cost per trial");
 
-  table("versions", ["Release", "Released", "Passed", "Rate", "95% interval", "Never reached model", "Timed out", "Median agent min", "Est. cost"],
+  table("versions", ["Release", "Released", "Passed", "Rate", "95% interval", "Never reached model", "Timed out", "Median agent min", "Est. cost per trial"],
     versions.map((v) => { const s = stats[v]; return [versionCell(v), date(s.date, { dateStyle: "medium" }), `${s.k}/${s.n}`, pct(s.rate), `${pct(s.ci[0])}–${pct(s.ci[1])}`,
-      `${sum(s.rows, (t) => t.no_request)}`, `${sum(s.rows, (t) => t.timed_out)}`, median(s.rows.map((t) => t.minutes)).toFixed(1), `$${sum(s.rows, (t) => t.cost).toFixed(2)}`]; }));
+      `${sum(s.rows, (t) => t.no_request)}`, `${sum(s.rows, (t) => t.timed_out)}`, s.minutes.toFixed(1), money(s.cost)]; }));
 
   const pairs = versions.flatMap((a, i) => versions.slice(i + 1).map((b) => {
     const kept = blocks.filter((r) => r[a] && r[b] && (mode === "all" || (!r[a].no_request && !r[b].no_request)));
-    const byTask = Object.groupBy(kept, (r) => r[a].task), net = Object.values(byTask).map((rs) => sum(rs, (r) => r[a].pass - r[b].pass));
-    const onlyA = sum(kept, (r) => r[a].pass > r[b].pass), onlyB = sum(kept, (r) => r[b].pass > r[a].pass);
-    return { a, b, n: kept.length, onlyA, onlyB, p: mcnemar(onlyA, onlyB), tasks: `${net.filter((d) => d > 0).length} / ${net.filter((d) => d < 0).length}` };
+    const net = Object.values(Object.groupBy(kept, (r) => r[a].task)).map((rs) => sum(rs, (r) => r[a].pass - r[b].pass));
+    const count = (f) => sum(kept, (r) => +f(r[a].pass, r[b].pass)), onlyA = count((p, q) => p > q), onlyB = count((p, q) => q > p);
+    return { a, b, n: kept.length, both: count((p, q) => p && q), neither: count((p, q) => !p && !q), onlyA, onlyB, p: mcnemar(onlyA, onlyB),
+      tasksA: net.filter((d) => d > 0).length, tasksB: net.filter((d) => d < 0).length };
   }));
-  const adjusted = holm(pairs.map((r) => r.p));
-  table("pairs", ["Comparison", "Blocks", "Only first passed", "Only second passed", "p", "Holm p", "Tasks favouring first / second"],
-    pairs.map((r, i) => [`${r.a} vs ${r.b}`, `${r.n}`, `${r.onlyA}`, `${r.onlyB}`, pv(r.p), el("td", pv(adjusted[i]), adjusted[i] < 0.05 ? { class: "hi" } : {}), r.tasks]));
+  holm(pairs.map((r) => r.p)).forEach((h, i) => (pairs[i].holm = h));
+  const [A, B] = pick, flip = versions.indexOf(A) > versions.indexOf(B), r = pairs.find((q) => [q.a, q.b].sort().join() === [A, B].sort().join());
+  if (!r) {
+    $("pair").replaceChildren(el("p", "Pick two different releases.", { class: "muted" }));
+  } else {
+    const [oA, oB, tA, tB] = flip ? [r.onlyB, r.onlyA, r.tasksB, r.tasksA] : [r.onlyA, r.onlyB, r.tasksA, r.tasksB];
+    const tile = (n, text) => { const d = el("div", undefined, { class: "tile" }); d.append(el("strong", `${n}`), el("span", text)); return d; };
+    const tiles = el("div", undefined, { class: "tiles" });
+    tiles.append(tile(oA, `blocks only ${A} passed`), tile(oB, `blocks only ${B} passed`), tile(r.both, "both passed"), tile(r.neither, "neither passed"));
+    const better = oA > oB ? A : B;
+    const verdict = r.holm < 0.05 ? `${better} passes more often, and the difference holds after correcting for all six pairs.`
+      : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear after correcting for all six pairs.`;
+    $("pair").replaceChildren(tiles, el("p", verdict, { class: "verdict" }),
+      el("p", `${r.n} blocks. Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the six pairs p = ${pv(r.holm)}. By task: ${tA} favour ${A}, ${tB} favour ${B}.`, { class: "muted" }));
+  }
 
   table("tasks", ["Task", ...versions], tasks.map((task) => [task, ...versions.map((v) => {
     const rows = stats[v].rows.filter((t) => t.task === task), k = sum(rows, (t) => t.pass), nr = sum(rows, (t) => t.no_request);
@@ -123,11 +180,19 @@ function render() {
 
 fetch("data.json").then((r) => r.json()).then((d) => {
   data = d;
+  const versions = d.releases.map((r) => r.version);
+  pick = [versions[0], versions.at(-1)];
   $("model").textContent = `${d.model}, variant ${d.variant}`;
   ["all", ...new Set(d.trials.map((t) => t.wave))].forEach((w) =>
     $("wave").append(el("option", w === "all" ? "All waves" : w.replace("wave-", "Wave "), { value: w })));
+  ["pa", "pb"].forEach((id, i) => {
+    versions.forEach((v) => $(id).append(el("option", v, { value: v })));
+    $(id).value = pick[i];
+    $(id).onchange = (e) => { pick[i] = e.target.value; render(); };
+  });
   $("wave").onchange = (e) => { wave = e.target.value; render(); };
   $("mode").onchange = (e) => { mode = e.target.value; render(); };
+  $("axis").onchange = (e) => { axis = e.target.value; render(); };
   let pending;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });
   render();

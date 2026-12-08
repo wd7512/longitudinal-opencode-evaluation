@@ -16,20 +16,25 @@
     <label>Trials that never reached the model <select id="mode"><option value="all">count as fails</option><option value="reached">leave out</option></select></label>
   </p>
   <section class="card">
-    <h2>Pass rate by release</h2>
+    <h2 id="chart-title">Pass rate against cost</h2>
+    <p class="filters"><label>Compare pass rate with <select id="axis"><option value="cost">estimated cost per trial</option><option value="minutes">median agent time</option></select></label></p>
     <p class="muted" id="subtitle" aria-live="polite"></p>
     <p class="legend"><svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--s1)" stroke="var(--e1)" stroke-width="1.5"/></svg>OpenCode 1.x (circle)
       <svg class="key" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,0.5 13.5,7 7,13.5 0.5,7" fill="var(--s2)" stroke="var(--e2)" stroke-width="1.5"/></svg>OpenCode 2.x (diamond)</p>
     <figure id="chart"></figure>
     <p class="muted" id="note"></p>
   </section>
+  <div class="pair-of-charts">
+    <section class="card"><h2 class="small">Median agent time per trial</h2><figure id="time"></figure></section>
+    <section class="card"><h2 class="small">Estimated cost per trial</h2><figure id="cost"></figure></section>
+  </div>
   <section><h2 id="versions-title">Per release</h2><div class="wrap"><table id="versions" aria-labelledby="versions-title"></table></div></section>
   <section>
-    <h2 id="pairs-title">Head to head</h2>
-    <p class="muted">Every block runs all releases on one task at the same time, so releases are compared block by block; only blocks
-      where exactly one of the two passed carry information. p: exact McNemar test, Holm-adjusted for six comparisons; shaded where below 0.05. The task column is
-      the cautious view, since repetitions of one task are not independent.</p>
-    <div class="wrap"><table id="pairs" aria-labelledby="pairs-title"></table></div>
+    <h2>Head to head</h2>
+    <p class="filters"><label>Compare <select id="pa"></select></label><label>with <select id="pb"></select></label></p>
+    <p class="muted">Every block runs all releases on one task at the same time, so two releases are compared block by block; only blocks where
+      exactly one of them passed carry information.</p>
+    <div id="pair" aria-live="polite"></div>
   </section>
   <section>
     <h2 id="tasks-title">Per task</h2>
