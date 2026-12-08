@@ -154,17 +154,28 @@ function render() {
   holm(pairs.map((r) => r.p)).forEach((h, i) => (pairs[i].holm = h));
   const [A, B] = pick, flip = versions.indexOf(A) > versions.indexOf(B), r = pairs.find((q) => [q.a, q.b].sort().join() === [A, B].sort().join());
   if (!r) {
-    $("pair").replaceChildren(el("p", "Pick two different releases.", { class: "muted" }));
+    $("pair").replaceChildren();
+    $("verdict").replaceChildren(el("p", "Pick two different releases.", { class: "muted" }));
   } else {
     const [oA, oB, tA, tB] = flip ? [r.onlyB, r.onlyA, r.tasksB, r.tasksA] : [r.onlyA, r.onlyB, r.tasksA, r.tasksB];
-    const tile = (n, text) => { const d = el("div", undefined, { class: "tile" }); d.append(el("strong", `${n}`), el("span", text)); return d; };
-    const tiles = el("div", undefined, { class: "tiles" });
-    tiles.append(tile(oA, `blocks only ${A} passed`), tile(oB, `blocks only ${B} passed`), tile(r.both, "both passed"), tile(r.neither, "neither passed"));
+    const head = (v) => { const th = el("th", undefined, { scope: "col" }); th.append(key(v), v); return th; };
+    const shared = (n) => el("td", `${n}`, { colspan: 2, class: "shared" });
+    const [a, b] = [stats[A], stats[B]];
+    table("pair", ["", head(A), head(B)], [
+      ["Pass rate", pct(a.rate), pct(b.rate)],
+      ["95% interval", `${pct(a.ci[0])}–${pct(a.ci[1])}`, `${pct(b.ci[0])}–${pct(b.ci[1])}`],
+      ["Blocks only this release passed", `${oA}`, `${oB}`],
+      ["Tasks where this release passed more", `${tA}`, `${tB}`],
+      ["Blocks both passed", shared(r.both)],
+      ["Blocks neither passed", shared(r.neither)],
+      ["Median agent time", `${a.minutes.toFixed(1)} min`, `${b.minutes.toFixed(1)} min`],
+      ["Est. cost per trial", money(a.cost), money(b.cost)],
+    ]);
     const better = oA > oB ? A : B;
     const verdict = r.holm < 0.05 ? `${better} passes more often, and the difference holds after correcting for all six pairs.`
       : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear after correcting for all six pairs.`;
-    $("pair").replaceChildren(tiles, el("p", verdict, { class: "verdict" }),
-      el("p", `${r.n} blocks. Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the six pairs p = ${pv(r.holm)}. By task: ${tA} favour ${A}, ${tB} favour ${B}.`, { class: "muted" }));
+    $("verdict").replaceChildren(el("p", verdict, { class: "verdict" }),
+      el("p", `${r.n} blocks. Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the six pairs p = ${pv(r.holm)}.`, { class: "muted" }));
   }
 
   table("tasks", ["Task", ...versions], tasks.map((task) => [task, ...versions.map((v) => {

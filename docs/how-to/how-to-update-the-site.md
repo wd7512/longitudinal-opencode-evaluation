@@ -13,7 +13,7 @@ The site (<https://wd7512.github.io/longitudinal-opencode-evaluation/>) is the s
 - **Changing the page:** check light mode, dark mode, a narrow window and the keyboard. Keep these
   accessibility properties: the two major lines differ by shape (circle, diamond) as well as colour;
   chart marks have an edge colour (`--e1`, `--e2`) of at least 3:1 against the card; all text is at
-  least 4.5:1; the chart's text alternative lists every value; every table has column and row headers.
+  least 4.5:1; the chart's text alternative lists every value; every table has column and row headers. The head to head is a table with one column per chosen release.
   Re-check any new colour with a contrast and colour-blindness check. Add a cause to
   `NO_REQUEST_CAUSE` in `app.js` only once it has been checked in the evidence.
 - **Setup (once):** Settings → Pages → Source: GitHub Actions.

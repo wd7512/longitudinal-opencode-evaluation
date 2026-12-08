@@ -30,16 +30,17 @@
   </div>
   <section><h2 id="versions-title">Per release</h2><div class="wrap"><table id="versions" aria-labelledby="versions-title"></table></div></section>
   <section>
-    <h2>Head to head</h2>
-    <p class="filters"><label>Compare <select id="pa"></select></label><label>with <select id="pb"></select></label></p>
-    <p class="muted">Every block runs all releases on one task at the same time, so two releases are compared block by block; only blocks where
-      exactly one of them passed carry information.</p>
-    <div id="pair" aria-live="polite"></div>
-  </section>
-  <section>
     <h2 id="tasks-title">Per task</h2>
     <p class="muted">Passes out of the repetitions run; darker is more. NR: trials that never reached the model.</p>
     <div class="wrap"><table id="tasks" aria-labelledby="tasks-title" class="heat"></table></div>
+  </section>
+  <section>
+    <h2 id="pair-title">Head to head</h2>
+    <p class="filters"><label>Compare <select id="pa"></select></label><label>with <select id="pb"></select></label></p>
+    <p class="muted">Every block runs all releases on one task at the same time, so two releases are compared block by block; only blocks where
+      exactly one of them passed carry information.</p>
+    <div class="wrap"><table id="pair" class="vs" aria-labelledby="pair-title"></table></div>
+    <div id="verdict" aria-live="polite"></div>
   </section>
   <section class="panel">
     <h2>How it works</h2>
