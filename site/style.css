@@ -43,8 +43,8 @@ td.hi { background: var(--hi); font-weight: 600; }
 .heat td.cell { padding: 0; text-align: center; border-left: 1px solid var(--rule); }
 .heat td.cell span { display: block; padding: 8px; }
 .frontier { fill: none; stroke: var(--ink2); stroke-width: 2; stroke-linejoin: round; opacity: 0.45; }
-.pair-of-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0 56px; }
-.pair-of-charts section { margin: 0; padding: 20px 24px; }
+.pair-of-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+.pair-of-charts section, section.skinny { margin: 0; padding: 20px 24px; }
 h2.small { font-size: 17px; margin-bottom: 8px; }
 .verdict { font-size: 19px; margin: 8px 0; }
 table.vs { width: auto; min-width: min(100%, 560px); }

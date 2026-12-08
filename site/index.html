@@ -15,6 +15,14 @@
     <label>Data <select id="wave"></select></label>
     <label>Trials that never reached the model <select id="mode"><option value="all">count as fails</option><option value="reached">leave out</option></select></label>
   </p>
+  <section class="card skinny">
+    <h2 class="small">Pass rate by release</h2><p class="muted">Bar: share of trials passed. Line: 95% bootstrap interval (2,000 resamples of whole tasks). Hover a bar for the interval.</p>
+    <figure id="rate"></figure>
+  </section>
+  <div class="pair-of-charts">
+    <section class="card"><h2 class="small">Median agent time per trial</h2><p class="muted">Line: 95% bootstrap interval.</p><figure id="time"></figure></section>
+    <section class="card"><h2 class="small">Estimated cost per trial</h2><p class="muted">Line: 95% bootstrap interval.</p><figure id="cost"></figure></section>
+  </div>
   <section class="card">
     <h2 id="chart-title">Pass rate against cost</h2>
     <p class="filters"><label>Compare pass rate with <select id="axis"><option value="cost">estimated cost per trial</option><option value="minutes">median agent time</option></select></label></p>
@@ -24,10 +32,6 @@
     <figure id="chart"></figure>
     <p class="muted" id="note"></p>
   </section>
-  <div class="pair-of-charts">
-    <section class="card"><h2 class="small">Median agent time per trial</h2><p class="muted">Line: 95% bootstrap interval.</p><figure id="time"></figure></section>
-    <section class="card"><h2 class="small">Estimated cost per trial</h2><p class="muted">Line: 95% bootstrap interval.</p><figure id="cost"></figure></section>
-  </div>
   <section><h2 id="versions-title">Per release</h2><div class="wrap"><table id="versions" aria-labelledby="versions-title"></table></div></section>
   <section>
     <h2 id="tasks-title">Per task</h2>

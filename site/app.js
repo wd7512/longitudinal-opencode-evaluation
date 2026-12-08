@@ -107,17 +107,19 @@ function pareto(stats, versions, axis) {
   root.append(labels, marks);
 }
 
-function bars(id, versions, values, cis, fmt, label) {
+function bars(id, versions, values, cis, fmt, label, ceiling) {
   const H = 107, T = 20, B = 22, L = 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])} (95% ${fmt(cis[i][0])}–${fmt(cis[i][1])}).`).join(" "));
-  const band = (W - L * 2) / versions.length, max = Math.max(...cis.map((c) => c[1])), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
+  const band = (W - L * 2) / versions.length, max = ceiling || Math.max(...cis.map((c) => c[1])), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
   root.append(svg("line", { x1: L, x2: W - L, y1: base, y2: base, class: "axis" }));
   versions.forEach((v, i) => {
     const cx = L + band * (i + 0.5), top = y(values[i]), w = 22, r = Math.min(4, base - top), x0 = cx - w / 2;
-    root.append(svg("path", { d: `M${x0},${base} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${base} Z`,
+    const g = svg("g"), [lo, hi] = cis[i].map(y);
+    g.append(svg("title", {}, `OpenCode ${v}: ${fmt(values[i])}, 95% interval ${fmt(cis[i][0])}–${fmt(cis[i][1])}`), svg("path", { d: `M${x0},${base} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${base} Z`,
       fill: series(v).fill, stroke: series(v).edge, "stroke-width": 1.5 }),
-      svg("line", { x1: cx, x2: cx, y1: y(cis[i][0]), y2: y(cis[i][1]), stroke: "var(--ink2)", class: "whisker" }),
+      ...[[cx, cx, lo, hi], [cx - 5, cx + 5, lo, lo], [cx - 5, cx + 5, hi, hi]].map(([x1, x2, y1, y2]) => svg("line", { x1, x2, y1, y2, stroke: "var(--ink)", class: "whisker" })),
       svg("text", { x: cx + w / 2 + 6, y: Math.min(base - 3, Math.max(top + 12, T + 10)), class: "value" }, fmt(values[i])),
       svg("text", { x: cx, y: H - 6, "text-anchor": "middle" }, v));
+    root.append(g);
   });
 }
 
@@ -143,6 +145,7 @@ function render() {
 
   $("chart-title").textContent = `Pass rate against ${axis === "cost" ? "cost" : "time"}`;
   pareto(stats, versions, axis);
+  bars("rate", versions, versions.map((v) => stats[v].rate), versions.map((v) => stats[v].ci), pct, "Pass rate by release", 1);
   bars("time", versions, versions.map((v) => stats[v].minutes), versions.map((v) => stats[v].minutesCi), (m) => `${m.toFixed(1)} min`, "Median agent time per trial");
   bars("cost", versions, versions.map((v) => stats[v].cost), versions.map((v) => stats[v].costCi), money, "Estimated cost per trial");
 
