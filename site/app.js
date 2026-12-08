@@ -1,6 +1,6 @@
 "use strict";
 const COLOR = { 1: "var(--s1)", 2: "var(--s2)" };
-const HEAT = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#0f4a96"];
+const HEAT = ["#eef4fd", "#dbe8fb", "#c5daf7", "#aecbf3", "#97bcef", "#7fade9"];
 const NO_REQUEST_CAUSE = { "1.19.6": "On the large featurebench codebases its startup git snapshot used the whole 30-minute limit." };
 const $ = (id) => document.getElementById(id);
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -11,9 +11,16 @@ const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const choose = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
 const mcnemar = (a, b) => (a + b ? Math.min(1, (2 * sum([...Array(Math.min(a, b) + 1).keys()], (i) => choose(a + b, i))) / 2 ** (a + b)) : 1);
-function wilson(k, n, z = 1.96) {
-  const p = k / n, c = (p + z * z / (2 * n)) / (1 + z * z / n), h = (z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n);
-  return [Math.max(0, c - h), Math.min(1, c + h)];
+function bootstrap(rows, resamples = 2000) {
+  let seed = 20261208;
+  const random = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
+  const tasks = Object.values(Object.groupBy(rows, (t) => t.task)).map((ts) => [sum(ts, (t) => t.pass), ts.length]);
+  const rates = Array.from({ length: resamples }, () => {
+    let k = 0, n = 0;
+    tasks.forEach(() => { const [tk, tn] = tasks[Math.floor(random() * tasks.length)]; k += tk; n += tn; });
+    return k / n;
+  }).sort((a, b) => a - b);
+  return [rates[Math.floor(0.025 * resamples)], rates[Math.ceil(0.975 * resamples) - 1]];
 }
 function holm(ps) {
   const order = ps.map((p, i) => i).sort((a, b) => ps[a] - ps[b]), out = [];
@@ -45,12 +52,12 @@ function render() {
   const stats = Object.fromEntries(data.releases.map((r) => {
     const rows = trials.filter((t) => t.version === r.version), kept = rows.filter((t) => mode === "all" || !t.no_request);
     const k = sum(kept, (t) => t.pass);
-    return [r.version, { ...r, rows, k, n: kept.length, rate: k / kept.length, ci: wilson(k, kept.length) }];
+    return [r.version, { ...r, rows, k, n: kept.length, rate: k / kept.length, ci: bootstrap(kept) }];
   }));
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
   const blocks = Object.values(Object.groupBy(trials, (t) => `${t.wave}/${t.block}`)).map((b) => Object.fromEntries(b.map((t) => [t.version, t])));
   $("subtitle").textContent = `${wave === "all" ? "All waves" : wave.replace("wave-", "Wave ")}: ${tasks.length} tasks, ${blocks.length} blocks, ` +
-    `${trials.length} trials. Dot: pass rate; line: 95% Wilson interval. Releases in order of release date.`;
+    `${trials.length} trials. Dot: pass rate; line: 95% bootstrap interval (2,000 resamples of whole tasks). Releases in order of release date.`;
   const silent = versions.filter((v) => stats[v].rows.some((t) => t.no_request));
   $("note").textContent = silent.map((v) => `OpenCode ${v}: ${sum(stats[v].rows, (t) => t.no_request)} trials never reached the model. ${NO_REQUEST_CAUSE[v] || ""}`).join(" ") +
     (silent.length ? (mode === "all" ? " They count as fails here." : " They are left out here.") : "");
@@ -90,7 +97,7 @@ function render() {
     const rows = stats[v].rows.filter((t) => t.task === task), k = sum(rows, (t) => t.pass), nr = sum(rows, (t) => t.no_request);
     const step = Math.round((k / rows.length) * (HEAT.length - 1)), td = el("td", undefined, { class: "cell" });
     const cell = el("span", `${k}/${rows.length}${nr ? ` NR ${nr}` : ""}`);
-    Object.assign(cell.style, { background: HEAT[step], color: step >= 3 ? "#fff" : "#0b0b0b" });
+    Object.assign(cell.style, { background: HEAT[step], color: "#1b2333" });
     td.append(cell);
     return td;
   })]));
