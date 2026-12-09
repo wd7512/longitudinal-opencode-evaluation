@@ -135,8 +135,49 @@ function bars(id, versions, values, fmt, label, ceiling) {
   });
 }
 
-let data, axis = "cost", pick = [];
+const DRIFT = {
+  "probe:tokens": { label: "Say-hello probe: tokens out per request", value: (r) => r.tokens, fmt: (x) => `${Math.round(x)}` },
+  "task:ttft": { label: "Task requests: median time to first token", value: (r) => r.ttft, fmt: (x) => `${x.toFixed(1)} s` },
+  "task:speed": { label: "Task requests: median output speed", value: (r) => r.speed, fmt: (x) => `${Math.round(x)} tok/s` },
+  "task:tokens": { label: "Task requests: median tokens out per request", value: (r) => r.tokens, fmt: (x) => `${Math.round(x)}` },
+  "task:errors": { label: "Task requests: share that failed", value: (r) => r.errors / r.n, fmt: (x) => `${(x * 100).toFixed(1)}%` },
+};
+function drift(metric) {
+  const m = DRIFT[metric], kind = metric.split(":")[0];
+  const all = data.releases.map((r) => r.version), versions = [...new Set(data.monitor.days.map((r) => r.version))].sort((a, b) => all.indexOf(a) - all.indexOf(b));
+  const paint = (v) => `var(--plot-${all.indexOf(v) + 1}, ${series(v).edge})`;
+  const rows = data.monitor.days.filter((r) => r.kind === kind && m.value(r) !== null);
+  const span = data.monitor.days.map((r) => Date.parse(r.day)), first = Math.min(...span), last = Math.max(...span), DAY = 864e5;
+  const days = Array.from({ length: Math.round((last - first) / DAY) + 1 }, (_, i) => new Date(first + i * DAY).toISOString().slice(0, 10));
+  const label = `${m.label} by day and release. ` + versions.map((v) => `OpenCode ${v}: ` +
+    rows.filter((r) => r.version === v).map((r) => `${date(r.day, { day: "numeric", month: "short" })} ${m.fmt(m.value(r))}`).join(", ") + ".").join(" ");
+  const H = 260, L = 56, R = 18, T = 14, B = 36, [root, W] = frame("drift", H, label);
+  const hi = Math.max(...rows.map(m.value), 1e-9) * 1.15, step = niceStep(hi, 4);
+  const x = (d) => L + (last > first ? ((Date.parse(d) - first) / (last - first)) * (W - L - R) : (W - L - R) / 2);
+  const y = (v) => T + (H - T - B) * (1 - v / hi);
+  for (let v = 0; v <= hi + 1e-12; v += step) root.append(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, m.fmt(v)));
+  const every = Math.ceil(days.length / Math.max(1, Math.floor((W - L - R) / 64)));
+  days.forEach((d, i) => i % every || root.append(svg("text", { x: x(d), y: H - 12, "text-anchor": "middle" }, date(d, { day: "numeric", month: "short" }))));
+  versions.forEach((v) => {
+    const pts = rows.filter((r) => r.version === v).sort((a, b) => a.day.localeCompare(b.day));
+    root.append(svg("path", { d: pts.map((r, i) => `${i ? "L" : "M"}${x(r.day)},${y(m.value(r))}`).join(""), class: "drift-line", stroke: paint(v) }));
+    pts.forEach((r) => {
+      const g = svg("g");
+      g.append(svg("title", {}, `OpenCode ${v}, ${date(r.day, { dateStyle: "medium" })}: ${m.fmt(m.value(r))} (${r.n} requests)`), marker(v, x(r.day), y(m.value(r)), 4, paint(v)));
+      root.append(g);
+    });
+  });
+  $("drift-key").replaceChildren(...versions.map((v) => { const li = el("li"); li.append(key(v, paint(v)), v); return li; }));
+  table("drift-runs", ["Run", "Dates", "Requests", "Failed", "Model reported", "First token", "Speed", "Tokens out"],
+    data.monitor.runs.map((r) => [r.run, r.first === r.last ? date(r.first, { day: "numeric", month: "short" }) : `${date(r.first, { day: "numeric", month: "short" })}–${date(r.last, { day: "numeric", month: "short" })}`,
+      `${r.n}`, `${r.errors} (${((r.errors / r.n) * 100).toFixed(1)}%)`,
+      Object.keys(r.served).filter((k) => k !== "none").join(", "),
+      `${r.ttft.toFixed(2)} s`, `${Math.round(r.speed)} tok/s`, `${Math.round(r.tokens)}`]));
+}
+
+let data, axis = "cost", pick = [], driftMetric = "probe:tokens";
 function render() {
+  if (data.monitor) drift(driftMetric);
   const versions = data.releases.map((r) => r.version);
   const grouped = Object.values(Object.groupBy(data.trials, (t) => t.wave + "/" + t.block));
   const matched = grouped.filter((rows) => rows.length === versions.length && versions.every((v) => rows.some((t) => t.version === v && !t.no_request)));
@@ -223,6 +264,7 @@ fetch("data.json").then((r) => r.json()).then((d) => {
     $(id).onchange = (e) => { pick[i] = e.target.value; render(); };
   });
   $("axis").onchange = (e) => { axis = e.target.value; render(); };
+  $("drift-metric").onchange = (e) => { driftMetric = e.target.value; render(); };
   let pending;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });
   render();

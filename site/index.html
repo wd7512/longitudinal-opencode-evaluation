@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <main>
@@ -42,6 +42,23 @@
     <div class="wrap"><table id="pair" class="vs" aria-labelledby="pair-title"></table></div>
     <div id="verdict" aria-live="polite"></div>
   </section>
+  <section class="card">
+    <h2 id="drift-title">Model drift monitor</h2>
+    <p class="muted">The model is hosted, so its provider can change it between runs without renaming it. These are daily medians
+      of every recorded request to it, across all committed runs. The say-hello probe is the same tiny task at the start of every
+      block, so a shift there points at the model or its serving, not at the tasks. Task requests depend on which tasks ran that
+      day, so read their token counts with care; speed and time to first token reflect serving. The table gives medians per run; failed requests report no model.</p>
+    <p class="filters"><label>Show <select id="drift-metric">
+      <option value="probe:tokens">Say-hello probe: tokens out per request</option>
+      <option value="task:ttft">Task requests: time to first token</option>
+      <option value="task:speed">Task requests: output speed</option>
+      <option value="task:tokens">Task requests: tokens out per request</option>
+      <option value="task:errors">Task requests: share that failed</option>
+    </select></label></p>
+    <ul id="drift-key" class="legend" aria-label="Releases"></ul>
+    <figure id="drift"></figure>
+    <div class="wrap"><table id="drift-runs" aria-label="Requests per run"></table></div>
+  </section>
   <section class="panel">
     <h2>How it works</h2>
     <p>The oldest and newest minor line of each OpenCode major version, at its latest patch, built from source. Model:
@@ -54,6 +71,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
