@@ -2,7 +2,7 @@
 # Written by scripts/make_blocks.py from study.toml (seed 20261209); do not edit.
 # Tasks pinned in https://github.com/wd7512/longitudinal-opencode-tasks at 824800aec4110f9cc8b7cb03061738e0d7ab7c57.
 name: ember-2.4.3-block-05-05-httpx-streaming-json-iteration
-model: openrouter/meta/muse-ember-1.1:free
+model: opencodego/muse-ember-1.1-free
 task_order: as_listed
 repetitions: 1
 concurrency: 4

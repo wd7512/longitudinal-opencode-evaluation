@@ -19,11 +19,12 @@
 # containers mount their log folders from the run folder, and scratch (Lustre) refuses the chown
 # that agents' archive extraction needs under rootless Docker. Run folders are copied from scratch
 # at start and back after each block and on exit. State lives on scratch in $LOE_ROOT/runs/<study>/:
-# <block>.run-id while a block is resumable, <block>.done once hrr exits 0 or 3. Evidence bundles
+# <block>.run-id while a block is resumable, <block>.done once hrr exits 0. Evidence bundles
 # go to $LOE_ROOT/evidence/<study>/<block>/. hrr exit 2 is either the deadline (submit again to
 # resume) or a quota halt (the run's latest `halt` event in run-events.jsonl has reason
 # quota_exhausted; older passes of a resumed run do not count): then the job stops, writes
-# quota_halt=1 and nothing is resumed or scored until the owner says so. Any other failure writes
+# quota_halt=1 and nothing is resumed or scored until the owner says so. Any other failure, including exit 3
+# (finished with a slot that has no valid trial), writes
 # <state>/failed; later jobs of the study refuse to start until it is read and removed, so a chain
 # of queued jobs (sbatch --dependency=afterany) stops at the first failed block.
 # See docs/how-to/how-to-run-on-isambard.md.
@@ -83,7 +84,7 @@ for job in block-*.yaml; do
     echo "$block-run-id=$run_id" >>"$receipt/summary.txt"
     loe_copy_runs "$runs_local" "$state/runs"
     case "$block_rc" in
-        0|3) touch "$state/$block.done"; rm -f "$state/$block.run-id" ;;
+        0) touch "$state/$block.done"; rm -f "$state/$block.run-id" ;;
         2)
             if loe_quota_halt "$runs_local/$run_id/run-events.jsonl"; then
                 printf 'job=%s block=%s run=%s\n' "$job_id" "$block" "$run_id" >"$state/quota-halt"
