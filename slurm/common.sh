@@ -6,6 +6,9 @@ umask 077
 job_id="${SLURM_JOB_ID:?run this under Slurm}"
 # shellcheck source=slurm/env.sh
 . "${SLURM_SUBMIT_DIR:?}/slurm/env.sh"
+# A study folder may hold mem-mb.txt: its job memory in MB, instead of LOE_MEM_MB (submit with the same --mem).
+study_mem_file="$LOE_REPO/inputs/studies/${LOE_STUDY:-none}/mem-mb.txt"
+[ -f "$study_mem_file" ] && LOE_MEM_MB="$(cat "$study_mem_file")"
 if [ "$(realpath "$SLURM_SUBMIT_DIR")" != "$(realpath "$LOE_REPO")" ]; then
     echo "refusing: submit from $LOE_REPO, not $SLURM_SUBMIT_DIR" >&2
     exit 1
