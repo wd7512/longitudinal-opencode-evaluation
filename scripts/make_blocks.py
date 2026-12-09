@@ -9,7 +9,8 @@ running this again and diffing. Commit the study file and its outputs before any
 
 The study file (TOML):
     name, seed, repetitions, concurrency, model, optional variant
-    optional arms (list of labels such as "oc-2.4.3"): only these releases; default all
+    optional arms (list of labels such as "oc-2.4.3"): only these releases; default every release
+             in inputs/releases.toml without `extra = true`
     [tasks]  either url, commit, include (list), images, optional host_ports  (one source)
              or pins_repo, pins_commit, include (list): each task's source is read from
              tasks/<name>.toml in the task repository at pins_commit, through a local clone at
@@ -49,7 +50,8 @@ def _arms(study: dict) -> list[tuple[str, str]]:
     releases = tomllib.loads((REPO / "inputs" / "releases.toml").read_text())["release"]
     arms = [(f"oc-{r['tag'].removeprefix('v')}", r["commit"]) for r in releases]
     if "arms" not in study:
-        return arms
+        extra = {r["commit"] for r in releases if "extra" in r and r["extra"]}
+        return [(name, commit) for name, commit in arms if commit not in extra]
     unknown = set(study["arms"]) - {name for name, _ in arms}
     if unknown:
         raise SystemExit(f"arms not in inputs/releases.toml: {sorted(unknown)}")

@@ -30,3 +30,14 @@ tag = "v2.4.3"
 commit = "4e517ca4987fd57daffef1b47dd16c31c165b114"
 date = "2026-11-29"
 npm = "@opencode/cli@2.4.3"
+
+# Added 2026-12-09 outside the initial four-arm design (extra = true: studies list it in `arms` to
+# use it; make_blocks.py leaves it out by default, so earlier studies regenerate unchanged).
+# v2.5.0 was released 2026-12-09 05:18 UTC and v2.5.1 at 20:39 UTC; resolved from GitHub releases.
+[[release]]
+role = "newest-2x"
+tag = "v2.5.1"
+commit = "d98c6c183c72d0f9aa66108721b2a27c04936df2"
+date = "2026-12-09"
+npm = "@opencode/cli@2.5.1"
+extra = true

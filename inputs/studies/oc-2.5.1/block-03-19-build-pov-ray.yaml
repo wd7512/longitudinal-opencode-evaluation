@@ -1,0 +1,22 @@
+# Block 03-19-build-pov-ray of study oc-2.5.1: one repetition of every arm on one task.
+# Written by scripts/make_blocks.py from study.toml (seed 20261210); do not edit.
+# Tasks pinned in https://github.com/wd7512/longitudinal-opencode-tasks at 824800aec4110f9cc8b7cb03061738e0d7ab7c57.
+name: oc-2.5.1-block-03-19-build-pov-ray
+model: opencodego/deepseek-v4.1-flash
+variant: high
+task_order: as_listed
+repetitions: 1
+concurrency: 4
+tasks:
+  git:
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 824800aec4110f9cc8b7cb03061738e0d7ab7c57
+  include: [build-pov-ray]
+  exclude: []
+  images: prebuilt
+  host_ports: none
+machine_check: ../../machine-check/tasks-824800a-offline23-c4.json
+arms:
+  - {label: oc-2.5.1, harness: opencode, commit: d98c6c183c72d0f9aa66108721b2a27c04936df2}
+proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}

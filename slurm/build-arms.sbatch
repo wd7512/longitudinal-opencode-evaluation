@@ -10,13 +10,21 @@
 
 # Builds the amd64 OpenCode image for every commit in inputs/releases.toml with
 # `hrr build-harness` into a fresh manifest in the receipt folder, and saves the images to the
-# image cache. Uses no model key. See docs/how-to/how-to-run-on-isambard.md.
+# image cache. Uses no model key. LOE_BUILD_COMMIT=<commit in releases.toml> builds only that one,
+# leaving every other cached image (and the digests its manifest entry names) untouched.
+# See docs/how-to/how-to-run-on-isambard.md.
 job_kind=build-arms
 # shellcheck source=slurm/common.sh
 . "$SLURM_SUBMIT_DIR/slurm/common.sh"
 trap 'save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_cleanup' EXIT
 commits="$(sed -n 's/^commit = "\([0-9a-f]\{40\}\)"$/\1/p' "$LOE_REPO/inputs/releases.toml")"
 [ -n "$commits" ] || { echo "refusing: no commits in releases.toml" >>"$receipt/summary.txt"; exit 1; }
+if [ -n "${LOE_BUILD_COMMIT:-}" ]; then
+    printf '%s\n' "$commits" | grep -qx "$LOE_BUILD_COMMIT" \
+        || { echo "refusing: LOE_BUILD_COMMIT $LOE_BUILD_COMMIT is not in releases.toml" >>"$receipt/summary.txt"; exit 1; }
+    commits="$LOE_BUILD_COMMIT"
+fi
+echo "build_commits=$(printf '%s ' $commits)" >>"$receipt/summary.txt"
 loe_start_engine || exit 1
 stage install uv tool install --quiet "harbor-research-runner @ git+https://github.com/wd7512/harbor-research-runner@$hrr_commit" || exit 1
 echo "hrr=$(hrr --version 2>&1)" >>"$receipt/summary.txt"
