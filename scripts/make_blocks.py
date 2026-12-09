@@ -8,11 +8,14 @@ study file. The same study file always writes the same bytes, so the outputs are
 running this again and diffing. Commit the study file and its outputs before any run uses them.
 
 The study file (TOML):
-    name, seed, repetitions, concurrency, model, variant
+    name, seed, repetitions, concurrency, model, optional variant
+    optional arms (list of labels such as "oc-2.4.3"): only these releases; default all
     [tasks]  either url, commit, include (list), images, optional host_ports  (one source)
              or pins_repo, pins_commit, include (list): each task's source is read from
              tasks/<name>.toml in the task repository at pins_commit, through a local clone at
              $LOE_TASKS_REPO (default ../longitudinal-opencode-tasks).
+             optional [tasks.pin_commits]: task name = commit, to read that task at another
+             commit of the task repository instead of pins_commit
     [limits] optional, copied into every job file
 
 With one task, blocks are block-NN.yaml (repetition NN). With several, blocks are
@@ -42,15 +45,26 @@ REPO = Path(__file__).resolve().parent.parent
 CHECKS = REPO / "inputs" / "machine-check"
 
 
-def _arms() -> list[tuple[str, str]]:
+def _arms(study: dict) -> list[tuple[str, str]]:
     releases = tomllib.loads((REPO / "inputs" / "releases.toml").read_text())["release"]
-    return [(f"oc-{r['tag'].removeprefix('v')}", r["commit"]) for r in releases]
+    arms = [(f"oc-{r['tag'].removeprefix('v')}", r["commit"]) for r in releases]
+    if "arms" not in study:
+        return arms
+    unknown = set(study["arms"]) - {name for name, _ in arms}
+    if unknown:
+        raise SystemExit(f"arms not in inputs/releases.toml: {sorted(unknown)}")
+    return [(name, commit) for name, commit in arms if name in study["arms"]]
+
+
+def _pin_commit(tasks: dict, name: str) -> str:
+    overrides = tasks["pin_commits"] if "pin_commits" in tasks else {}
+    return overrides[name] if name in overrides else tasks["pins_commit"]
 
 
 def _pin(tasks: dict, name: str) -> dict:
     clone = Path(os.environ.get("LOE_TASKS_REPO", REPO.parent / "longitudinal-opencode-tasks"))
     text = subprocess.run(
-        ["git", "-C", str(clone), "show", f"{tasks['pins_commit']}:tasks/{name}.toml"],
+        ["git", "-C", str(clone), "show", f"{_pin_commit(tasks, name)}:tasks/{name}.toml"],
         check=True, capture_output=True, text=True,
     ).stdout
     return tomllib.loads(text)
@@ -87,7 +101,7 @@ def _task_plan(study: dict, name: str) -> dict:
         }
         return plan
     pin = _pin(tasks, name)
-    provenance = f"# Tasks pinned in {tasks['pins_repo']} at {tasks['pins_commit']}.\n"
+    provenance = f"# Tasks pinned in {tasks['pins_repo']} at {_pin_commit(tasks, name)}.\n"
     if "vendored" not in pin:  # pins written before import_tasks.py: one shared source
         return {
             "source": {"url": pin["source"]["url"], "commit": pin["source"]["commit"]},
@@ -97,7 +111,7 @@ def _task_plan(study: dict, name: str) -> dict:
         }
     if pin["vendored"]:
         url = tasks["pins_repo"].removesuffix(".git") + ".git"
-        source = {"url": url, "commit": tasks["pins_commit"]}
+        source = {"url": url, "commit": _pin_commit(tasks, name)}
     else:
         source = {"url": pin["source"]["url"], "commit": pin["source"]["commit"]}
         folder = str(PurePosixPath(pin["source"]["path"]).parent)
@@ -127,8 +141,8 @@ def _block(
         f"{plan['provenance']}"
         f"name: {study['name']}-block-{label}\n"
         f"model: {study['model']}\n"
-        f"variant: {study['variant']}\n"
-        "task_order: as_listed\n"
+        + (f"variant: {study['variant']}\n" if "variant" in study else "")
+        + "task_order: as_listed\n"
         "repetitions: 1\n"
         f"concurrency: {plan['concurrency']}\n"
         "tasks:\n"
@@ -151,7 +165,7 @@ def _block(
 def main(study_path: Path) -> int:
     study = tomllib.loads(study_path.read_text())
     rng = random.Random(study["seed"])
-    arms = _arms()
+    arms = _arms(study)
     names = list(study["tasks"]["include"])
     plans = {name: _task_plan(study, name) for name in names}
     single = len(names) == 1

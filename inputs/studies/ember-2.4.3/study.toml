@@ -1,0 +1,34 @@
+# Muse Ember 1.1 (free, OpenRouter) on OpenCode 2.4.3 only, on the 20 tasks of the dashboard's
+# matched cohort (waves 1 and 2 without the 4 featurebench tasks), 5 repetitions: 100 trials.
+# Compared with the existing DeepSeek V4.1 Flash high trials of 2.4.3 on the same tasks (63/100);
+# no DeepSeek trial is re-run, so the comparison is between-run and exploratory.
+# Same pins (django at a3cbf21, as wave 1 ran it), job size, memory policy and 2.4.3 commit as the
+# waves. HRR is v0.1.10 plus the Muse Ember card and the OpenRouter daily-cap quota marker
+# (hrr-ref.txt, harbor-research-runner PR #298). The model has no effort setting: OpenRouter's default.
+name = "ember-2.4.3"
+seed = 20261209
+repetitions = 5
+concurrency = 4
+model = "openrouter/meta/muse-ember-1.1:free"
+arms = ["oc-2.4.3"]
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores", "hf-model-inference",
+  "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[tasks.pin_commits]
+swebenchverified-fix-django-mti-parent-link = "a3cbf216865be7a56620478011df64b5ed5c4a43"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0

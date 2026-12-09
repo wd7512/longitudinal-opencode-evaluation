@@ -24,8 +24,11 @@ export UV_PYTHON_PREFERENCE=only-managed
     loe_preflight
 } >"$receipt/summary.txt" 2>&1 || { cat "$receipt/summary.txt" >&2; exit 1; }
 
-# HRR: inputs/hrr-ref.txt, or HRR_REF (a full 40-hex commit) only for release qualification.
-hrr_ref="${HRR_REF:-$(cat "$LOE_REPO/inputs/hrr-ref.txt")}"
+# HRR: the study's own hrr-ref.txt if it has one, else inputs/hrr-ref.txt, or HRR_REF (a full
+# 40-hex commit) only for release qualification.
+hrr_ref_file="$LOE_REPO/inputs/studies/${LOE_STUDY:-none}/hrr-ref.txt"
+[ -f "$hrr_ref_file" ] || hrr_ref_file="$LOE_REPO/inputs/hrr-ref.txt"
+hrr_ref="${HRR_REF:-$(cat "$hrr_ref_file")}"
 hrr_src="$work/hrr-src"
 git clone --quiet https://github.com/wd7512/harbor-research-runner "$hrr_src" \
     && git -C "$hrr_src" checkout --quiet "$hrr_ref" || { echo "refusing: cannot check out HRR $hrr_ref" >&2; exit 1; }

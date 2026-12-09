@@ -11,6 +11,8 @@
 # Runs, or resumes, every block of one study, in block order, inside one allocation.
 #   LOE_STUDY=<name>  the study folder inputs/studies/<name>/ (study.toml, block-NN.yaml), committed
 #   LOE_STOP_MARGIN_MIN  minutes before the allocation ends to stop launching trials (default 30)
+# A study folder may hold hrr-ref.txt (its HRR ref, instead of inputs/hrr-ref.txt) and key-file.txt
+# (the name of its key file in $SCRATCHDIR/.secrets/, instead of loe-opencode-go.env).
 # A block is one job file and one `hrr run`. hrr runs on node-local /tmp (/tmp/loe-runs/<study>,
 # the same path in every job, because Harbor records the absolute job folder and a resume in a
 # later job must find it at that path; HRR's Slurm guide requires it): trial
@@ -56,6 +58,7 @@ for kept in "$state/runs"/*/; do
 done
 load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1
+[ -f "$study_dir/key-file.txt" ] && LOE_ENV_FILE="$SCRATCHDIR/.secrets/$(cat "$study_dir/key-file.txt")"
 loe_load_key || exit 1
 cd "$study_dir" || exit 1
 
