@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=160G
-#SBATCH --time=08:00:00
+#SBATCH --time=24:00:00
 #SBATCH --output=../receipts/slurm-%x-%j.out
 
 # Runs, or resumes, every block of one study, in block order, inside one allocation.
