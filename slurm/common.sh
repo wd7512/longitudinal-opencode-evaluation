@@ -9,6 +9,9 @@ job_id="${SLURM_JOB_ID:?run this under Slurm}"
 # A study folder may hold mem-mb.txt: its job memory in MB, instead of LOE_MEM_MB (submit with the same --mem).
 study_mem_file="$LOE_REPO/inputs/studies/${LOE_STUDY:-none}/mem-mb.txt"
 [ -f "$study_mem_file" ] && LOE_MEM_MB="$(cat "$study_mem_file")"
+# And partition.txt: its partition, instead of LOE_PARTITION (submit with the same -p).
+study_partition_file="$LOE_REPO/inputs/studies/${LOE_STUDY:-none}/partition.txt"
+[ -f "$study_partition_file" ] && LOE_PARTITION="$(cat "$study_partition_file")"
 if [ "$(realpath "$SLURM_SUBMIT_DIR")" != "$(realpath "$LOE_REPO")" ]; then
     echo "refusing: submit from $LOE_REPO, not $SLURM_SUBMIT_DIR" >&2
     exit 1
