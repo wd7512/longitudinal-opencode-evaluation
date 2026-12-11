@@ -1,0 +1,22 @@
+# Block 05-15-codepde-solve-navier-stokes-1d of study oc-1.14.51: one repetition of every arm on one task.
+# Written by scripts/make_blocks.py from study.toml (seed 20261212); do not edit.
+# Tasks pinned in https://github.com/wd7512/longitudinal-opencode-tasks at 824800aec4110f9cc8b7cb03061738e0d7ab7c57.
+name: oc-1.14.51-block-05-15-codepde-solve-navier-stokes-1d
+model: opencodego/deepseek-v4.1-flash
+variant: high
+task_order: as_listed
+repetitions: 1
+concurrency: 4
+tasks:
+  git:
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 824800aec4110f9cc8b7cb03061738e0d7ab7c57
+  include: [codepde-solve-navier-stokes-1d]
+  exclude: []
+  images: prebuilt
+  host_ports: none
+machine_check: ../../machine-check/tasks-824800a-offline23-c4.json
+arms:
+  - {label: oc-1.14.51, harness: opencode, commit: a462b1c1011860f65dcb496a8451c550478cc6a7}
+proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}

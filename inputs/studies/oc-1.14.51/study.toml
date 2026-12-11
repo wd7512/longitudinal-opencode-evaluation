@@ -1,0 +1,33 @@
+# OpenCode 1.14.51 (latest patch of the 1.14 line, released 2026-05-15) alone, with the waves' model and
+# variant, on the 20 tasks of the dashboard's matched cohort, 5 repetitions: 100 trials. Set up exactly as
+# oc-2.5.1: same pins (django at a3cbf21), job size per trial, memory policy and HRR (v0.1.10,
+# inputs/hrr-ref.txt) as the waves, so it is comparable with the dashboard's releases by task and repetition.
+# Job memory 48 GB (mem-mb.txt): one release, so a block runs one trial at a time.
+name = "oc-1.14.51"
+seed = 20261212
+repetitions = 5
+concurrency = 4
+model = "opencodego/deepseek-v4.1-flash"
+variant = "high"
+arms = ["oc-1.14.51"]
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores", "hf-model-inference",
+  "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[tasks.pin_commits]
+swebenchverified-fix-django-mti-parent-link = "a3cbf216865be7a56620478011df64b5ed5c4a43"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0

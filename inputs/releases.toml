@@ -41,3 +41,13 @@ commit = "d98c6c183c72d0f9aa66108721b2a27c04936df2"
 date = "2026-12-09"
 npm = "@opencode/cli@2.5.1"
 extra = true
+
+# Added 2026-12-11 (extra): the latest patch of the 1.14 line, between the two 1.x arms. Resolved from
+# the v1.14.51 tag and npm (published 2026-05-15 00:38 UTC; 1.15.0 followed at 04:02).
+[[release]]
+role = "mid-1x"
+tag = "v1.14.51"
+commit = "a462b1c1011860f65dcb496a8451c550478cc6a7"
+date = "2026-05-15"
+npm = "opencode-ai@1.14.51"
+extra = true
