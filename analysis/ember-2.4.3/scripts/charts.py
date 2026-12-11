@@ -272,8 +272,12 @@ def main():
             "time limit": "No answer — time limit",
         }.get(r["ended"], "No answer — crash/kill")
 
-    cats = ["Passed", "Wrong answer", "No answer — agent ended its turn", "No answer — time limit", "No answer — crash/kill"]
-    cat_cols = [plots.SLOTS[2], plots.REFERENCE, plots.SLOTS[7], plots.SLOTS[3], plots.TEXT_2]
+    # Segment order left→right: Passed, the no-answer classes by how the trial ended,
+    # then Wrong answer on the right. Colours follow the workflow-summary pastel
+    # palette (analyse.COLORS blue/salmon) with plots amber/greys, rather than
+    # saturated slot colours, so both charts share one scheme.
+    cats = ["Passed", "No answer — agent ended its turn", "No answer — time limit", "No answer — crash/kill", "Wrong answer"]
+    cat_cols = [analyse.COLORS[0], analyse.COLORS[2], plots.SLOTS[3], plots.TEXT_2, plots.REFERENCE]
     fc_counts = {}
     for arm, csv_model in [(EMBER, "muse-ember-1.1-free"), (DEEPSEEK, "deepseek-v4.1-flash-high")]:
         cnt = collections.Counter(fc_category(r) for r in fc_rows if r["model"] == csv_model)
