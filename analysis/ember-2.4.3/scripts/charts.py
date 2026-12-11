@@ -203,20 +203,34 @@ def main():
         ("tok/s per trial", "output_rate", "{x:.0f} tok/s", (300, 50)),
     ]
     def median_arrow(ax, y_deepseek, y_ember):
-        """Tiny horizontal red arrow in the gap between the DeepSeek (left) and
-        Muse Ember (right) bars/boxes, at their midpoint height, labelled with
-        Ember / DeepSeek. The segment spans only the gap (bars end at |x|<=0.30,
-        boxes at |x|<=0.275, trial dots jitter within ±0.21 of each centre), so
-        it touches no bar, box, whisker or dot."""
+        """Tiny red arrow between the DeepSeek (left) and Muse Ember (right)
+        bars/boxes, labelled with Ember / DeepSeek. It spans only the gap between
+        them (bars end at |x|<=0.30, boxes at |x|<=0.275, trial dots jitter within
+        ±0.21 of each centre), so it touches no bar, box, whisker or dot. Its angle
+        is the display slope between the two centres snapped to the nearest 5°."""
+        import math
+
         ratio = y_ember / y_deepseek
-        y = (y_deepseek + y_ember) / 2
+        y_mid = (y_deepseek + y_ember) / 2
+        fig = ax.figure
+        fig.canvas.draw()
+        pos = ax.get_position()
+        w_in = pos.width * fig.get_figwidth()
+        h_in = pos.height * fig.get_figheight()
+        x0, x1 = ax.get_xlim()
+        y0, y1 = ax.get_ylim()
+        dx_in = w_in / (x1 - x0)  # centres are at x=0 and x=1
+        dy_in = (y_ember - y_deepseek) / (y1 - y0) * h_in
+        angle = round(math.degrees(math.atan2(dy_in, dx_in)) / 5) * 5
+        gap_dx_in = 0.32 / (x1 - x0) * w_in  # arrow spans x=0.34..0.66, centred on 0.5
+        gap_dy = math.tan(math.radians(angle)) * gap_dx_in / h_in * (y1 - y0)
         ax.annotate(
-            "", xy=(0.66, y), xytext=(0.34, y),
+            "", xy=(0.66, y_mid + gap_dy / 2), xytext=(0.34, y_mid - gap_dy / 2),
             arrowprops=dict(arrowstyle="-|>", color=plots.SLOTS[7], linewidth=1.3, shrinkA=0, shrinkB=0, zorder=5),
             zorder=5,
         )
         ax.annotate(
-            f"×{ratio:.2f}", xy=(0.5, y), xytext=(0, 4), textcoords="offset points",
+            f"×{ratio:.2f}", xy=(0.5, y_mid), xytext=(0, 4), textcoords="offset points",
             ha="center", va="bottom", fontsize=8.5, color=plots.SLOTS[7], fontweight="bold", zorder=6,
             bbox=dict(boxstyle="round,pad=0.18", facecolor=plots.SURFACE, alpha=0.65, edgecolor="none"),
         )
