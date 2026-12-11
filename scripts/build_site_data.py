@@ -1,8 +1,17 @@
-"""Write site/data.json: releases and every valid scored trial in evidence/wave-*/ (Python 3.11+, stdlib)."""
+"""Write site/data.json (Python 3.11+, stdlib).
 
+- releases and every valid scored trial in evidence/wave-*/;
+- monitor: per UTC day and release, medians of the model requests of every committed run of the
+  site's model (any evidence/<study>/ whose study.toml names it), to watch the hosted model for drift.
+"""
+
+import gzip
 import json
+import statistics
 import sys
 import tomllib
+from collections import Counter, defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,9 +40,49 @@ def main():
     if unknown or len(settings) != 1:
         raise SystemExit(f"versions not in inputs/releases.toml: {sorted(unknown)}; model/variant per wave: {sorted(settings)}")
     model, variant = settings.pop()
-    releases = sorted(({"version": r["tag"].removeprefix("v"), "date": r["date"]} for r in releases), key=lambda r: tuple(map(int, r["version"].split("."))))
-    out.write_text(json.dumps({"model": model, "variant": variant, "releases": releases, "trials": trials}) + "\n")
-    print(f"wrote {out}: {len(trials)} trials")
+    tested = {t["version"] for t in trials}
+    releases = sorted(({"version": r["tag"].removeprefix("v"), "date": r["date"]} for r in releases if r["tag"].removeprefix("v") in tested),
+                      key=lambda r: tuple(map(int, r["version"].split("."))))
+    monitor = build_monitor(model)
+    out.write_text(json.dumps({"model": model, "variant": variant, "releases": releases, "trials": trials, "monitor": monitor}) + "\n")
+    print(f"wrote {out}: {len(trials)} trials, {sum(r['n'] for r in monitor['days'])} monitored requests")
+
+
+def build_monitor(model):
+    """Daily medians per release and kind (task or the say-hello probe), and one summary per run."""
+    days, runs = defaultdict(list), []
+    for study_dir in sorted(p for p in (ROOT / "evidence").iterdir() if p.is_dir()):
+        study_file = ROOT / "inputs/studies" / study_dir.name / "study.toml"
+        if not study_file.exists() or tomllib.loads(study_file.read_text())["model"] != model:
+            continue
+        served, rows = Counter(), []
+        for bundle in sorted(study_dir.glob("block-*/*/")):
+            arms = {t["trial"]: t["arm"].removeprefix("oc-") for t in map(json.loads, (bundle / "trials.jsonl").read_text().splitlines())}
+            with gzip.open(bundle / "proxy-requests.jsonl.gz", "rt") as f:
+                for r in map(json.loads, f):
+                    if r["type"] != "request_start" or r["trial"] not in arms:
+                        continue
+                    served[r["served_model"] or "none"] += 1
+                    rows.append(r)
+                    day = datetime.fromtimestamp(r["t"], UTC).date().isoformat()
+                    kind = "probe" if r["trial"].startswith("say-hello") else "task"
+                    days[(day, arms[r["trial"]], kind)].append(r)
+        if rows:
+            stamps = [datetime.fromtimestamp(r["t"], UTC).date().isoformat() for r in rows]
+            runs.append({"run": study_dir.name, "first": min(stamps), "last": max(stamps), "n": len(rows),
+                         "errors": sum(r["upstream_status"] != "ok" for r in rows), "served": dict(served), **medians(rows)})
+    return {"days": [{"day": d, "version": v, "kind": k, "n": len(rs), "errors": sum(r["upstream_status"] != "ok" for r in rs), **medians(rs)}
+                     for (d, v, k), rs in sorted(days.items())], "runs": runs}
+
+
+def medians(rows):
+    """Medians over successful requests: time to first token (s), output speed (tokens/s), tokens out."""
+    ok = [r for r in rows if r["upstream_status"] == "ok" and r["completion_tokens"] is not None]
+    ttft = [r["first_chunk_s"] for r in ok if r["first_chunk_s"] is not None]
+    speed = [r["completion_tokens"] / (r["duration_s"] - r["first_chunk_s"]) for r in ok
+             if r["first_chunk_s"] is not None and r["duration_s"] - r["first_chunk_s"] >= 1]
+    med = lambda xs, nd: round(statistics.median(xs), nd) if xs else None
+    return {"ttft": med(ttft, 2), "speed": med(speed, 1), "tokens": med([r["completion_tokens"] for r in ok], 0)}
 
 
 if __name__ == "__main__":
