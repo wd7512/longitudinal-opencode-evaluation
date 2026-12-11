@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="780.48875pt" height="367.206562pt" viewBox="0 0 780.48875 367.206562" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="774.209871pt" height="357.604375pt" viewBox="0 0 774.209871 357.604375" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -15,9 +15,9 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 367.206562 
-L 780.48875 367.206562 
-L 780.48875 0 
+   <path d="M 0 357.604375 
+L 774.209871 357.604375 
+L 774.209871 0 
 L 0 0 
 z
 " style="fill: #fcfcfb"/>
@@ -331,14 +331,14 @@ z
    <g id="line2d_33">
     <path d="M 334.601121 200.920781 
 L 334.601121 141.761562 
-" clip-path="url(#p60f7162d9f)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #8a8984"/>
+" clip-path="url(#pfdb7f5c2da)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #8a8984"/>
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_13">
      <g id="line2d_34">
       <path d="M 115.583381 200.920781 
 L 115.583381 141.761562 
-" clip-path="url(#p60f7162d9f)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pfdb7f5c2da)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_35">
       <g>
@@ -353,7 +353,7 @@ L 115.583381 141.761562
      <g id="line2d_36">
       <path d="M 208.059899 200.920781 
 L 208.059899 141.761562 
-" clip-path="url(#p60f7162d9f)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pfdb7f5c2da)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_37">
       <g>
@@ -368,7 +368,7 @@ L 208.059899 141.761562
      <g id="line2d_38">
       <path d="M 334.601121 200.920781 
 L 334.601121 141.761562 
-" clip-path="url(#p60f7162d9f)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#pfdb7f5c2da)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_39">
       <g>
@@ -391,7 +391,7 @@ L 334.601121 141.761562
    <g id="line2d_41">
     <path d="M 152.491424 171.341172 
 L 302.150007 171.341172 
-" clip-path="url(#p60f7162d9f)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pfdb7f5c2da)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_9">
     <path d="M 106.964 200.920781 
@@ -404,7 +404,7 @@ L 380.128545 200.920781
 " style="fill: none; stroke: #e6e5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_42">
-    <g clip-path="url(#p60f7162d9f)">
+    <g clip-path="url(#pfdb7f5c2da)">
      <use xlink:href="#mc5923998db" x="227.657719" y="171.341172" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 2"/>
     </g>
    </g>
@@ -427,14 +427,14 @@ z
    <g id="line2d_43">
     <path d="M 645.058011 200.920781 
 L 645.058011 141.761562 
-" clip-path="url(#p9790ecc137)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #8a8984"/>
+" clip-path="url(#p7d5f310d45)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #8a8984"/>
    </g>
    <g id="matplotlib.axis_7">
     <g id="xtick_16">
      <g id="line2d_44">
       <path d="M 533.948296 200.920781 
 L 533.948296 141.761562 
-" clip-path="url(#p9790ecc137)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7d5f310d45)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_45">
       <g>
@@ -449,7 +449,7 @@ L 533.948296 141.761562
      <g id="line2d_46">
       <path d="M 580.862484 200.920781 
 L 580.862484 141.761562 
-" clip-path="url(#p9790ecc137)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7d5f310d45)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_47">
       <g>
@@ -464,7 +464,7 @@ L 580.862484 141.761562
      <g id="line2d_48">
       <path d="M 645.058011 200.920781 
 L 645.058011 141.761562 
-" clip-path="url(#p9790ecc137)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7d5f310d45)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_49">
       <g>
@@ -479,7 +479,7 @@ L 645.058011 141.761562
      <g id="line2d_50">
       <path d="M 710.053028 200.920781 
 L 710.053028 141.761562 
-" clip-path="url(#p9790ecc137)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7d5f310d45)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_51">
       <g>
@@ -499,7 +499,7 @@ L 710.053028 141.761562
    <g id="line2d_53">
     <path d="M 491.481424 171.341172 
 L 673.591121 171.341172 
-" clip-path="url(#p9790ecc137)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p7d5f310d45)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
     <path d="M 445.954 200.920781 
@@ -512,7 +512,7 @@ L 719.118545 200.920781
 " style="fill: none; stroke: #e6e5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_54">
-    <g clip-path="url(#p9790ecc137)">
+    <g clip-path="url(#p7d5f310d45)">
      <use xlink:href="#mc5923998db" x="590.677133" y="171.341172" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 2"/>
     </g>
    </g>
@@ -535,14 +535,14 @@ z
    <g id="line2d_55">
     <path d="M 179.560384 299 
 L 179.560384 239.840781 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #8a8984"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #8a8984"/>
    </g>
    <g id="matplotlib.axis_9">
     <g id="xtick_20">
      <g id="line2d_56">
       <path d="M 123.605614 299 
 L 123.605614 239.840781 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_57">
       <g>
@@ -557,7 +557,7 @@ L 123.605614 239.840781
      <g id="line2d_58">
       <path d="M 179.560384 299 
 L 179.560384 239.840781 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_59">
       <g>
@@ -572,7 +572,7 @@ L 179.560384 239.840781
      <g id="line2d_60">
       <path d="M 236.212014 299 
 L 236.212014 239.840781 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_61">
       <g>
@@ -587,7 +587,7 @@ L 236.212014 239.840781
      <g id="line2d_62">
       <path d="M 276.406985 299 
 L 276.406985 239.840781 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_63">
       <g>
@@ -602,7 +602,7 @@ L 276.406985 239.840781
      <g id="line2d_64">
       <path d="M 373.253586 299 
 L 373.253586 239.840781 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke: #e6e5e1; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_65">
       <g>
@@ -625,7 +625,7 @@ L 373.253586 239.840781
    <g id="line2d_67">
     <path d="M 152.491424 269.420391 
 L 334.601121 269.420391 
-" clip-path="url(#p78aef45917)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p8f052d7ff0)" style="fill: none; stroke: #eb6834; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_15">
     <path d="M 106.964 299 
@@ -638,7 +638,7 @@ L 380.128545 299
 " style="fill: none; stroke: #e6e5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_68">
-    <g clip-path="url(#p78aef45917)">
+    <g clip-path="url(#p8f052d7ff0)">
      <use xlink:href="#mc5923998db" x="248.517079" y="269.420391" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 2"/>
     </g>
    </g>
@@ -653,9 +653,8 @@ L 380.128545 299
    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b0b0b" x="7.2" y="14.798437" transform="rotate(-0 7.2 14.798437)">Paired comparison by task (95% task-bootstrap CI)</text>
   </g>
   <g id="text_39">
-   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #52514e" transform="translate(7.2 338.079531)">Solve rate: difference of per-task means. Other metrics: ratio of per-task means. Between-run comparison, not interleaved: Muse Ember 1.1 (default reasoning level) on OpenCode 2.4.3, 9–11</text>
-   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #52514e" transform="translate(7.2 347.681719)">Dec 2026; DeepSeek V4.1 Flash (high) on OpenCode 2.4.3 from waves 1–2, 4–8 Dec 2026. Same 20 tasks × 5. Whole-task bootstrap, 10,000 resamples, seed 20261211: resample tasks, not</text>
-   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #52514e" transform="translate(7.2 357.283906)">trials.</text>
+   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #52514e" transform="translate(7.2 338.079531)">Solve rate: difference of per-task means. Other metrics: ratio of per-task means. Between-run comparison, not interleaved: Muse Ember 1.1 (max) on OpenCode 2.4.3, 9–11 Dec 2026;</text>
+   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #52514e" transform="translate(7.2 347.681719)">DeepSeek V4.1 Flash (high) on OpenCode 2.4.3 from waves 1–2, 4–8 Dec 2026. Same 20 tasks × 5. Whole-task bootstrap, 10,000 resamples, seed 20261211: resample tasks, not trials.</text>
   </g>
  </g>
  <defs>
@@ -665,13 +664,13 @@ L 380.128545 299
   <clipPath id="pf01276d8b6">
    <rect x="445.954" y="43.682344" width="273.164545" height="59.159219"/>
   </clipPath>
-  <clipPath id="p60f7162d9f">
+  <clipPath id="pfdb7f5c2da">
    <rect x="106.964" y="141.761562" width="273.164545" height="59.159219"/>
   </clipPath>
-  <clipPath id="p9790ecc137">
+  <clipPath id="p7d5f310d45">
    <rect x="445.954" y="141.761562" width="273.164545" height="59.159219"/>
   </clipPath>
-  <clipPath id="p78aef45917">
+  <clipPath id="p8f052d7ff0">
    <rect x="106.964" y="239.840781" width="273.164545" height="59.159219"/>
   </clipPath>
  </defs>

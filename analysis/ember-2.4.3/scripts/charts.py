@@ -69,7 +69,7 @@ METRICS["output_rate"] = Metric(
 )
 
 NOTE = (
-    "Between-run comparison, not interleaved: Muse Ember 1.1 (default reasoning level) on OpenCode 2.4.3, 9–11 Dec 2026; "
+    "Between-run comparison, not interleaved: Muse Ember 1.1 (max) on OpenCode 2.4.3, 9–11 Dec 2026; "
     "DeepSeek V4.1 Flash (high) on OpenCode 2.4.3 from waves 1–2, 4–8 Dec 2026. "
     f"Same 20 tasks × 5. Whole-task bootstrap, {RESAMPLES:,} resamples, seed {SEED}: resample tasks, not trials."
 )
@@ -125,7 +125,7 @@ def main():
     # Pass rate by model: plots.dot_whisker with arm_ci intervals (whole-task bootstrap).
     plots.dot_whisker(
         [
-            plots.Item("Muse Ember 1.1 (default reasoning level)", arm_ci(rows, EMBER, "reward", **kw), plots.SLOTS[1]),
+            plots.Item("Muse Ember 1.1 (max)", arm_ci(rows, EMBER, "reward", **kw), plots.SLOTS[1]),
             plots.Item("DeepSeek V4.1 Flash (high)", arm_ci(rows, DEEPSEEK, "reward", **kw), plots.SLOTS[0]),
         ],
         title="Pass rate by model (mean of per-task pass rates, 95% task-bootstrap CI)",
@@ -170,7 +170,7 @@ def main():
     # panel_captions), five panels. The cost panel prices Ember at list (see above);
     # every per-trial panel says so in its title.
     fig, (axes, caption_axes) = plt.subplots(2, 5, figsize=(20, 5.6), height_ratios=(5, 1.3), layout="constrained")
-    order = [(DEEPSEEK, "DeepSeek\n(high)", analyse.COLORS[0]), (EMBER, "Muse Ember\n(default reasoning level)", analyse.COLORS[1])]
+    order = [(DEEPSEEK, "DeepSeek\n(high)", analyse.COLORS[0]), (EMBER, "Muse Ember\n(max)", analyse.COLORS[1])]
     # Caps sit above the boxplot whisker tops (requests 86, cost $0.117, output rate 273)
     # so the top of each boxplot is visible instead of clipped at the axis edge; dots
     # above the cap are counted by trial_boxplots' "↑ N more".

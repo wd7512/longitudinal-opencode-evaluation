@@ -1,6 +1,6 @@
 # Muse Ember 1.1 or DeepSeek V4.1 Flash in OpenCode? A practical comparison
 
-**In OpenCode 2.4.3 on the OpenCode Go subscription, Muse Ember 1.1 (default reasoning level) passed 48 of 100
+**In OpenCode 2.4.3 on the OpenCode Go subscription, Muse Ember 1.1 (max) passed 48 of 100
 trials on 20 offline coding and data tasks. DeepSeek V4.1 Flash (variant `high`) passed 63.**
 Muse Ember was behind on 12 tasks and ahead on 2. It worked faster and took fewer steps, and
 most of its failures were tasks it declared finished with a wrong result.
@@ -17,9 +17,9 @@ Which of the two models should someone use in OpenCode, as OpenCode and the Go s
 offer them? So both ran in the same OpenCode release (2.4.3), on the same tasks, machine and
 limits, each as a user would get it:
 
-- **Muse Ember 1.1** through `muse-ember-1.1-free`, the Go subscription's route. That route
-  ignores the reasoning-effort setting (checked directly: `low`, `high` and `max` made no
-  difference), so there is no setting for a user to choose.
+- **Muse Ember 1.1** through `muse-ember-1.1-free`, the Go subscription's route, with no
+  reasoning-effort setting sent — so it ran at Meta's default for the model, which is `max`
+  (the Go route passes the setting through when one is sent; see `results.md`).
 - **DeepSeek V4.1 Flash** with the `high` variant, one of the variants OpenCode offers for it.
 - OpenCode's own per-model choices are included as a user gets them: for example, it gives Muse
   Ember a longer system prompt (about 17,000 characters, against 12,000–13,000 for DeepSeek).
@@ -31,7 +31,7 @@ tests.
 
 ## Result
 
-| | Muse Ember 1.1 (default reasoning level) | DeepSeek V4.1 Flash (high) |
+| | Muse Ember 1.1 (max) | DeepSeek V4.1 Flash (high) |
 |---|---|---|
 | Passed | **48/100** | **63/100** |
 | 95% task-bootstrap interval for its pass rate | 31%–65% | 46%–79% |
@@ -113,11 +113,12 @@ since fixed). Leaving those two trials out changes the gap from 15 to 14 points.
 
 Public leaderboards put Muse Ember 1.1 ahead of DeepSeek V4.1 Flash: Artificial Analysis gives it
 41 on its Intelligence Index against 32, at Muse Ember's **max** reasoning setting, in its own
-test harness. This comparison answers a different question: the model as OpenCode's Go
+test harness — the same setting it ran at here, since `max` is Meta's default when no effort is
+sent (see `results.md`). This comparison answers a different question: the model as OpenCode's Go
 subscription serves it, inside OpenCode. The two results do not contradict each other. They say
 that Muse Ember's benchmark standing does not carry over to this setting. Which part of the setting
-matters (the free route, which ignores the effort setting; OpenCode's agent loop; or the kind of
-task) is not something this run can separate; a run at max effort on a route that honours it would.
+matters (the free route; OpenCode's agent loop and per-model prompt; or the kind of task) is not
+something this run can separate.
 
 ## Limits of this comparison
 
