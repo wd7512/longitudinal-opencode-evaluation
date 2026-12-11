@@ -244,7 +244,8 @@ def main():
             "Rate = completion tokens / total request duration, TTFT included.",
         ),
     )
-    fig.text(0.5, -0.015, "\n" + analyse.BOXPLOT_CAPTION, ha="center", va="top", fontsize=8.5, color=plots.TEXT_2)
+    fig.text(0.5, 0.05, "For box plots: " + analyse.BOXPLOT_CAPTION[0].lower() + analyse.BOXPLOT_CAPTION[1:],
+             ha="center", va="top", fontsize=8.5, color=plots.TEXT_2)
     plots.save(fig, OUT / "workflow-summary")
 
     # Task heatmap: hrr_analysis.figures.task_heatmap verbatim (sorted by first arm's passes).
