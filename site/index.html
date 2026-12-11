@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <main>
@@ -23,12 +23,13 @@
     <section class="card"><h2 class="small">Median agent time per trial</h2><figure id="time"></figure></section>
     <section class="card"><h2 class="small">Estimated cost per trial</h2><figure id="cost"></figure></section>
   </div>
-  <div class="pair-of-charts">
-    <section class="card"><h2 class="small">Median peak memory per task trial</h2>
-      <p class="muted">Peak memory of the task's container: OpenCode plus whatever the task runs.</p><figure id="memory"></figure></section>
-    <section class="card"><h2 class="small">OpenCode's own memory</h2>
-      <p class="muted">Median peak in the say-hello probe that starts every block. Its task is trivial, so this is close to the harness alone.</p><figure id="probe-memory"></figure></section>
-  </div>
+  <section class="card skinny">
+    <h2 class="small">Peak memory by release</h2>
+    <p class="muted">Bars: the highest peak memory of any matched task trial (the task's whole container, so one heavy trial sets it;
+      hover for which). Dashed mark and "base": the say-hello baseline, the median peak of the trivial probe that starts every block,
+      which is close to OpenCode alone.</p>
+    <figure id="memory"></figure>
+  </section>
   <section class="card">
     <h2 id="chart-title">Pass rate against cost</h2>
     <p class="filters"><label>Compare pass rate with <select id="axis"><option value="cost">estimated cost per trial</option><option value="minutes">median agent time</option></select></label></p>
@@ -79,6 +80,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

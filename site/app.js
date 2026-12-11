@@ -119,7 +119,28 @@ function pareto(stats, versions, axis) {
   }
 }
 
-const mb = (x) => (Number.isFinite(x) ? `${Math.round(x)} MB` : "–");
+const mb = (x) => (!Number.isFinite(x) ? "–" : x >= 1024 ? `${(x / 1024).toFixed(1)} GB` : `${Math.round(x)} MB`);
+function memoryBars(versions, stats) {
+  const H = 170, T = 24, B = 40, L = 52;
+  const [root, W] = frame("memory", H, "Highest peak memory of any matched task trial, with the say-hello baseline. " +
+    versions.map((v) => `OpenCode ${v}: max ${mb(stats[v].memory)}, baseline ${mb(stats[v].probe)}.`).join(" "));
+  const top = Math.max(...versions.map((v) => stats[v].memory)), step = top >= 1024 ? niceStep(top / 1024, 4) * 1024 : niceStep(top, 4), max = step * Math.ceil(top / step);
+  const band = (W - L - 8) / versions.length, y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
+  for (let g = step; g <= max; g += step) root.append(svg("line", { x1: L, x2: W - 8, y1: y(g), y2: y(g), class: "grid" }), svg("text", { x: L - 8, y: y(g) + 4, "text-anchor": "end" }, mb(g)));
+  root.append(svg("line", { x1: L, x2: W - 8, y1: base, y2: base, class: "axis" }), svg("text", { x: L - 8, y: base + 4, "text-anchor": "end" }, "0"));
+  versions.forEach((v, i) => {
+    const s = stats[v], t = s.memoryTrial, cx = L + band * (i + 0.5), top = y(s.memory), w = Math.min(56, band * 0.35), r = Math.min(4, base - top), x0 = cx - w / 2;
+    const g = svg("g");
+    g.append(svg("title", {}, `OpenCode ${v}: max ${mb(s.memory)} (${t.task}, repetition ${t.rep}); say-hello baseline ${mb(s.probe)}`),
+      svg("path", { d: `M${x0},${base} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${base} Z`,
+        fill: series(v).fill, stroke: series(v).edge, "stroke-width": 1.5 }),
+      svg("line", { x1: x0 - 6, x2: x0 + w + 6, y1: y(s.probe), y2: y(s.probe), class: "baseline" }),
+      svg("text", { x: cx, y: top - 6, "text-anchor": "middle", class: "value bar-value" }, mb(s.memory)),
+      svg("text", { x: cx, y: H - 22, "text-anchor": "middle" }, v),
+      svg("text", { x: cx, y: H - 6, "text-anchor": "middle", class: "baseline-label" }, `base ${mb(s.probe)}`));
+    root.append(g);
+  });
+}
 function bars(id, versions, values, fmt, label, ceiling) {
   const H = 117, T = 24, B = 22, L = ceiling ? 40 : 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])}.`).join(" "));
   const band = (W - L - 8) / versions.length, max = ceiling || Math.max(...values, 0.001), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
@@ -185,7 +206,7 @@ function render() {
   const trials = matched.flat();
   const blocks = matched.map((rows) => Object.fromEntries(rows.map((t) => [t.version, t])));
   if (!trials.length) {
-    ["rate", "time", "cost", "memory", "probe-memory", "chart", "versions", "tasks", "pair", "verdict"].forEach((id) => $(id).replaceChildren());
+    ["rate", "time", "cost", "memory", "chart", "versions", "tasks", "pair", "verdict"].forEach((id) => $(id).replaceChildren());
     $("sample").textContent = "No complete blocks in which all releases reached the model.";
     return;
   }
@@ -199,7 +220,8 @@ function render() {
   const keys = new Set(matched.map((rows) => rows[0].task + "/" + rows[0].rep));
   for (const v of versions) {
     const own = data.probes.filter((t) => t.version === v && keys.has(t.task + "/" + t.rep)).map((t) => t.memory);
-    Object.assign(stats[v], { memory: median(stats[v].rows.map((t) => t.memory)), probe: own.length ? median(own) : NaN });
+    const top = stats[v].rows.reduce((a, t) => (t.memory > a.memory ? t : a));
+    Object.assign(stats[v], { memory: top.memory, memoryTrial: top, probe: own.length ? median(own) : NaN });
   }
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
   $("sample").textContent = `${tasks.length} tasks · ${blocks.length} matched task repetitions · ${trials.length} trials`;
@@ -210,10 +232,9 @@ function render() {
   bars("rate", versions, versions.map((v) => stats[v].rate), pct, "Pass rate by release", 1);
   bars("time", versions, versions.map((v) => stats[v].minutes), (m) => `${m.toFixed(1)} min`, "Median agent time per trial");
   bars("cost", versions, versions.map((v) => stats[v].cost), money, "Estimated cost per trial");
-  bars("memory", versions, versions.map((v) => stats[v].memory), mb, "Median peak memory per task trial");
-  bars("probe-memory", versions, versions.map((v) => stats[v].probe), mb, "OpenCode's own memory: median peak in the say-hello probe");
+  memoryBars(versions, stats);
 
-  table("versions", ["Release", "Released", "Passed", "Rate", "95% interval", "Timed out", "Agent min", "Est. cost", "Task memory", "Own memory"],
+  table("versions", ["Release", "Released", "Passed", "Rate", "95% interval", "Timed out", "Agent min", "Est. cost", "Max memory", "Say-hello baseline"],
     versions.map((v) => { const s = stats[v]; return [versionCell(v), date(s.date, { dateStyle: "medium" }), `${s.k}/${s.n}`, pct(s.rate), `${pct(s.ci[0])}–${pct(s.ci[1])}`,
       `${sum(s.rows, (t) => t.timed_out)}`, s.minutes.toFixed(1), money(s.cost), mb(s.memory), mb(s.probe)]; }));
 
@@ -243,8 +264,8 @@ function render() {
       ["Repetitions neither passed", shared(r.neither)],
       ["Median agent time", `${a.minutes.toFixed(1)} min`, `${b.minutes.toFixed(1)} min`],
       ["Est. cost per trial", money(a.cost), money(b.cost)],
-      ["Median peak memory per task", mb(a.memory), mb(b.memory)],
-      ["OpenCode's own memory", mb(a.probe), mb(b.probe)],
+      ["Max peak memory", mb(a.memory), mb(b.memory)],
+      ["Say-hello baseline", mb(a.probe), mb(b.probe)],
     ]);
     const better = oA > oB ? A : B;
     const verdict = r.holm < 0.05 ? `${better} passes more often, per task repetition, after correcting for all ${pairs.length} pairs.`
