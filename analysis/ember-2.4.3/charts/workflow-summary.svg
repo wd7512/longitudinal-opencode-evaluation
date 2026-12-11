@@ -216,19 +216,19 @@ z
    </g>
    <g id="text_12">
     <g id="patch_8">
-     <path d="M 177.88535 175.457003 
-L 205.979178 175.457003 
-Q 207.509178 175.457003 207.509178 173.927003 
-L 207.509178 165.427003 
-Q 207.509178 163.897003 205.979178 163.897003 
-L 177.88535 163.897003 
-Q 176.35535 163.897003 176.35535 165.427003 
-L 176.35535 173.927003 
-Q 176.35535 175.457003 177.88535 175.457003 
+     <path d="M 180.47354 169.797745 
+L 208.567368 169.797745 
+Q 210.097368 169.797745 210.097368 168.267745 
+L 210.097368 159.767745 
+Q 210.097368 158.237745 208.567368 158.237745 
+L 180.47354 158.237745 
+Q 178.94354 158.237745 178.94354 159.767745 
+L 178.94354 168.267745 
+Q 178.94354 169.797745 180.47354 169.797745 
 z
 " style="fill: #fcfcfb; opacity: 0.65"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="191.932264" y="171.885011" transform="rotate(-0 191.932264 171.885011)">×0.76</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="194.520454" y="166.225752" transform="rotate(-0 194.520454 166.225752)">×0.76</text>
    </g>
   </g>
   <g id="axes_2">
@@ -415,19 +415,19 @@ z
    </g>
    <g id="text_24">
     <g id="patch_15">
-     <path d="M 506.171908 147.906869 
-L 534.265737 147.906869 
-Q 535.795737 147.906869 535.795737 146.376869 
-L 535.795737 137.876869 
-Q 535.795737 136.346869 534.265737 136.346869 
-L 506.171908 136.346869 
-Q 504.641908 136.346869 504.641908 137.876869 
-L 504.641908 146.376869 
-Q 504.641908 147.906869 506.171908 147.906869 
+     <path d="M 506.171908 141.906869 
+L 534.265737 141.906869 
+Q 535.795737 141.906869 535.795737 140.376869 
+L 535.795737 131.876869 
+Q 535.795737 130.346869 534.265737 130.346869 
+L 506.171908 130.346869 
+Q 504.641908 130.346869 504.641908 131.876869 
+L 504.641908 140.376869 
+Q 504.641908 141.906869 506.171908 141.906869 
 z
 " style="fill: #fcfcfb; opacity: 0.65"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="520.218822" y="144.334877" transform="rotate(-0 520.218822 144.334877)">×1.00</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="520.218822" y="138.334877" transform="rotate(-0 520.218822 138.334877)">×1.00</text>
    </g>
   </g>
   <g id="axes_3">
@@ -833,19 +833,19 @@ z
    </g>
    <g id="text_34">
     <g id="patch_22">
-     <path d="M 850.734405 323.361791 
-L 878.828233 323.361791 
-Q 880.358233 323.361791 880.358233 321.831791 
-L 880.358233 313.331791 
-Q 880.358233 311.801791 878.828233 311.801791 
-L 850.734405 311.801791 
-Q 849.204405 311.801791 849.204405 313.331791 
-L 849.204405 321.831791 
-Q 849.204405 323.361791 850.734405 323.361791 
+     <path d="M 851.605962 317.399844 
+L 879.69979 317.399844 
+Q 881.22979 317.399844 881.22979 315.869844 
+L 881.22979 307.369844 
+Q 881.22979 305.839844 879.69979 305.839844 
+L 851.605962 305.839844 
+Q 850.075962 305.839844 850.075962 307.369844 
+L 850.075962 315.869844 
+Q 850.075962 317.399844 851.605962 317.399844 
 z
 " style="fill: #fcfcfb; opacity: 0.65"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="864.781319" y="319.789799" transform="rotate(-0 864.781319 319.789799)">×0.71</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="865.652876" y="313.827852" transform="rotate(-0 865.652876 313.827852)">×0.71</text>
    </g>
   </g>
   <g id="axes_4">
@@ -1265,19 +1265,19 @@ z
    </g>
    <g id="text_46">
     <g id="patch_29">
-     <path d="M 177.88535 816.494668 
-L 205.979178 816.494668 
-Q 207.509178 816.494668 207.509178 814.964668 
-L 207.509178 806.464668 
-Q 207.509178 804.934668 205.979178 804.934668 
-L 177.88535 804.934668 
-Q 176.35535 804.934668 176.35535 806.464668 
-L 176.35535 814.964668 
-Q 176.35535 816.494668 177.88535 816.494668 
+     <path d="M 178.756907 810.532721 
+L 206.850735 810.532721 
+Q 208.380735 810.532721 208.380735 809.002721 
+L 208.380735 800.502721 
+Q 208.380735 798.972721 206.850735 798.972721 
+L 178.756907 798.972721 
+Q 177.226907 798.972721 177.226907 800.502721 
+L 177.226907 809.002721 
+Q 177.226907 810.532721 178.756907 810.532721 
 z
 " style="fill: #fcfcfb; opacity: 0.65"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="191.932264" y="812.922676" transform="rotate(-0 191.932264 812.922676)">×0.68</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="192.803821" y="806.960729" transform="rotate(-0 192.803821 806.960729)">×0.68</text>
    </g>
   </g>
   <g id="axes_8">
@@ -1699,19 +1699,19 @@ z
    </g>
    <g id="text_57">
     <g id="patch_36">
-     <path d="M 506.171908 779.866993 
-L 534.265737 779.866993 
-Q 535.795737 779.866993 535.795737 778.336993 
-L 535.795737 769.836993 
-Q 535.795737 768.306993 534.265737 768.306993 
-L 506.171908 768.306993 
-Q 504.641908 768.306993 504.641908 769.836993 
-L 504.641908 778.336993 
-Q 504.641908 779.866993 506.171908 779.866993 
+     <path d="M 507.90839 774.018916 
+L 536.002218 774.018916 
+Q 537.532218 774.018916 537.532218 772.488916 
+L 537.532218 763.988916 
+Q 537.532218 762.458916 536.002218 762.458916 
+L 507.90839 762.458916 
+Q 506.37839 762.458916 506.37839 763.988916 
+L 506.37839 772.488916 
+Q 506.37839 774.018916 507.90839 774.018916 
 z
 " style="fill: #fcfcfb; opacity: 0.65"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="520.218822" y="776.295001" transform="rotate(-0 520.218822 776.295001)">×0.68</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="521.955304" y="770.446924" transform="rotate(-0 521.955304 770.446924)">×0.68</text>
    </g>
   </g>
   <g id="axes_9">
@@ -2142,19 +2142,19 @@ z
    </g>
    <g id="text_69">
     <g id="patch_43">
-     <path d="M 850.734405 713.256716 
-L 878.828233 713.256716 
-Q 880.358233 713.256716 880.358233 711.726716 
-L 880.358233 703.226716 
-Q 880.358233 701.696716 878.828233 701.696716 
-L 850.734405 701.696716 
-Q 849.204405 701.696716 849.204405 703.226716 
-L 849.204405 711.726716 
-Q 849.204405 713.256716 850.734405 713.256716 
+     <path d="M 844.99864 709.065195 
+L 873.092468 709.065195 
+Q 874.622468 709.065195 874.622468 707.535195 
+L 874.622468 699.035195 
+Q 874.622468 697.505195 873.092468 697.505195 
+L 844.99864 697.505195 
+Q 843.46864 697.505195 843.46864 699.035195 
+L 843.46864 707.535195 
+Q 843.46864 709.065195 844.99864 709.065195 
 z
 " style="fill: #fcfcfb; opacity: 0.65"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="864.781319" y="709.684724" transform="rotate(-0 864.781319 709.684724)">×2.10</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #e34948" x="859.045554" y="705.493203" transform="rotate(-0 859.045554 705.493203)">×2.10</text>
    </g>
   </g>
   <g id="axes_10">

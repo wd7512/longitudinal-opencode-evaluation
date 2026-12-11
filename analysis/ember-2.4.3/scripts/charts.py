@@ -229,8 +229,11 @@ def main():
             arrowprops=dict(arrowstyle="-|>", color=plots.SLOTS[7], linewidth=1.3, shrinkA=0, shrinkB=0, zorder=5),
             zorder=5,
         )
+        # Label offset along the arrow's upward normal, so it clears the slanted
+        # segment at both ends of the text rather than sitting on the midpoint.
+        nx, ny = -math.sin(math.radians(angle)), math.cos(math.radians(angle))
         ax.annotate(
-            f"×{ratio:.2f}", xy=(0.5, y_mid), xytext=(0, 4), textcoords="offset points",
+            f"×{ratio:.2f}", xy=(0.5, y_mid), xytext=(nx * 10, ny * 10), textcoords="offset points",
             ha="center", va="bottom", fontsize=8.5, color=plots.SLOTS[7], fontweight="bold", zorder=6,
             bbox=dict(boxstyle="round,pad=0.18", facecolor=plots.SURFACE, alpha=0.65, edgecolor="none"),
         )
