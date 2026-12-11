@@ -169,7 +169,10 @@ def main():
     # Workflow summary: analyse.py's workflow_summary structure (bars + trial_boxplots +
     # panel_captions), six panels. The cost panel prices Ember at list (see above);
     # every per-trial panel says so in its title.
-    fig, (axes, caption_axes) = plt.subplots(2, 6, figsize=(24, 5.6), height_ratios=(5, 1.3), layout="constrained")
+    # Two rows of three panels: solve rates and cost on top, time/requests/throughput below.
+    fig, grid = plt.subplots(4, 3, figsize=(16.5, 9.2), height_ratios=(5, 1.3, 5, 1.3), layout="constrained")
+    axes = list(grid[0]) + list(grid[2])
+    caption_axes = list(grid[1]) + list(grid[3])
     order = [(DEEPSEEK, "DeepSeek\n(high)", analyse.COLORS[0]), (EMBER, "Muse Ember\n(max)", analyse.COLORS[1])]
     # Conditional pass rates (answer produced), for the sixth panel: whole-task bootstrap
     # over tasks of (passes / answer-producing trials), fresh seed per model.
@@ -191,11 +194,11 @@ def main():
     # above the cap are counted by trial_boxplots' "↑ N more".
     panels3 = [
         ("Solve rate", "reward", "{x:.0%}", None),
+        ("Solve rate when answer returned", "conditional", "{x:.0%}", None),
+        ("Cost per trial", "cost", "${x:.3f}", (0.15, 0.05)),
         ("Agent wall time per trial", "agent_wall_s", "{x:,.0f} s", (1800, 600)),
         ("Model requests per trial", "requests", "{x:.0f}", (100, 20)),
-        ("Cost per trial", "cost", "${x:.3f}", (0.15, 0.05)),
         ("tok/s per trial", "output_rate", "{x:.0f} tok/s", (300, 50)),
-        ("Pass rate when answer returned", "conditional", "{x:.0%}", None),
     ]
     for ax, (title, metric, tick_fmt, box) in zip(axes, panels3, strict=True):
         ax.set_title(title, loc="center", fontsize=13, pad=19)
@@ -230,11 +233,11 @@ def main():
         fig, caption_axes,
         (
             "95% whole-task bootstrap CI",
-            analyse.BOXPLOT_CAPTION,
-            analyse.BOXPLOT_CAPTION,
-            analyse.BOXPLOT_CAPTION + " Muse Ember at list price (\\$0.07/\\$0.002/\\$0.35 per 1M), not its served \\$0.",
-            analyse.BOXPLOT_CAPTION + " Rate = completion tokens / total request duration, TTFT included (HRR output_rate_tokens_per_s).",
             "Answer produced only: Ember 48/75, DeepSeek 63/98 — self-selected subset, not like-for-like.",
+            analyse.BOXPLOT_CAPTION + " Muse Ember at list price (\\$0.07/\\$0.002/\\$0.35 per 1M), not its served \\$0.",
+            analyse.BOXPLOT_CAPTION,
+            analyse.BOXPLOT_CAPTION,
+            analyse.BOXPLOT_CAPTION + " Rate = completion tokens / total request duration, TTFT included (HRR output_rate_tokens_per_s).",
         ),
     )
     plots.save(fig, OUT / "workflow-summary")
@@ -290,10 +293,11 @@ def main():
         }.get(r["ended"], "No answer — crash/kill")
 
     # Segment order left→right: Passed, the no-answer classes by how the trial ended,
-    # then Wrong answer on the right. Colours are semantic, from plots' slot palette:
-    # Passed green, no-answer in orange/amber/dark-grey by how it ended, Wrong answer red.
+    # then Wrong answer on the right. Colours are muted/pastel versions of the semantic
+    # scheme (green pass, orange/amber/grey no-answer, brick-red wrong answer), tuned
+    # to sit with the workflow-summary pastels while keeping white segment labels legible.
     cats = ["Passed", "No answer — agent ended its turn", "No answer — time limit", "No answer — crash/kill", "Wrong answer"]
-    cat_cols = [plots.SLOTS[2], plots.SLOTS[1], plots.SLOTS[3], plots.TEXT_2, plots.SLOTS[7]]
+    cat_cols = ["#5da88a", "#e08a5a", "#d9a441", plots.REFERENCE, "#c75146"]
     fc_counts = {}
     for arm, csv_model in [(EMBER, "muse-ember-1.1-free"), (DEEPSEEK, "deepseek-v4.1-flash-high")]:
         cnt = collections.Counter(fc_category(r) for r in fc_rows if r["model"] == csv_model)

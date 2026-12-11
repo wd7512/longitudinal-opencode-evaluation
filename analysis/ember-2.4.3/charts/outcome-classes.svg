@@ -153,7 +153,7 @@ L 470.101154 151.380256
 L 470.101154 108.834801 
 L 98.28 108.834801 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #1baf7a; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #5da88a; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 470.101154 151.380256 
@@ -161,7 +161,7 @@ L 476.003077 151.380256
 L 476.003077 108.834801 
 L 470.101154 108.834801 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #eda100; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #d9a441; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 476.003077 151.380256 
@@ -169,7 +169,7 @@ L 481.905 151.380256
 L 481.905 108.834801 
 L 476.003077 108.834801 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #52514e; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #8a8984; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 481.905 151.380256 
@@ -177,7 +177,7 @@ L 688.472308 151.380256
 L 688.472308 108.834801 
 L 481.905 108.834801 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #e34948; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #c75146; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 98.28 69.562074 
@@ -185,7 +185,7 @@ L 381.572308 69.562074
 L 381.572308 27.016619 
 L 98.28 27.016619 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #1baf7a; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #5da88a; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 381.572308 69.562074 
@@ -193,7 +193,7 @@ L 493.708846 69.562074
 L 493.708846 27.016619 
 L 381.572308 27.016619 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #eb6834; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #e08a5a; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 493.708846 69.562074 
@@ -201,7 +201,7 @@ L 517.316538 69.562074
 L 517.316538 27.016619 
 L 493.708846 27.016619 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #eda100; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #d9a441; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 517.316538 69.562074 
@@ -209,7 +209,7 @@ L 529.120385 69.562074
 L 529.120385 27.016619 
 L 517.316538 27.016619 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #52514e; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #8a8984; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 529.120385 69.562074 
@@ -217,7 +217,7 @@ L 688.472308 69.562074
 L 688.472308 27.016619 
 L 529.120385 27.016619 
 z
-" clip-path="url(#p120db4d98c)" style="fill: #e34948; stroke: #fcfcfb; stroke-linejoin: miter"/>
+" clip-path="url(#p120db4d98c)" style="fill: #c75146; stroke: #fcfcfb; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 98.28 157.598437 
@@ -261,7 +261,7 @@ L 205.425 219.049031
 L 205.425 212.749031 
 L 187.425 212.749031 
 z
-" style="fill: #1baf7a; stroke: #1baf7a; stroke-linejoin: miter"/>
+" style="fill: #5da88a; stroke: #5da88a; stroke-linejoin: miter"/>
     </g>
     <g id="text_20">
      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b0b0b" x="212.625" y="219.049031" transform="rotate(-0 212.625 219.049031)">Passed</text>
@@ -272,7 +272,7 @@ L 205.425 232.549734
 L 205.425 226.249734 
 L 187.425 226.249734 
 z
-" style="fill: #eb6834; stroke: #eb6834; stroke-linejoin: miter"/>
+" style="fill: #e08a5a; stroke: #e08a5a; stroke-linejoin: miter"/>
     </g>
     <g id="text_21">
      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b0b0b" x="212.625" y="232.549734" transform="rotate(-0 212.625 232.549734)">No answer — agent ended its turn</text>
@@ -283,7 +283,7 @@ L 402.932813 219.049031
 L 402.932813 212.749031 
 L 384.932813 212.749031 
 z
-" style="fill: #eda100; stroke: #eda100; stroke-linejoin: miter"/>
+" style="fill: #d9a441; stroke: #d9a441; stroke-linejoin: miter"/>
     </g>
     <g id="text_22">
      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b0b0b" x="410.132812" y="219.049031" transform="rotate(-0 410.132812 219.049031)">No answer — time limit</text>
@@ -294,7 +294,7 @@ L 402.932813 232.549734
 L 402.932813 226.249734 
 L 384.932813 226.249734 
 z
-" style="fill: #52514e; stroke: #52514e; stroke-linejoin: miter"/>
+" style="fill: #8a8984; stroke: #8a8984; stroke-linejoin: miter"/>
     </g>
     <g id="text_23">
      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b0b0b" x="410.132812" y="232.549734" transform="rotate(-0 410.132812 232.549734)">No answer — crash/kill</text>
@@ -305,7 +305,7 @@ L 551.448281 219.049031
 L 551.448281 212.749031 
 L 533.448281 212.749031 
 z
-" style="fill: #e34948; stroke: #e34948; stroke-linejoin: miter"/>
+" style="fill: #c75146; stroke: #c75146; stroke-linejoin: miter"/>
     </g>
     <g id="text_24">
      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b0b0b" x="558.648281" y="219.049031" transform="rotate(-0 558.648281 219.049031)">Wrong answer</text>
