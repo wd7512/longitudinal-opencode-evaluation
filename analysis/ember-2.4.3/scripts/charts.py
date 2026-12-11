@@ -22,9 +22,11 @@ Writes PNG + SVG for each figure into ``analysis/ember-2.4.3/charts/``.
 """
 
 import collections
+import csv
 import gzip
 import importlib.util
 import json
+import random
 import statistics
 import sys
 from datetime import UTC, datetime
@@ -45,7 +47,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import MultipleLocator, StrMethodFormatter  # noqa: E402
 
 from hrr_analysis import figures, plots  # noqa: E402
-from hrr_analysis.bootstrap import arm_ci, paired_diff_ci, ratio_ci  # noqa: E402
+from hrr_analysis.bootstrap import arm_ci, paired_diff_ci, ratio_ci, task_bootstrap  # noqa: E402
 from hrr_analysis.bundles import METRICS, Metric  # noqa: E402
 
 # The planning-modes comparison code, imported from its file (its main() is guarded).
@@ -250,49 +252,117 @@ def main():
         note=NOTE,
     )
 
-    # Failure modes (no existing primitive; style constants from hrr_analysis.plots).
-    def kind(t):
-        labels = t["labels"] or []
-        if "timed_out" in labels:
-            return "Timed out"
-        if "oom_killed" in labels or t["oom_source"]:
-            return "OOM-killed"
-        if "exit_nonzero" in labels:
-            return "Exit non-zero"
-        return "Finished, wrong result"
+    # Failure classes: composition of all 100 trials per model, the pass rate conditional
+    # on producing an answer, and agent minutes by class. Classes come from the committed
+    # failure-classes.csv (written on Isambard by scripts/classify_failures.py from the
+    # tests' own output; no agent text). No existing primitive for panel A/C, so they use
+    # plots' style constants and save(); panel B reuses plots._whiskers with intervals
+    # from bootstrap.task_bootstrap.
+    fc_path = ROOT / "analysis" / "ember-2.4.3" / "failure-classes.csv"
+    fc_rows = list(csv.DictReader(fc_path.open()))
+    print("failure classes:", collections.Counter(
+        ("Ember" if r["model"].startswith("muse") else "DeepSeek", r["answer"], r["ended"]) for r in fc_rows))
 
-    cats = ["Finished, wrong result", "Timed out", "Exit non-zero", "OOM-killed"]
-    cat_cols = [plots.REFERENCE, plots.SLOTS[3], plots.SLOTS[7], plots.SLOTS[7]]
-    fig, ax = plt.subplots(figsize=(8.5, 2.9))
-    for yi, (name, arm_rows) in enumerate([(DEEPSEEK, by_arm[DEEPSEEK]), (EMBER, by_arm[EMBER])]):
-        fails = [t for t in arm_rows if t["reward"] != 1.0]
-        cnt = collections.Counter(kind(t) for t in fails)
+    def fc_category(r):
+        if r["answer"] == "wrong answer":
+            return "Wrong answer"
+        return {
+            "agent ended its turn": "No answer — agent ended its turn",
+            "time limit": "No answer — time limit",
+        }.get(r["ended"], "No answer — crash/kill")
+
+    cats = ["Passed", "Wrong answer", "No answer — agent ended its turn", "No answer — time limit", "No answer — crash/kill"]
+    cat_cols = [plots.SLOTS[2], plots.REFERENCE, plots.SLOTS[7], plots.SLOTS[3], plots.TEXT_2]
+    fc_counts = {}
+    for arm, csv_model in [(EMBER, "muse-ember-1.1-free"), (DEEPSEEK, "deepseek-v4.1-flash-high")]:
+        cnt = collections.Counter(fc_category(r) for r in fc_rows if r["model"] == csv_model)
+        cnt["Passed"] = sum(t["reward"] == 1.0 for t in by_arm[arm])
+        fc_counts[arm] = cnt
+        assert sum(cnt.values()) == 100, (arm, cnt)
+
+    fig = plt.figure(figsize=(11, 6.2))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.4, 1], height_ratios=[1, 1.6], hspace=0.85, wspace=0.55)
+    ax_a = fig.add_subplot(gs[0, :])
+    ax_b = fig.add_subplot(gs[1, 0])
+    ax_c = fig.add_subplot(gs[1, 1])
+
+    for yi, arm in enumerate([DEEPSEEK, EMBER]):
         left = 0
         for c, col in zip(cats, cat_cols, strict=True):
-            n = cnt.get(c, 0)
+            n = fc_counts[arm].get(c, 0)
             if n:
-                ax.barh(yi, n, left=left, color=col, edgecolor=plots.SURFACE, height=0.52)
-                ax.text(left + n / 2, yi, str(n), ha="center", va="center", color="white", fontweight="bold", fontsize=10)
+                ax_a.barh(yi, n, left=left, color=col, edgecolor=plots.SURFACE, height=0.52)
+                if left + n >= 100 and n < 4:
+                    # Final sliver(s) at the bar end: label just outside, in text colour.
+                    ax_a.text(left + n + 0.8, yi, str(n), ha="left", va="center", color=plots.TEXT_2,
+                              fontweight="bold", fontsize=9)
+                else:
+                    ax_a.text(left + n / 2, yi, str(n), ha="center", va="center", color="white",
+                              fontweight="bold", fontsize=10 if n >= 4 else 9)
                 left += n
-        med = statistics.median(t["agent_wall_s"] for t in fails) / 60
-        ax.text(left + 0.7, yi, f"median failed trial {med:.1f} min", va="center", fontsize=9, color=plots.TEXT_2)
-    ax.set_yticks([0, 1], ["DeepSeek\n(37 failures)", "Muse Ember\n(52 failures)"])
-    ax.set_xlim(0, 64)
-    ax.set_xlabel("Failed trials (of 100)")
-    ax.set_title("How each model fails (labels from trials.jsonl)")
-    ax.grid(axis="x")
-    ax.set_axisbelow(True)
+    ax_a.set_yticks([0, 1], [f"DeepSeek\n({sum(t['reward'] == 1.0 for t in by_arm[DEEPSEEK])} passed)", f"Muse Ember\n({sum(t['reward'] == 1.0 for t in by_arm[EMBER])} passed)"])
+    ax_a.set_xlim(0, 104)
+    ax_a.set_xlabel("Trials (of 100)")
+    ax_a.set_title("All 100 trials per model, by outcome class")
+    ax_a.grid(axis="x")
+    ax_a.set_axisbelow(True)
     for spine in ("top", "right", "left"):
-        ax.spines[spine].set_visible(False)
-    ax.tick_params(axis="y", length=0)
+        ax_a.spines[spine].set_visible(False)
+    ax_a.tick_params(axis="y", length=0)
     from matplotlib.patches import Patch
 
-    ax.legend(
+    ax_a.legend(
         handles=[Patch(color=c, label=l) for c, l in zip(cat_cols, cats, strict=True)],
-        loc="center right", bbox_to_anchor=(0.99, 0.42), fontsize=8.5, ncols=2, frameon=False,
+        loc="upper center", bbox_to_anchor=(0.5, -0.42), fontsize=8.5, ncols=3, frameon=False,
     )
-    plots._footer(fig, "Finished wrong = no timed_out / exit_nonzero / oom_killed label. Ember's 2 exit-nonzero are the kv-store #299 self-kills; DeepSeek's 1 OOM-killed is the wave-2 dacode watchdog kill.")
-    plots.save(fig, OUT / "failure-modes")
+
+    # Conditional pass rate among answer-producing trials, per model.
+    cond_items = []
+    for arm, csv_model, col in [(EMBER, "muse-ember-1.1-free", plots.SLOTS[1]), (DEEPSEEK, "deepseek-v4.1-flash-high", plots.SLOTS[0])]:
+        passes = {t: sum(r["reward"] == 1.0 for r in by_arm[arm] if r["task"] == t) for t in tasks}
+        wrong = collections.Counter(r["task"] for r in fc_rows if r["model"] == csv_model and r["answer"] == "wrong answer")
+        answer_trials = {t: passes[t] + wrong.get(t, 0) for t in tasks}
+        iv = task_bootstrap(
+            tasks,
+            lambda ts, p=passes, a=answer_trials: sum(p[t] for t in ts) / sum(a[t] for t in ts),
+            seed=SEED, resamples=RESAMPLES,
+        )
+        print("conditional pass rate", arm, iv, f"({sum(passes.values())}/{sum(answer_trials.values())})")
+        cond_items.append(plots.Item(f"{arm} ({sum(passes.values())}/{sum(answer_trials.values())})", iv, col))
+    plots._whiskers(ax_b, cond_items, lambda v: f"{v:.0%}", None)
+    ax_b.set_title("Pass rate where an answer was produced", fontsize=9)
+    ax_b.set_xlabel("Pass rate")
+
+    # Agent minutes in failed trials, by model × answer class (log scale: times span 0.3–60 min).
+    strip_rows = [
+        (EMBER, "wrong answer", plots.SLOTS[1], "Ember wrong"),
+        (EMBER, "no answer", plots.SLOTS[1], "Ember none"),
+        (DEEPSEEK, "wrong answer", plots.SLOTS[0], "DeepSeek wrong"),
+        (DEEPSEEK, "no answer", plots.SLOTS[0], "DeepSeek none"),
+    ]
+    csv_model_of = {EMBER: "muse-ember-1.1-free", DEEPSEEK: "deepseek-v4.1-flash-high"}
+    rng = random.Random(0)
+    ys = list(range(len(strip_rows)))[::-1]
+    for y, (arm, answer, col, label) in zip(ys, strip_rows, strict=True):
+        vals = [float(r["agent_min"]) for r in fc_rows if r["model"] == csv_model_of[arm] and r["answer"] == answer]
+        ax_c.scatter(vals, [y + rng.uniform(-0.22, 0.22) for _ in vals], s=30, color=col, alpha=0.55, linewidths=0, zorder=3)
+        ax_c.annotate(f"median {statistics.median(vals):.1f} min (n={len(vals)})", (1.0, y), xycoords=("axes fraction", "data"),
+                      xytext=(6, 0), textcoords="offset points", va="center", fontsize=8, color=plots.TEXT_2)
+    ax_c.set_yticks(ys, [label for _a, _an, _c, label in strip_rows])
+    ax_c.set_ylim(-0.6, len(strip_rows) - 0.4)
+    ax_c.tick_params(axis="y", length=0)
+    ax_c.set_xscale("log")
+    ax_c.set_xticks([0.5, 1, 2, 5, 10, 20, 60], ["0.5", "1", "2", "5", "10", "20", "60"])
+    ax_c.set_xlim(0.35, 80)
+    ax_c.set_xlabel("Agent minutes per failed trial (log scale)")
+    ax_c.set_title("Agent minutes in failed trials, by class", fontsize=9)
+    ax_c.grid(axis="x")
+    ax_c.set_axisbelow(True)
+    for spine in ("top", "right"):
+        ax_c.spines[spine].set_visible(False)
+
+    plots._footer(fig, "Classes from failure-classes.csv (classify_failures.py; verifier output on scratch, no agent text). Conditional pass rates are on a self-selected subset — tasks where the model produced output — not a like-for-like accuracy comparison; see results.md. Whole-task bootstrap, 10,000 resamples, seed 20261211.")
+    plots.save(fig, OUT / "failure-classes")
 
     # Drift monitor: daily say-hello probe medians for DeepSeek on 2.4.3 (same definition as
     # scripts/build_site_data.py's monitor on main), axes from zero.

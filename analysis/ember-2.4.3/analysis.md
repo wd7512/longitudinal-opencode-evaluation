@@ -72,13 +72,27 @@ to 21 points (whole-task bootstrap 95% interval −32 to −11).
 
 ## How Muse Ember fails
 
-Of Muse Ember's 52 failures, 46 were tasks it finished and declared done with a wrong result; 4
-ran out of time and 2 ended in a crash (the two self-killed kv-store-grpc trials below). DeepSeek's
-37 failures were 30 finished wrong, 6 timeouts and 1 killed by the memory watchdog
-(dacode-predict-essay-scores in wave 2). The difference is in how much work each does before
-stopping: Muse Ember's failed trials took a median of 4.0 minutes, DeepSeek's 10.1; across all
-trials it made a third fewer
-requests. It stops sooner, including when it should have kept checking.
+Classifying every failed trial by whether an answer was produced at all ([`failure-classes.csv`](failure-classes.csv),
+from the tests' own output, with no agent text read): of Muse Ember's 52 failures, 27 produced an
+answer and got it wrong; **19 ended its own turn without the required output** (a median of 3.6
+minutes in — dacode submission files, dna-insert primers, large-scale-text-editing macro files,
+and others); 4 hit the time limit with no answer, and 2 crashed (the two self-killed
+kv-store-grpc trials below). DeepSeek's 37 failures were 35 wrong answers and just 2 with no
+answer (one time limit, one memory-watchdog kill) — never a self-ended turn with nothing written.
+
+That split changes the story. Among trials where a model *did* produce an answer, their pass
+rates are the same: 64% each (Muse Ember 48 of 75, DeepSeek 63 of 98; whole-task bootstrap
+intervals 44–84% and 47–81%). The subset is self-selected — the tasks where Muse Ember produced
+anything are not a random sample — so this is not a like-for-like accuracy comparison, but it does
+locate the gap: it is the trials where Muse Ember stopped without producing anything. And where
+its wrong answers can be compared test by test, they are also further from passing: on
+etree-xml-diff-patch its failures pass 15 of 67 tests against DeepSeek's 66 of 67, and on
+httpx-streaming-json-iteration 1,404 of 1,512 against DeepSeek's 1,482–1,511 of 1,512.
+![Failure classes](charts/failure-classes.png)
+
+The difference is also in how much work each does before stopping: Muse Ember's failed trials
+took a median of 4.0 minutes, DeepSeek's 10.1; across all trials it made a third fewer requests.
+It stops sooner, including when it should have kept checking.
 
 Two other behaviours showed up in the logs:
 

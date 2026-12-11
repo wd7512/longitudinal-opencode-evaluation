@@ -9,6 +9,7 @@ test counts tasks where one model passed more often. Standard library only.
 """
 
 import collections
+import csv
 import gzip
 import json
 import math
@@ -133,6 +134,28 @@ def main():
               f"exit_nonzero {kinds['exit_nonzero']}, oom_killed {kinds['oom_killed']}; "
               f"median failed trial {statistics.median(t['agent_wall_s'] or 0 for t in fails) / 60:.1f} min, "
               f"median requests/trial {statistics.median(t['requests'] or 0 for t in scored[m]):.1f}.")
+
+    # Failure classes from failure-classes.csv (written on Isambard by classify_failures.py
+    # from verifier output; no agent text): answer produced or not, and how the trial ended.
+    fc_rows = list(csv.DictReader((ROOT / "analysis/ember-2.4.3/failure-classes.csv").open()))
+    for idx, (m, csv_model) in enumerate(((names[0], "muse-ember-1.1-free"), (names[1], "deepseek-v4.1-flash-high"))):
+        mine = [r for r in fc_rows if r["model"] == csv_model]
+        crosstab = collections.Counter((r["answer"], r["ended"]) for r in mine)
+        print(f"\n{m} failure classes ({len(mine)}): " + "; ".join(f"{a} / {e}: {n}" for (a, e), n in sorted(crosstab.items())) + ".")
+        passes_by_task = {t: sum(v[idx]) for t, v in per_task.items()}
+        wrong_by_task = collections.Counter(r["task"] for r in mine if r["answer"] == "wrong answer")
+        ans_by_task = {t: passes_by_task[t] + wrong_by_task.get(t, 0) for t in passes_by_task}
+        # One resampled task list serves numerator and denominator together.
+        rng = random.Random(20261211)
+        keys = sorted(ans_by_task)
+        draws = []
+        for _ in range(10000):
+            sample = [rng.choice(keys) for _ in keys]
+            draws.append(sum(passes_by_task[t] for t in sample) / sum(ans_by_task[t] for t in sample))
+        draws.sort()
+        print(f"{m} pass rate where an answer was produced: {sum(passes_by_task.values())}/{sum(ans_by_task.values())} "
+              f"({sum(passes_by_task.values()) / sum(ans_by_task.values()):.0%}) whole-task bootstrap 95% interval "
+              f"[{draws[250]:.0%}, {draws[9749]:.0%}].")
 
     block_of = {trial: block for block, ids in trial_ids.items() for trial in ids}
     # block_of keys are "ember-2.4.3/block-NN-...": the repetition is the NN field of the block name.
