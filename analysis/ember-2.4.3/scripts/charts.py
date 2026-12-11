@@ -170,7 +170,9 @@ def main():
     # panel_captions), six panels. The cost panel prices Ember at list (see above);
     # every per-trial panel says so in its title.
     # Two rows of three panels: solve rates and cost on top, time/requests/throughput below.
-    fig, grid = plt.subplots(4, 3, figsize=(16.5, 9.2), height_ratios=(5, 1.3, 5, 1.3), layout="constrained")
+    # Square total: with three columns and two panel rows, each panel ends up taller
+    # than wide (portrait), unlike the previous landscape single-row layout.
+    fig, grid = plt.subplots(4, 3, figsize=(14, 14), height_ratios=(5, 1.8, 5, 1.8), layout="constrained")
     axes = list(grid[0]) + list(grid[2])
     caption_axes = list(grid[1]) + list(grid[3])
     order = [(DEEPSEEK, "DeepSeek\n(high)", analyse.COLORS[0]), (EMBER, "Muse Ember\n(max)", analyse.COLORS[1])]
