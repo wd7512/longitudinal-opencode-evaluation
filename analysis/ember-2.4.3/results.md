@@ -91,9 +91,15 @@ Muse Ember requests: 2,582; upstream status {'ok': 2578, 'client_disconnect': 2,
 
 DeepSeek (waves, 2.4.3 arm) requests: 5,867; upstream status {'ok': 5837, 'rate_limited': 17, 'client_disconnect': 4, 'stalled': 4, 'truncated': 1, 'transport_error': 4}; model reported {'deepseek-v4.1-flash': 5842, None: 25}.
 
+## Further checks (2026-12-11)
+
+- **Reasoning setting.** Every Muse Ember request carried no `reasoning_effort`; every DeepSeek request carried `"high"`. Probing the free route directly (same question, effort unset, `low`, `high`, `max`), every request returned 200 and the reported reasoning tokens did not follow the setting (228–337 tokens on an easy question, with unset and `high` each twice). The route accepts the parameter and appears to ignore it, so the model ran at whatever effort the route serves, which is not low: with no setting, a hard question used all 20,000 output tokens on reasoning without answering. Artificial Analysis rates Muse Ember 1.1 at its **max** setting (Intelligence Index 41 against 32 for DeepSeek V4.1 Flash); whether this route serves that setting cannot be told from here.
+- **Runaway output.** 9 Muse Ember responses, in 7 trials, ran to the full 256,000-token output limit (finish reason `length`), each with 0.6–1.7 million characters of visible output, in 8–10 minutes each (84 minutes in all). 5 of those trials still passed; 2 failed (httpx-streaming-json-iteration in block 02-09, pypi-server in block 04-19). DeepSeek had 5 responses over 30,000 tokens across all of waves 1 and 2. This is the model, or its free route, looping; it costs at most 2 passes here.
+- **Stability within the run.** Passes per repetition (each covers all 20 tasks): 10, 11, 7, 10, 10, spread over 2026-12-09 to 12-11. No sign of drift during the run.
+
 ## Caveats
 
 - **Different dates.** DeepSeek ran 2026-12-04 to 12-08, Muse Ember 12-09 to 12-11. The models were not interleaved in blocks, so a change in either provider between the runs would not be visible here. The dashboard's model drift monitor shows DeepSeek's serving stable through 12-08.
-- **Different settings by design.** DeepSeek used variant `high`; Muse Ember used its provider defaults (its route refuses `reasoningEffort`). OpenCode 2.4.3 also gives Muse Ember a longer system prompt (about 17,000 characters against 12,000–13,000 for DeepSeek), its own choice per model.
+- **Different settings by design.** DeepSeek used variant `high`; Muse Ember used its provider defaults (its route accepts but ignores `reasoning_effort`; see Further checks). OpenCode 2.4.3 also gives Muse Ember a longer system prompt (about 17,000 characters against 12,000–13,000 for DeepSeek), its own choice per model.
 - **Not paired.** The intervals resample tasks, not blocks; there is no block-level McNemar test as in the waves.
-- **Free tier.** The model is `muse-ember-1.1-free`. A paid tier, if different, may score differently.
+- **Free tier.** The model is `muse-ember-1.1-free`. Public benchmarks rate Muse Ember 1.1 above DeepSeek V4.1 Flash at max effort; this result is for the free route at the effort it serves, and does not show which of setting, route or harness explains the difference. A run at max effort on a route that honours it would.
