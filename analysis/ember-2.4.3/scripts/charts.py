@@ -202,6 +202,21 @@ def main():
         ("Model requests per trial", "requests", "{x:.0f}", (100, 20)),
         ("tok/s per trial", "output_rate", "{x:.0f} tok/s", (300, 50)),
     ]
+    def median_arrow(ax, y_deepseek, y_ember):
+        """Tiny red arrow from the DeepSeek estimate/median (left) to Muse Ember's
+        (right), labelled with their ratio (Ember / DeepSeek)."""
+        ratio = y_ember / y_deepseek
+        ax.annotate(
+            "", xy=(1, y_ember), xytext=(0, y_deepseek),
+            arrowprops=dict(arrowstyle="-|>", color=plots.SLOTS[7], linewidth=1.3, shrinkA=3, shrinkB=3, zorder=5),
+            zorder=5,
+        )
+        ax.text(
+            0.5, (y_deepseek + y_ember) / 2, f"×{ratio:.2f}", ha="center", va="bottom",
+            fontsize=8.5, color=plots.SLOTS[7], fontweight="bold", zorder=6,
+            bbox=dict(boxstyle="round,pad=0.18", facecolor=plots.SURFACE, alpha=0.65, edgecolor="none"),
+        )
+
     for ax, (title, metric, tick_fmt, box) in zip(axes, panels3, strict=True):
         ax.set_title(title, loc="center", fontsize=13, pad=19)
         ax.set_axisbelow(True)
@@ -218,6 +233,7 @@ def main():
             ax.yaxis.set_major_locator(MultipleLocator(0.2))
             for x, iv in enumerate(ivs):
                 ax.annotate(f"{iv.point:.1%}", (x, iv.lo * 0.78), ha="center", va="center", fontsize=12, fontweight="bold")
+            median_arrow(ax, ivs[0].point, ivs[1].point)
 
         else:
             cap, step = box
@@ -226,6 +242,7 @@ def main():
                 for arm, _label, _color in order
             ]
             analyse.trial_boxplots(ax, groups, colors=[c for _a, _l, c in order], cap=cap, tick_step=step)
+            median_arrow(ax, statistics.median(groups[0]), statistics.median(groups[1]))
         ax.set_xlabel("")  # as in analyse.workflow_summary: trial_boxplots sets one, the caption row replaces it
         ax.set_xlim(-0.48, len(order) - 1 + 0.48)
         ax.yaxis.set_major_formatter(StrMethodFormatter(tick_fmt))
