@@ -1,6 +1,8 @@
 """Write site/data.json (Python 3.11+, stdlib).
 
-- releases and every valid scored trial in evidence/wave-*/;
+- releases and every valid scored trial in evidence/wave-*/ and evidence/oc-*/ (single-release studies run
+  later with the same model, variant, tasks and HRR; the site matches them to the waves by task and
+  repetition);
 - monitor: per UTC day and release, medians of the model requests of every committed run of the
   site's model (any evidence/<study>/ whose study.toml names it), to watch the hosted model for drift.
 """
@@ -22,7 +24,7 @@ def main():
     releases = tomllib.loads((ROOT / "inputs/releases.toml").read_text())["release"]
     versions = {r["tag"].removeprefix("v") for r in releases}
     trials, settings = [], set()
-    for wave in sorted((ROOT / "evidence").glob("wave-*")):
+    for wave in sorted(p for p in (ROOT / "evidence").iterdir() if p.is_dir() and p.name.startswith(("wave-", "oc-"))):
         study = tomllib.loads((ROOT / "inputs/studies" / wave.name / "study.toml").read_text())
         settings.add((study["model"], study["variant"]))
         for path in sorted(wave.glob("block-*/*/trials.jsonl")):
@@ -31,7 +33,7 @@ def main():
                     continue
                 labels = t["labels"] or []
                 trials.append({
-                    "wave": wave.name, "block": path.parent.parent.name, "task": t["task"],
+                    "wave": wave.name, "block": path.parent.parent.name, "rep": int(path.parent.parent.name.split("-")[1]), "task": t["task"],
                     "version": t["arm"].removeprefix("oc-"), "pass": int(t["reward"] == 1.0),
                     "no_request": "no_requests" in labels, "timed_out": "timed_out" in labels,
                     "minutes": round((t["agent_wall_s"] or 0) / 60, 2), "cost": t["cost_usd_estimate"] or 0,

@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <main>
   <h1>Benchmarking OpenCode releases</h1>
   <p class="lede">Does a newer OpenCode release solve more tasks? Every release runs the same offline tasks with the same model,
-    side by side on one machine. All numbers are computed from the <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
+    on one machine. All numbers are computed from the <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
   <p id="sample" class="sample" aria-live="polite"></p>
-  <p class="muted">Charts compare only blocks in which every release reached the model. <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-2/results.md">Full results, including startup failures</a>.</p>
+  <p class="muted">OpenCode 2.5.1 came out after the main runs (3–8 December), so it ran on its own on 10–11 December, on the
+    same tasks, machine, model setting and runner version; it is matched to the other releases by task and repetition rather than run
+    beside them in the same block. Charts compare only task repetitions in which every release reached the model. <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-2/results.md">Full results, including startup failures</a>.</p>
   <section class="card skinny">
     <h2 class="small">Pass rate by release</h2><p class="muted">Share of trials passed. Intervals are in the Pareto chart and the release table.</p>
     <figure id="rate"></figure>
@@ -37,8 +39,8 @@
   <section>
     <h2 id="pair-title">Head to head</h2>
     <p class="filters"><label>Compare <select id="pa"></select></label><label>with <select id="pb"></select></label></p>
-    <p class="muted">All rows use the same matched blocks, with every release tested on one task per block. For the paired test, only blocks where
-      exactly one of them passed carry information.</p>
+    <p class="muted">All rows use the same matched task repetitions. For the paired test, only those where exactly one of them passed
+      carry information.</p>
     <div class="wrap"><table id="pair" class="vs" aria-labelledby="pair-title"></table></div>
     <div id="verdict" aria-live="polite"></div>
   </section>
@@ -71,6 +73,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

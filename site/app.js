@@ -179,7 +179,7 @@ let data, axis = "cost", pick = [], driftMetric = "probe:tokens";
 function render() {
   if (data.monitor) drift(driftMetric);
   const versions = data.releases.map((r) => r.version);
-  const grouped = Object.values(Object.groupBy(data.trials, (t) => t.wave + "/" + t.block));
+  const grouped = Object.values(Object.groupBy(data.trials, (t) => t.task + "/" + t.rep));
   const matched = grouped.filter((rows) => rows.length === versions.length && versions.every((v) => rows.some((t) => t.version === v && !t.no_request)));
   const trials = matched.flat();
   const blocks = matched.map((rows) => Object.fromEntries(rows.map((t) => [t.version, t])));
@@ -196,7 +196,7 @@ function render() {
       minutes: median(kept.map((t) => t.minutes)), minutesCi: bootstrap(kept, (ts) => median(ts.map((t) => t.minutes))) }];
   }));
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
-  $("sample").textContent = `${tasks.length} tasks · ${blocks.length} matched blocks · ${trials.length} trials`;
+  $("sample").textContent = `${tasks.length} tasks · ${blocks.length} matched task repetitions · ${trials.length} trials`;
   $("subtitle").textContent = "Vertical lines show 95% bootstrap intervals (2,000 resamples of whole tasks). " +
     "Grey line: the frontier, releases that no other release beats on both pass rate and " + (axis === "cost" ? "cost." : "time.");
   $("chart-title").textContent = `Pass rate against ${axis === "cost" ? "cost" : "time"}`;
@@ -229,18 +229,18 @@ function render() {
     table("pair", ["", head(A), head(B)], [
       ["Passed", a.k + "/" + a.n + " (" + pct(a.rate) + ")", b.k + "/" + b.n + " (" + pct(b.rate) + ")"],
       ["95% interval", `${pct(a.ci[0])}–${pct(a.ci[1])}`, `${pct(b.ci[0])}–${pct(b.ci[1])}`],
-      ["Blocks only this release passed", `${oA}`, `${oB}`],
+      ["Repetitions only this release passed", `${oA}`, `${oB}`],
       ["Tasks where this release passed more", `${tA}`, `${tB}`],
-      ["Blocks both passed", shared(r.both)],
-      ["Blocks neither passed", shared(r.neither)],
+      ["Repetitions both passed", shared(r.both)],
+      ["Repetitions neither passed", shared(r.neither)],
       ["Median agent time", `${a.minutes.toFixed(1)} min`, `${b.minutes.toFixed(1)} min`],
       ["Est. cost per trial", money(a.cost), money(b.cost)],
     ]);
     const better = oA > oB ? A : B;
-    const verdict = r.holm < 0.05 ? `${better} passes more often, at the block level after correcting for all six pairs.`
-      : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear after correcting for all six pairs.`;
+    const verdict = r.holm < 0.05 ? `${better} passes more often, per task repetition, after correcting for all ${pairs.length} pairs.`
+      : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear after correcting for all ${pairs.length} pairs.`;
     $("verdict").replaceChildren(el("p", verdict, { class: "verdict" }),
-      el("p", `Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the six pairs p = ${pv(r.holm)}. Repeats of the same task are not independent.`, { class: "muted" }));
+      el("p", `Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the ${pairs.length} pairs p = ${pv(r.holm)}. Repeats of the same task are not independent.`, { class: "muted" }));
   }
 
   table("tasks", ["Task", ...versions], tasks.map((task) => [task, ...versions.map((v) => {
