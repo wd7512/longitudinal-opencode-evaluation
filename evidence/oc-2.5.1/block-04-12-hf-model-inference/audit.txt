@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 hf-model-inference__koDzUcC requests=17 effort={'high': 17} finish={'stop': 2, 'tool_calls': 15} usage=17/17 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__EzDinV8 requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

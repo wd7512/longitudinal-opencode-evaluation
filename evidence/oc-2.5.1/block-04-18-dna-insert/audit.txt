@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 dna-insert__d2aMKj3 requests=29 effort={'high': 29} finish={'tool_calls': 27, 'stop': 2} usage=29/29 reward=0.0 oom=None
+ok canary-job oc-2.5.1 say-hello__7yJauAK requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+audit=pass

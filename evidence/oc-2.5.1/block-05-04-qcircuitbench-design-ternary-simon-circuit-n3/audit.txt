@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 qcircuitbench-design-ternary-sim__jRid97L requests=34 effort={'high': 34} finish={'stop': 2, 'tool_calls': 32} usage=34/34 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__z4tNgpT requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+audit=pass

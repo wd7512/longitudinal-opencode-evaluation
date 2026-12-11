@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 httpx-streaming-json-iteration__gm3gtPU requests=59 effort={'high': 59} finish={'tool_calls': 57, 'stop': 2} usage=59/59 reward=0.0 oom=None
+ok canary-job oc-2.5.1 say-hello__oWQmQh6 requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

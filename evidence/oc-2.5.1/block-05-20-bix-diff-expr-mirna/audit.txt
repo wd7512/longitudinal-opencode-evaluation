@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 bix-diff-expr-mirna__ioYb4gd requests=20 effort={'high': 20} finish={'tool_calls': 18, 'stop': 2} usage=20/20 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__vVXyXbN requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

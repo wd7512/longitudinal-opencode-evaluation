@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 dacode-predict-essay-scores__YccXejw requests=27 effort={'high': 27} finish={'tool_calls': 25, 'stop': 2} usage=27/27 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__7tyUBwW requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

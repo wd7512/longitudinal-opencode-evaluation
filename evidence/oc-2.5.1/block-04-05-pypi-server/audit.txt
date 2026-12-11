@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 pypi-server__8ARY6S5 requests=9 effort={'high': 9} finish={'stop': 2, 'tool_calls': 7} usage=9/9 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__DQLCNPd requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

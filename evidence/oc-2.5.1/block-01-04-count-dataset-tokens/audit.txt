@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 count-dataset-tokens__QzefkQw requests=33 effort={'high': 33} finish={'tool_calls': 31, 'stop': 2} usage=33/33 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__GqZW3dv requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+audit=pass

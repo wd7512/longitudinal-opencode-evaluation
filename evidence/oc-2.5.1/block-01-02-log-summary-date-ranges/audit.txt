@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 log-summary-date-ranges__2unvfZY requests=6 effort={'high': 6} finish={'stop': 2, 'tool_calls': 4} usage=6/6 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__EY4Fqoi requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

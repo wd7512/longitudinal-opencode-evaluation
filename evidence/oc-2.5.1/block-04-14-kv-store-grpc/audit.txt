@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 kv-store-grpc__HaWqPQE requests=10 effort={'high': 10} finish={'tool_calls': 8, 'stop': 2} usage=10/10 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__TENgdt6 requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+audit=pass

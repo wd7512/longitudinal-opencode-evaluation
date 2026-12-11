@@ -1,0 +1,3 @@
+ok harbor-job oc-2.5.1 etree-xml-diff-patch__YhCfYU8 requests=29 effort={'high': 29} finish={'tool_calls': 27, 'stop': 2} usage=29/29 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__EGevatt requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

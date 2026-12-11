@@ -1,0 +1,27 @@
+{"pid":2072801,"t":1796965280.6201227,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-95428/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796965280.6205573,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796965280.6206174,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796965280.6206558,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796965280.6206884,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796965280.620719,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796965280.620746,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796965280.6207726,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796965280.6207995,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796965280.6208253,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796965280.6208508,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796965280.6208782,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796965280.6209052,"type":"launch_check"}
+{"detail":"required_memory_mb=36864 fits Docker memory; concurrency=1, max_task_memory_mb=32768, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796965280.6209319,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796965280.620958,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796965280.6209838,"type":"launch_check"}
+{"detail":"task container networking supports the job concurrency","name":"host_network_concurrency","ok":true,"t":1796965280.62101,"type":"launch_check"}
+{"detail":"no shared-port evidence needed","name":"host_ports_evidence","ok":true,"t":1796965280.6210363,"type":"launch_check"}
+{"command":"/tmp/loe-study-95428/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/oc-2.5.1/oc-2.5.1-block-04-16-torch-tensor-parallelism-20261211T050120620123Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/oc-2.5.1/oc-2.5.1-block-04-16-torch-tensor-parallelism-20261211T050120620123Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/oc-2.5.1/oc-2.5.1-block-04-16-torch-tensor-parallelism-20261211T050120620123Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796965281.1368203,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796965309.425182,"type":"harbor_exit"}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796965309.4255655,"task":"say-hello","trial":"say-hello__JKLvtPQ","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796965309.428832,"time":"2026-12-11T20:42:42+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-95428/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/oc-2.5.1/oc-2.5.1-block-04-16-torch-tensor-parallelism-20261211T050120620123Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/oc-2.5.1/oc-2.5.1-block-04-16-torch-tensor-parallelism-20261211T050120620123Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/oc-2.5.1/oc-2.5.1-block-04-16-torch-tensor-parallelism-20261211T050120620123Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-11T20:42:42+00:00","job":"main","pass":0,"t":1796965309.429781,"type":"harbor_start"}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796965569.4983172,"task":"torch-tensor-parallelism","trial":"torch-tensor-parallelism__Am9qdwg","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1796965574.503976,"type":"harbor_exit"}
+{"t":1796965574.613392,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":1,"slots_incomplete":0,"t":1796965574.6163528,"type":"finish"}
