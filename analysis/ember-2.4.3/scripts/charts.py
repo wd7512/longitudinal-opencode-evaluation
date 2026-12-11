@@ -167,10 +167,25 @@ def main():
     )
 
     # Workflow summary: analyse.py's workflow_summary structure (bars + trial_boxplots +
-    # panel_captions), five panels. The cost panel prices Ember at list (see above);
+    # panel_captions), six panels. The cost panel prices Ember at list (see above);
     # every per-trial panel says so in its title.
-    fig, (axes, caption_axes) = plt.subplots(2, 5, figsize=(20, 5.6), height_ratios=(5, 1.3), layout="constrained")
+    fig, (axes, caption_axes) = plt.subplots(2, 6, figsize=(24, 5.6), height_ratios=(5, 1.3), layout="constrained")
     order = [(DEEPSEEK, "DeepSeek\n(high)", analyse.COLORS[0]), (EMBER, "Muse Ember\n(max)", analyse.COLORS[1])]
+    # Conditional pass rates (answer produced), for the sixth panel: whole-task bootstrap
+    # over tasks of (passes / answer-producing trials), fresh seed per model.
+    fc_rows_early = list(csv.DictReader((ROOT / "analysis/ember-2.4.3/failure-classes.csv").open()))
+    cond_ivs = []
+    for arm, csv_model in [(DEEPSEEK, "deepseek-v4.1-flash-high"), (EMBER, "muse-ember-1.1-free")]:
+        passes_t = {t: sum(r["reward"] == 1.0 for r in by_arm[arm] if r["task"] == t) for t in tasks}
+        wrong_t = collections.Counter(r["task"] for r in fc_rows_early if r["model"] == csv_model and r["answer"] == "wrong answer")
+        ans_t = {t: passes_t[t] + wrong_t.get(t, 0) for t in tasks}
+        iv = task_bootstrap(
+            tasks,
+            lambda ts, p=passes_t, a=ans_t: sum(p[t] for t in ts) / sum(a[t] for t in ts),
+            seed=SEED, resamples=RESAMPLES,
+        )
+        print("conditional pass rate (workflow panel)", arm, iv, f"({sum(passes_t.values())}/{sum(ans_t.values())})")
+        cond_ivs.append(iv)
     # Caps sit above the boxplot whisker tops (requests 86, cost $0.117, output rate 273)
     # so the top of each boxplot is visible instead of clipped at the axis edge; dots
     # above the cap are counted by trial_boxplots' "↑ N more".
@@ -180,13 +195,14 @@ def main():
         ("Model requests per trial", "requests", "{x:.0f}", (100, 20)),
         ("Cost per trial", "cost", "${x:.3f}", (0.15, 0.05)),
         ("tok/s per trial", "output_rate", "{x:.0f} tok/s", (300, 50)),
+        ("Pass rate when answer returned", "conditional", "{x:.0%}", None),
     ]
     for ax, (title, metric, tick_fmt, box) in zip(axes, panels3, strict=True):
         ax.set_title(title, loc="center", fontsize=13, pad=19)
         ax.set_axisbelow(True)
         ax.grid(axis="y")
         if box is None:
-            ivs = [arm_ci(rows, arm, metric, **kw) for arm, _label, _color in order]
+            ivs = cond_ivs if metric == "conditional" else [arm_ci(rows, arm, metric, **kw) for arm, _label, _color in order]
             ax.bar(
                 range(len(order)), [iv.point for iv in ivs], width=0.60,
                 color=[c for _a, _l, c in order],
@@ -218,6 +234,7 @@ def main():
             analyse.BOXPLOT_CAPTION,
             analyse.BOXPLOT_CAPTION + " Muse Ember at list price (\\$0.07/\\$0.002/\\$0.35 per 1M), not its served \\$0.",
             analyse.BOXPLOT_CAPTION + " Rate = completion tokens / total request duration, TTFT included (HRR output_rate_tokens_per_s).",
+            "Answer produced only: Ember 48/75, DeepSeek 63/98 — self-selected subset, not like-for-like.",
         ),
     )
     plots.save(fig, OUT / "workflow-summary")
@@ -273,11 +290,10 @@ def main():
         }.get(r["ended"], "No answer — crash/kill")
 
     # Segment order left→right: Passed, the no-answer classes by how the trial ended,
-    # then Wrong answer on the right. Colours follow the workflow-summary pastel
-    # palette (analyse.COLORS blue/salmon) with plots amber/greys, rather than
-    # saturated slot colours, so both charts share one scheme.
+    # then Wrong answer on the right. Colours are semantic, from plots' slot palette:
+    # Passed green, no-answer in orange/amber/dark-grey by how it ended, Wrong answer red.
     cats = ["Passed", "No answer — agent ended its turn", "No answer — time limit", "No answer — crash/kill", "Wrong answer"]
-    cat_cols = [analyse.COLORS[0], analyse.COLORS[2], plots.SLOTS[3], plots.TEXT_2, plots.REFERENCE]
+    cat_cols = [plots.SLOTS[2], plots.SLOTS[1], plots.SLOTS[3], plots.TEXT_2, plots.SLOTS[7]]
     fc_counts = {}
     for arm, csv_model in [(EMBER, "muse-ember-1.1-free"), (DEEPSEEK, "deepseek-v4.1-flash-high")]:
         cnt = collections.Counter(fc_category(r) for r in fc_rows if r["model"] == csv_model)
