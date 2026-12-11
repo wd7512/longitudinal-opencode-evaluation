@@ -97,6 +97,33 @@ DeepSeek (waves, 2.4.3 arm) requests: 5,867; upstream status {'ok': 5837, 'rate_
 - **Runaway output.** 9 Muse Ember responses, in 7 trials, ran to the full 256,000-token output limit (finish reason `length`), each with 0.6–1.7 million characters of visible output, in 8–10 minutes each (84 minutes in all). 5 of those trials still passed; 2 failed (httpx-streaming-json-iteration in block 02-09, pypi-server in block 04-19). DeepSeek had 5 responses over 30,000 tokens across all of waves 1 and 2. This is the model, or its free route, looping; it costs at most 2 passes here.
 - **Stability within the run.** Passes per repetition (each covers all 20 tasks): 10, 11, 7, 10, 10, spread over 2026-12-09 to 12-11. No sign of drift during the run.
 
+## Failure classes (2026-12-11)
+
+Every failed trial of both models, classified from the tests' own output and HRR's trial labels
+only (no reading of agent text): [`failure-classes.csv`](failure-classes.csv), one row per failed
+trial, written by [`scripts/classify_failures.py`](scripts/classify_failures.py) from the run
+folders on scratch (the test outputs are not in the committed bundles). "No answer" means the
+task's required output was absent when the tests ran (a file not written, a program not installed,
+a server not listening); the rule per task is in the script. "Wrong answer" means it was present and
+the tests failed.
+
+| | Muse Ember | DeepSeek (high) |
+|---|---|---|
+| Passed | 48 | 63 |
+| Wrong answer | 27 | 35 |
+| No answer, the agent ended its own turn | 19 | 0 |
+| No answer, time limit | 4 | 1 |
+| No answer, crash or kill | 2 (#299) | 1 (memory watchdog) |
+
+Muse Ember's 19 trials that ended without the required output are spread over 7 tasks:
+`/app/primers.fasta` (dna-insert, 4), the macro file (large-scale-text-editing, 4),
+`submission.csv` (dacode, 5), `/app/answer.txt` (count-dataset-tokens, 2), `povray` not installed
+(build-pov-ray, 2), a server not running (nginx, 1) and `solution.py` (qcircuitbench, 1). DeepSeek
+has none. Among trials where a model did produce an answer, the pass rates are the same: Muse Ember
+48 of 75 (64%), DeepSeek 63 of 98 (64%). The gap between the models is the trials where Muse Ember
+stopped without producing anything. Those trials are not a random sample of tasks, so the equal
+rates are not a like-for-like accuracy comparison.
+
 ## Caveats
 
 - **Different dates.** DeepSeek ran 2026-12-04 to 12-08, Muse Ember 12-09 to 12-11. The models were not interleaved in blocks, so a change in either provider between the runs would not be visible here. The dashboard's model drift monitor shows DeepSeek's serving stable through 12-08.

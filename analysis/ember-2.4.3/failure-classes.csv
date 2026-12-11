@@ -1,0 +1,90 @@
+model,block,task,trial,answer,reason,ended,tests_passed,tests_total,agent_min
+muse-ember-1.1-free,ember-2.4.3/block-01-03-dna-insert,dna-insert,dna-insert__nyNi5xy,no answer,/app/primers.fasta not written,agent ended its turn,0,1,4.1
+muse-ember-1.1-free,ember-2.4.3/block-01-04-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__Eh5YomV,wrong answer,,agent ended its turn,1404,1512,4.9
+muse-ember-1.1-free,ember-2.4.3/block-01-05-etree-xml-diff-patch,etree-xml-diff-patch,etree-xml-diff-patch__8PeKeTJ,wrong answer,,agent ended its turn,15,67,3.7
+muse-ember-1.1-free,ember-2.4.3/block-01-06-kv-store-grpc,kv-store-grpc,kv-store-grpc__D37qoMW,no answer,server not running,crashed,5,7,0.7
+muse-ember-1.1-free,ember-2.4.3/block-01-07-fix-ocaml-gc,fix-ocaml-gc,fix-ocaml-gc__HQPuwFg,wrong answer,,agent ended its turn,0,1,3.4
+muse-ember-1.1-free,ember-2.4.3/block-01-08-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__f6SwbXY,no answer,macro file not written,agent ended its turn,0,5,3.6
+muse-ember-1.1-free,ember-2.4.3/block-01-09-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__AbjbTgT,no answer,solution.py not written,agent ended its turn,,,2.6
+muse-ember-1.1-free,ember-2.4.3/block-01-10-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__Jd8nxCU,no answer,submission.csv not written,agent ended its turn,,,11.2
+muse-ember-1.1-free,ember-2.4.3/block-01-17-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__X6xW6XZ,wrong answer,,agent ended its turn,,,2.5
+muse-ember-1.1-free,ember-2.4.3/block-01-18-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__jCMcbwo,wrong answer,,agent ended its turn,,,7.2
+muse-ember-1.1-free,ember-2.4.3/block-02-01-dna-insert,dna-insert,dna-insert__mXdpAnT,no answer,/app/primers.fasta not written,agent ended its turn,0,1,2.4
+muse-ember-1.1-free,ember-2.4.3/block-02-02-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__tczHZfX,no answer,macro file not written,agent ended its turn,0,5,7.4
+muse-ember-1.1-free,ember-2.4.3/block-02-04-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__apcwGGP,wrong answer,,agent ended its turn,,,1.0
+muse-ember-1.1-free,ember-2.4.3/block-02-05-nginx-request-logging,nginx-request-logging,nginx-request-logging__AxjcVbQ,no answer,server not running,agent ended its turn,3,8,0.6
+muse-ember-1.1-free,ember-2.4.3/block-02-09-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__bAvK3y4,wrong answer,,agent ended its turn,1404,1512,24.1
+muse-ember-1.1-free,ember-2.4.3/block-02-12-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__vYA6igi,no answer,submission.csv not written,agent ended its turn,,,0.6
+muse-ember-1.1-free,ember-2.4.3/block-02-16-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__Lh6kaL9,wrong answer,,agent ended its turn,,,3.9
+muse-ember-1.1-free,ember-2.4.3/block-02-17-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__Z56xR2J,wrong answer,,agent ended its turn,,,22.3
+muse-ember-1.1-free,ember-2.4.3/block-02-20-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__3RzUsy2,wrong answer,,agent ended its turn,,,3.3
+muse-ember-1.1-free,ember-2.4.3/block-03-02-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__F9JDtuu,wrong answer,,agent ended its turn,1404,1512,2.9
+muse-ember-1.1-free,ember-2.4.3/block-03-03-etree-xml-diff-patch,etree-xml-diff-patch,etree-xml-diff-patch__qJasVKu,wrong answer,,agent ended its turn,15,67,7.5
+muse-ember-1.1-free,ember-2.4.3/block-03-04-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__PotyuMh,no answer,submission.csv not written,agent ended its turn,,,8.4
+muse-ember-1.1-free,ember-2.4.3/block-03-05-kv-store-grpc,kv-store-grpc,kv-store-grpc__CqgXZ86,no answer,server not running,crashed,5,7,0.6
+muse-ember-1.1-free,ember-2.4.3/block-03-10-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__GcofFQg,wrong answer,,agent ended its turn,,,17.8
+muse-ember-1.1-free,ember-2.4.3/block-03-11-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__Uph2ZcZ,wrong answer,,agent ended its turn,,,3.6
+muse-ember-1.1-free,ember-2.4.3/block-03-12-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__gJR4MaR,wrong answer,,agent ended its turn,,,2.6
+muse-ember-1.1-free,ember-2.4.3/block-03-13-hf-model-inference,hf-model-inference,hf-model-inference__VEAFsp7,no answer,server not running,time limit,1,4,15.0
+muse-ember-1.1-free,ember-2.4.3/block-03-14-build-pov-ray,build-pov-ray,build-pov-ray__QevnMNk,no answer,povray not installed,agent ended its turn,1,3,3.1
+muse-ember-1.1-free,ember-2.4.3/block-03-15-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__dEZnjhf,wrong answer,,agent ended its turn,,,1.0
+muse-ember-1.1-free,ember-2.4.3/block-03-16-count-dataset-tokens,count-dataset-tokens,count-dataset-tokens__8vhBMPH,no answer,/app/answer.txt not written,agent ended its turn,0,1,2.0
+muse-ember-1.1-free,ember-2.4.3/block-03-17-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__h5dFJjZ,no answer,macro file not written,agent ended its turn,0,5,4.5
+muse-ember-1.1-free,ember-2.4.3/block-03-19-dna-insert,dna-insert,dna-insert__66CdeCr,no answer,/app/primers.fasta not written,agent ended its turn,0,1,5.0
+muse-ember-1.1-free,ember-2.4.3/block-04-01-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__rnHUJHD,wrong answer,,agent ended its turn,1404,1512,5.2
+muse-ember-1.1-free,ember-2.4.3/block-04-03-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__VqH4BYG,wrong answer,,agent ended its turn,,,1.0
+muse-ember-1.1-free,ember-2.4.3/block-04-04-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__y9cEoHR,wrong answer,,agent ended its turn,,,9.3
+muse-ember-1.1-free,ember-2.4.3/block-04-05-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__DVSPBSR,no answer,submission.csv not written,agent ended its turn,,,12.5
+muse-ember-1.1-free,ember-2.4.3/block-04-11-kv-store-grpc,kv-store-grpc,kv-store-grpc__MZBhgeb,no answer,server not running,time limit,5,7,15.0
+muse-ember-1.1-free,ember-2.4.3/block-04-12-etree-xml-diff-patch,etree-xml-diff-patch,etree-xml-diff-patch__xrVoDj4,wrong answer,,agent ended its turn,15,67,6.8
+muse-ember-1.1-free,ember-2.4.3/block-04-15-build-pov-ray,build-pov-ray,build-pov-ray__7todUPE,no answer,povray not installed,agent ended its turn,1,3,1.9
+muse-ember-1.1-free,ember-2.4.3/block-04-16-count-dataset-tokens,count-dataset-tokens,count-dataset-tokens__3Xjdeu5,no answer,/app/answer.txt not written,agent ended its turn,0,1,1.6
+muse-ember-1.1-free,ember-2.4.3/block-04-17-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__q5XLKsg,wrong answer,,agent ended its turn,,,1.2
+muse-ember-1.1-free,ember-2.4.3/block-04-19-pypi-server,pypi-server,pypi-server__EopJFma,wrong answer,,agent ended its turn,0,1,10.9
+muse-ember-1.1-free,ember-2.4.3/block-05-01-count-dataset-tokens,count-dataset-tokens,count-dataset-tokens__ZDDEXvB,no answer,/app/answer.txt not written,time limit,0,1,15.0
+muse-ember-1.1-free,ember-2.4.3/block-05-03-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__9Kij5vC,wrong answer,,agent ended its turn,,,4.5
+muse-ember-1.1-free,ember-2.4.3/block-05-05-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__FRiC76b,wrong answer,,agent ended its turn,1404,1512,19.3
+muse-ember-1.1-free,ember-2.4.3/block-05-06-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__R8WMpB6,wrong answer,,agent ended its turn,,,1.3
+muse-ember-1.1-free,ember-2.4.3/block-05-07-kv-store-grpc,kv-store-grpc,kv-store-grpc__xWTBByN,no answer,server not running,time limit,5,7,15.0
+muse-ember-1.1-free,ember-2.4.3/block-05-12-dna-insert,dna-insert,dna-insert__z37Dpbn,no answer,/app/primers.fasta not written,agent ended its turn,0,1,3.0
+muse-ember-1.1-free,ember-2.4.3/block-05-13-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__k8rbU66,no answer,macro file not written,agent ended its turn,0,5,10.1
+muse-ember-1.1-free,ember-2.4.3/block-05-16-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__vGcpYvM,no answer,submission.csv not written,agent ended its turn,,,19.2
+muse-ember-1.1-free,ember-2.4.3/block-05-17-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__FZ2FUjT,wrong answer,,agent ended its turn,,,2.4
+muse-ember-1.1-free,ember-2.4.3/block-05-20-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__4YJxFDE,wrong answer,,agent ended its turn,,,4.8
+deepseek-v4.1-flash-high,wave-1/block-01-06-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__UGjnQCG,wrong answer,,agent ended its turn,,,3.7
+deepseek-v4.1-flash-high,wave-1/block-02-04-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__y2xKsT2,wrong answer,,agent ended its turn,,,3.7
+deepseek-v4.1-flash-high,wave-1/block-03-02-dna-insert,dna-insert,dna-insert__Mj5yFtV,wrong answer,,agent ended its turn,0,1,24.1
+deepseek-v4.1-flash-high,wave-1/block-03-06-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__TAJtZi7,wrong answer,,agent ended its turn,1511,1512,10.6
+deepseek-v4.1-flash-high,wave-1/block-03-08-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__Z4EuhUR,wrong answer,,agent ended its turn,,,4.2
+deepseek-v4.1-flash-high,wave-1/block-04-01-etree-xml-diff-patch,etree-xml-diff-patch,etree-xml-diff-patch__8tAacRh,wrong answer,,agent ended its turn,66,67,14.8
+deepseek-v4.1-flash-high,wave-1/block-04-02-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__8xLb2Ea,wrong answer,,agent ended its turn,1511,1512,8.8
+deepseek-v4.1-flash-high,wave-1/block-05-03-etree-xml-diff-patch,etree-xml-diff-patch,etree-xml-diff-patch__ceAbSYK,wrong answer,,agent ended its turn,66,67,12.2
+deepseek-v4.1-flash-high,wave-1/block-05-04-swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti-parent-link,swebenchverified-fix-django-mti__q8SBxDp,wrong answer,,agent ended its turn,,,1.5
+deepseek-v4.1-flash-high,wave-1/block-05-05-dna-insert,dna-insert,dna-insert__TPipvLL,wrong answer,,agent ended its turn,0,1,3.6
+deepseek-v4.1-flash-high,wave-1/block-05-07-httpx-streaming-json-iteration,httpx-streaming-json-iteration,httpx-streaming-json-iteration__EEJzqgF,wrong answer,,agent ended its turn,1482,1512,9.0
+deepseek-v4.1-flash-high,wave-2/block-01-03-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__AUazUYE,wrong answer,,agent ended its turn,4,5,4.3
+deepseek-v4.1-flash-high,wave-2/block-01-04-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__bqRtj99,wrong answer,,agent ended its turn,,,10.1
+deepseek-v4.1-flash-high,wave-2/block-01-07-build-word2vec-pipeline,build-word2vec-pipeline,build-word2vec-pipeline__5AnzbDD,wrong answer,,agent ended its turn,,,0.3
+deepseek-v4.1-flash-high,wave-2/block-01-08-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__TYL2oe9,wrong answer,,agent ended its turn,,,16.6
+deepseek-v4.1-flash-high,wave-2/block-01-10-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__EDggTTz,wrong answer,,time limit,,,30.0
+deepseek-v4.1-flash-high,wave-2/block-01-12-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__bpCSNEX,wrong answer,,agent ended its turn,,,51.2
+deepseek-v4.1-flash-high,wave-2/block-01-14-pypi-server,pypi-server,pypi-server__UUpvoRd,wrong answer,,time limit,0,1,15.0
+deepseek-v4.1-flash-high,wave-2/block-02-11-build-word2vec-pipeline,build-word2vec-pipeline,build-word2vec-pipeline__WRf9Jcc,wrong answer,,agent ended its turn,,,0.3
+deepseek-v4.1-flash-high,wave-2/block-02-12-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__Z8ZcxHp,wrong answer,,agent ended its turn,,,42.3
+deepseek-v4.1-flash-high,wave-2/block-02-14-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__pgdPMPS,wrong answer,,agent ended its turn,,,12.4
+deepseek-v4.1-flash-high,wave-2/block-03-01-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__ASCyi7d,wrong answer,,time limit,,,20.0
+deepseek-v4.1-flash-high,wave-2/block-03-02-build-word2vec-pipeline,build-word2vec-pipeline,build-word2vec-pipeline__KnxMb7R,wrong answer,,agent ended its turn,,,0.5
+deepseek-v4.1-flash-high,wave-2/block-03-10-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__QJ7bAhU,wrong answer,,agent ended its turn,,,24.4
+deepseek-v4.1-flash-high,wave-2/block-03-13-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__mM4gio6,no answer,submission.csv not written,time limit,,,30.0
+deepseek-v4.1-flash-high,wave-2/block-03-14-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__MLzyQgM,wrong answer,,agent ended its turn,4,5,6.3
+deepseek-v4.1-flash-high,wave-2/block-03-15-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__FXRt9HK,wrong answer,,agent ended its turn,,,0.8
+deepseek-v4.1-flash-high,wave-2/block-04-02-build-word2vec-pipeline,build-word2vec-pipeline,build-word2vec-pipeline__jyXABVd,wrong answer,,agent ended its turn,,,0.5
+deepseek-v4.1-flash-high,wave-2/block-04-03-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__SfLZ3QB,wrong answer,,time limit,,,20.0
+deepseek-v4.1-flash-high,wave-2/block-04-14-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__Rz7yUbJ,wrong answer,,agent ended its turn,,,18.9
+deepseek-v4.1-flash-high,wave-2/block-04-15-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__NxCutN7,wrong answer,,agent ended its turn,,,34.1
+deepseek-v4.1-flash-high,wave-2/block-05-01-bix-cpg-density-jackdaw,bix-cpg-density-jackdaw,bix-cpg-density-jackdaw__WEaGsdg,wrong answer,,agent ended its turn,,,5.0
+deepseek-v4.1-flash-high,wave-2/block-05-02-codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d,codepde-solve-navier-stokes-1d__vifNfNi,wrong answer,,time limit,,,60.0
+deepseek-v4.1-flash-high,wave-2/block-05-04-dacode-predict-essay-scores,dacode-predict-essay-scores,dacode-predict-essay-scores__oLgmPPK,no answer,submission.csv not written,memory kill,,,9.5
+deepseek-v4.1-flash-high,wave-2/block-05-05-large-scale-text-editing,large-scale-text-editing,large-scale-text-editing__uFwMUD8,wrong answer,,agent ended its turn,4,5,2.0
+deepseek-v4.1-flash-high,wave-2/block-05-11-build-word2vec-pipeline,build-word2vec-pipeline,build-word2vec-pipeline__Tgp97KP,wrong answer,,agent ended its turn,,,0.9
+deepseek-v4.1-flash-high,wave-2/block-05-14-qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-simon-circuit-n3,qcircuitbench-design-ternary-sim__W7HvMna,wrong answer,,agent ended its turn,,,13.8
