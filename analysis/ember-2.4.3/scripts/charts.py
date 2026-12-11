@@ -197,6 +197,15 @@ def main():
             ax.yaxis.set_major_locator(MultipleLocator(0.2))
             for x, iv in enumerate(ivs):
                 ax.annotate(f"{iv.point:.1%}", (x, iv.lo * 0.78), ha="center", va="center", fontsize=12, fontweight="bold")
+            # Semi-transparent block above the bars (whisker tops are at 79%/65%, so the
+            # top of the panel is empty): the failure-class headline, conditional on an
+            # answer being produced. See failure-classes.csv / charts/failure-classes.png.
+            ax.text(
+                0.5, 0.90,
+                "Answer produced:\n64% vs 64% passed\nGap = 19 no-answer\nself-ended trials",
+                transform=ax.transAxes, ha="center", va="center", fontsize=8.5, color=plots.TEXT,
+                bbox=dict(boxstyle="round,pad=0.45", facecolor="white", alpha=0.55, edgecolor=plots.GRID, linewidth=0.8),
+            )
         else:
             cap, step = box
             groups = [
