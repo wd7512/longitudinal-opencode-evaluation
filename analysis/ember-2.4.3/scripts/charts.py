@@ -197,15 +197,7 @@ def main():
             ax.yaxis.set_major_locator(MultipleLocator(0.2))
             for x, iv in enumerate(ivs):
                 ax.annotate(f"{iv.point:.1%}", (x, iv.lo * 0.78), ha="center", va="center", fontsize=12, fontweight="bold")
-            # Semi-transparent block above the bars (whisker tops are at 79%/65%, so the
-            # top of the panel is empty): the failure-class headline, conditional on an
-            # answer being produced. See failure-classes.csv / charts/failure-classes.png.
-            ax.text(
-                0.5, 0.90,
-                "Answer produced:\n64% vs 64% passed\nGap = 19 no-answer\nself-ended trials",
-                transform=ax.transAxes, ha="center", va="center", fontsize=8.5, color=plots.TEXT,
-                bbox=dict(boxstyle="round,pad=0.45", facecolor="white", alpha=0.55, edgecolor=plots.GRID, linewidth=0.8),
-            )
+
         else:
             cap, step = box
             groups = [
@@ -295,29 +287,33 @@ def main():
     ax_b = fig.add_subplot(gs[1, 0])
     ax_c = fig.add_subplot(gs[1, 1])
 
-    for yi, arm in enumerate([DEEPSEEK, EMBER]):
-        left = 0
-        for c, col in zip(cats, cat_cols, strict=True):
-            n = fc_counts[arm].get(c, 0)
-            if n:
-                ax_a.barh(yi, n, left=left, color=col, edgecolor=plots.SURFACE, height=0.52)
-                if left + n >= 100 and n < 4:
-                    # Final sliver(s) at the bar end: label just outside, in text colour.
-                    ax_a.text(left + n + 0.8, yi, str(n), ha="left", va="center", color=plots.TEXT_2,
-                              fontweight="bold", fontsize=9)
-                else:
-                    ax_a.text(left + n / 2, yi, str(n), ha="center", va="center", color="white",
-                              fontweight="bold", fontsize=10 if n >= 4 else 9)
-                left += n
-    ax_a.set_yticks([0, 1], [f"DeepSeek\n({sum(t['reward'] == 1.0 for t in by_arm[DEEPSEEK])} passed)", f"Muse Ember\n({sum(t['reward'] == 1.0 for t in by_arm[EMBER])} passed)"])
-    ax_a.set_xlim(0, 104)
-    ax_a.set_xlabel("Trials (of 100)")
-    ax_a.set_title("All 100 trials per model, by outcome class")
-    ax_a.grid(axis="x")
-    ax_a.set_axisbelow(True)
-    for spine in ("top", "right", "left"):
-        ax_a.spines[spine].set_visible(False)
-    ax_a.tick_params(axis="y", length=0)
+    def draw_outcome_bars(ax):
+        """The two sideways bars: all 100 trials per model, split by outcome class."""
+        for yi, arm in enumerate([DEEPSEEK, EMBER]):
+            left = 0
+            for c, col in zip(cats, cat_cols, strict=True):
+                n = fc_counts[arm].get(c, 0)
+                if n:
+                    ax.barh(yi, n, left=left, color=col, edgecolor=plots.SURFACE, height=0.52)
+                    if left + n >= 100 and n < 4:
+                        # Final sliver(s) at the bar end: label just outside, in text colour.
+                        ax.text(left + n + 0.8, yi, str(n), ha="left", va="center", color=plots.TEXT_2,
+                                  fontweight="bold", fontsize=9)
+                    else:
+                        ax.text(left + n / 2, yi, str(n), ha="center", va="center", color="white",
+                                  fontweight="bold", fontsize=10 if n >= 4 else 9)
+                    left += n
+        ax.set_yticks([0, 1], [f"DeepSeek\n({fc_counts[DEEPSEEK]['Passed']} passed)", f"Muse Ember\n({fc_counts[EMBER]['Passed']} passed)"])
+        ax.set_xlim(0, 104)
+        ax.set_xlabel("Trials (of 100)")
+        ax.set_title("All 100 trials per model, by outcome class")
+        ax.grid(axis="x")
+        ax.set_axisbelow(True)
+        for spine in ("top", "right", "left"):
+            ax.spines[spine].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+
+    draw_outcome_bars(ax_a)
     from matplotlib.patches import Patch
 
     ax_a.legend(
@@ -372,6 +368,20 @@ def main():
 
     plots._footer(fig, "Classes from failure-classes.csv (classify_failures.py; verifier output on scratch, no agent text). Conditional pass rates are on a self-selected subset — tasks where the model produced output — not a like-for-like accuracy comparison; see results.md. Whole-task bootstrap, 10,000 resamples, seed 20261211.")
     plots.save(fig, OUT / "failure-classes")
+
+    # The same two sideways outcome-class bars on their own, for use without the
+    # conditional-rate and agent-minutes panels.
+    fig, ax = plt.subplots(figsize=(11, 3.8))
+    draw_outcome_bars(ax)
+    from matplotlib.patches import Patch
+
+    ax.legend(
+        handles=[Patch(color=c, label=l) for c, l in zip(cat_cols, cats, strict=True)],
+        loc="upper center", bbox_to_anchor=(0.5, -0.34), fontsize=9, ncols=3, frameon=False,
+    )
+    fig.subplots_adjust(bottom=0.38)
+    plots._footer(fig, "Classes from failure-classes.csv (classify_failures.py; verifier output on scratch, no agent text). No answer = required output absent when the tests ran.")
+    plots.save(fig, OUT / "outcome-classes")
 
     # Drift monitor: daily say-hello probe medians for DeepSeek on 2.4.3 (same definition as
     # scripts/build_site_data.py's monitor on main), axes from zero.
