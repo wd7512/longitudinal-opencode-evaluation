@@ -1,0 +1,3 @@
+ok canary-job oc-2.4.3 say-hello__DHk6yQH requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 torch-tensor-parallelism__DEcxDv4 requests=38 effort={None: 38} finish={'tool_calls': 36, 'stop': 2} usage=38/38 reward=1.0 oom=None
+audit=pass

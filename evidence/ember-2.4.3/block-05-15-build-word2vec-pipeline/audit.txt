@@ -1,0 +1,3 @@
+ok harbor-job oc-2.4.3 build-word2vec-pipeline__i99GpBC requests=17 effort={None: 17} finish={'stop': 2, 'tool_calls': 15} usage=17/17 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__AWBs8rn requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

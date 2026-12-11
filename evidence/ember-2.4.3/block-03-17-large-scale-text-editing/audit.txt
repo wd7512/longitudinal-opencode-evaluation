@@ -1,0 +1,3 @@
+ok harbor-job oc-2.4.3 large-scale-text-editing__h5dFJjZ requests=22 effort={None: 22} finish={'tool_calls': 20, 'stop': 2} usage=22/22 reward=0.0 oom=None
+ok canary-job oc-2.4.3 say-hello__qFgkK76 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

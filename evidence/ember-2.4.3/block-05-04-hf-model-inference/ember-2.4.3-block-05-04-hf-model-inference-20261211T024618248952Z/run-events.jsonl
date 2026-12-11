@@ -1,0 +1,27 @@
+{"pid":1679114,"t":1796957178.248952,"tool_commit":"182d8e3b32eae09ad65214c472c698735633e244","tool_revision":"182d8e3b32eae09ad65214c472c698735633e244","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-95452/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1796957178.2492855,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1796957178.2493362,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1796957178.2493727,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1796957178.2494223,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1796957178.2494595,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1796957178.2494876,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1796957178.2495134,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1796957178.2495384,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1796957178.249562,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1796957178.2495859,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1796957178.2496097,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1796957178.2496326,"type":"launch_check"}
+{"detail":"required_memory_mb=12288 fits Docker memory; concurrency=1, max_task_memory_mb=8192, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1796957178.2496567,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1796957178.2496796,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1796957178.2497022,"type":"launch_check"}
+{"detail":"task container networking supports the job concurrency","name":"host_network_concurrency","ok":true,"t":1796957178.249724,"type":"launch_check"}
+{"detail":"no shared-port evidence needed","name":"host_ports_evidence","ok":true,"t":1796957178.2497473,"type":"launch_check"}
+{"command":"/tmp/loe-study-95452/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/ember-2.4.3/ember-2.4.3-block-05-04-hf-model-inference-20261211T024618248952Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/ember-2.4.3/ember-2.4.3-block-05-04-hf-model-inference-20261211T024618248952Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/ember-2.4.3/ember-2.4.3-block-05-04-hf-model-inference-20261211T024618248952Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1796957178.7686036,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1796957206.763996,"type":"harbor_exit"}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796957206.764253,"task":"say-hello","trial":"say-hello__tcdfnpr","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1796957206.7673328,"time":"2026-12-11T21:47:56+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-95452/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/ember-2.4.3/ember-2.4.3-block-05-04-hf-model-inference-20261211T024618248952Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/ember-2.4.3/ember-2.4.3-block-05-04-hf-model-inference-20261211T024618248952Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/ember-2.4.3/ember-2.4.3-block-05-04-hf-model-inference-20261211T024618248952Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-11T21:47:56+00:00","job":"main","pass":0,"t":1796957206.7679887,"type":"harbor_start"}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1796957291.7894735,"task":"hf-model-inference","trial":"hf-model-inference__cwKsgMM","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1796957296.7942421,"type":"harbor_exit"}
+{"t":1796957296.9228997,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":1,"slots_incomplete":0,"t":1796957296.9243622,"type":"finish"}

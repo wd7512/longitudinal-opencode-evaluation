@@ -1,0 +1,68 @@
+job=95446 kind=study started=2026-12-10T09:35:35+00:00
+study_commit=e6f236704eeb6b50910ec2fe2794f6419be1a682
+node=x3002c0s1b1mg0 partition=ampere arch=x86_64 cpus=64 mem_mb=49152 cpu_model=AMD_EPYC_7543P_32-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=182d8e3b32eae09ad65214c472c698735633e244 hrr_commit=182d8e3b32eae09ad65214c472c698735633e244
+study=ember-2.4.3 margin_min=30
+stop_at=2026-12-11T09:05:34+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.10
+block-01-01-torch-tensor-parallelism=done
+block-01-02-nginx-request-logging=done
+block-01-03-dna-insert=done
+block-01-04-httpx-streaming-json-iteration=done
+block-01-05-etree-xml-diff-patch=done
+block-01-06-kv-store-grpc=done
+block-01-07-fix-ocaml-gc=done
+block-01-08-large-scale-text-editing=done
+block-01-09-qcircuitbench-design-ternary-simon-circuit-n3=done
+block-01-10-dacode-predict-essay-scores=done
+block-01-11-pypi-server=done
+block-01-12-count-dataset-tokens=done
+block-01-13-log-summary-date-ranges=done
+block-01-14-build-word2vec-pipeline=done
+block-01-15-hf-model-inference=done
+block-01-16-bix-diff-expr-mirna=done
+block-01-17-swebenchverified-fix-django-mti-parent-link=done
+block-01-18-codepde-solve-navier-stokes-1d=done
+block-01-19-build-pov-ray=done
+block-01-20-bix-cpg-density-jackdaw=done
+block-02-01-dna-insert=done
+block-02-02-large-scale-text-editing=done
+block-02-03-build-pov-ray=done
+block-02-04-bix-cpg-density-jackdaw=done
+block-02-05-nginx-request-logging=done
+block-02-06-hf-model-inference=done
+block-02-07-log-summary-date-ranges=done
+block-02-08-fix-ocaml-gc=done
+block-02-09-httpx-streaming-json-iteration=done
+block-02-10-kv-store-grpc=done
+block-02-11-bix-diff-expr-mirna=done
+block-02-12-dacode-predict-essay-scores=done
+block-02-13-count-dataset-tokens=done
+block-02-14-torch-tensor-parallelism=done
+block-02-15-etree-xml-diff-patch=done
+block-02-16-qcircuitbench-design-ternary-simon-circuit-n3=done
+block-02-17-codepde-solve-navier-stokes-1d=done
+block-02-18-build-word2vec-pipeline=done
+block-02-19-pypi-server=done
+block-02-20-swebenchverified-fix-django-mti-parent-link=done
+block-03-01-fix-ocaml-gc=done
+block-03-02-httpx-streaming-json-iteration=done
+block-03-03-etree-xml-diff-patch=done
+block-03-04-dacode-predict-essay-scores=done
+block-03-05-kv-store-grpc=done
+block-03-06-nginx-request-logging=done
+block-03-07-torch-tensor-parallelism=done
+block-03-08-bix-diff-expr-mirna=done
+block-03-09-build-word2vec-pipeline=done
+block-03-10-codepde-solve-navier-stokes-1d=done
+block-03-11-qcircuitbench-design-ternary-simon-circuit-n3=done
+block-03-12-swebenchverified-fix-django-mti-parent-link=done
+block-03-13-hf-model-inference=done
+block-03-14-build-pov-ray=1
+block-03-14-build-pov-ray-run-id=ember-2.4.3-block-03-14-build-pov-ray-20261210T024904538012Z
+overall=1
+work_removed=1
+finished=2026-12-10T09:49:09+00:00

@@ -1,0 +1,3 @@
+ok harbor-job oc-2.4.3 fix-ocaml-gc__P43mBoX requests=26 effort={None: 26} finish={'tool_calls': 23, 'stop': 2, 'length': 1} usage=26/26 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__AyP9bfn requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass
