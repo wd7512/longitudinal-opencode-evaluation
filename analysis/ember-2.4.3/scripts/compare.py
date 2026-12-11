@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def load(study, arm):
     trials, requests = [], []
-    for bundle in sorted((ROOT / "evidence" / study).glob("block-*/*/")):
+    for bundle in sorted(p for p in (ROOT / "evidence" / study).glob("block-*/*/") if p.is_dir()):
         rows = [json.loads(line) for line in (bundle / "trials.jsonl").read_text().splitlines()]
         keep = {t["trial"] for t in rows if t["arm"] == arm}
         trials += [dict(t, study=study) for t in rows if t["trial"] in keep]
@@ -66,6 +66,8 @@ def main():
     ember, ember_requests = load("ember-2.4.3", "oc-2.4.3")
     trial_ids = collections.defaultdict(set)
     for bundle in (ROOT / "evidence").glob("ember-2.4.3/block-*/*/"):
+        if not bundle.is_dir():
+            continue
         for line in (bundle / "trials.jsonl").read_text().splitlines():
             trial_ids[f"ember-2.4.3/{bundle.parent.name}"].add(json.loads(line)["trial"])
     tasks = {t["task"] for t in ember if t["location"] == "harbor-job"}
@@ -111,6 +113,57 @@ def main():
         status = collections.Counter(r["upstream_status"] for r in reqs)
         served = collections.Counter(r["served_model"] for r in reqs)
         print(f"\n{m} requests: {sum(status.values()):,}; upstream status {dict(status)}; model reported {dict(served)}.")
+
+    # Failure modes, medians by outcome, per-repetition stability, runaway output and the
+    # word2vec sensitivity: the numbers quoted in analysis.md but not in the tables above.
+    def failure_kind(t):
+        labels = t["labels"] or []
+        if "timed_out" in labels:
+            return "timed_out"
+        if "oom_killed" in labels or t["oom_source"]:
+            return "oom_killed"
+        if "exit_nonzero" in labels:
+            return "exit_nonzero"
+        return "finished"
+
+    for m in names:
+        fails = [t for t in scored[m] if not passed(t)]
+        kinds = collections.Counter(failure_kind(t) for t in fails)
+        print(f"\n{m} failures ({len(fails)}): finished wrong {kinds['finished']}, timed out {kinds['timed_out']}, "
+              f"exit_nonzero {kinds['exit_nonzero']}, oom_killed {kinds['oom_killed']}; "
+              f"median failed trial {statistics.median(t['agent_wall_s'] or 0 for t in fails) / 60:.1f} min, "
+              f"median requests/trial {statistics.median(t['requests'] or 0 for t in scored[m]):.1f}.")
+
+    block_of = {trial: block for block, ids in trial_ids.items() for trial in ids}
+    # block_of keys are "ember-2.4.3/block-NN-...": the repetition is the NN field of the block name.
+    per_rep = [sum(passed(t) for t in scored[names[0]] if block_of[t["trial"]].split("/", 1)[1].split("-")[1] == rep)
+               for rep in ("01", "02", "03", "04", "05")]
+    print(f"\nMuse Ember passes per repetition (of 20): {per_rep}.")
+
+    for m, reqs in ((names[0], ember_requests), (names[1], deepseek_requests)):
+        ids = {t["trial"] for t in scored[m]}
+        mine = [r for r in reqs if r["trial"] in ids]
+        runaway = [r for r in mine if (r.get("completion_tokens") or 0) >= 256_000]
+        over30k = [r for r in mine if (r.get("completion_tokens") or 0) > 30_000]
+        print(f"{m} scored requests: {len(mine):,}; responses at the 256,000-token cap: {len(runaway)} in "
+              f"{len({r['trial'] for r in runaway})} trials ({sum(r.get('duration_s') or 0 for r in runaway) / 60:.0f} min in all, "
+              f"{sum(r.get('completion_tokens') or 0 for r in runaway):,} tokens); responses over 30,000 tokens: {len(over30k)}.")
+
+    # Per-arm intervals by resampling whole tasks (the dashboard/hrr-studies convention), not
+    # Wilson intervals over 100 trials: repetitions of a task are not independent, so the
+    # task-bootstrap interval is the wider, honest one. Fresh seed per arm, as in hrr-studies.
+    for idx, m in enumerate(names):
+        rng = random.Random(20261211)
+        rates = {task: sum(v[idx]) / len(v[idx]) for task, v in per_task.items()}
+        keys = sorted(rates)
+        draws = sorted(statistics.mean(rates[rng.choice(keys)] for _ in keys) for _ in range(10000))
+        print(f"{m} pass rate (mean of per-task rates): {statistics.mean(rates.values()):.0%} "
+              f"[{draws[250]:.0%}, {draws[9749]:.0%}] whole-task bootstrap 95% interval (10,000 resamples, seed 20261211).")
+
+    kept = {task: v for task, v in per_task.items() if task != "build-word2vec-pipeline"}
+    point, lo, hi, ahead, wins, losses = interval(kept)
+    print(f"\nWithout build-word2vec-pipeline (Ember's +5 task): difference {point:+.0%}; whole-task bootstrap 95% interval "
+          f"{lo:+.0%} to {hi:+.0%}; resamples with Ember ahead {ahead:.1%}; tasks higher/lower/tied: {wins}/{losses}/{len(kept) - wins - losses}.")
 
 
 if __name__ == "__main__":
