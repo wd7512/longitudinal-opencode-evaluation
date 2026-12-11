@@ -1,0 +1,34 @@
+# Muse Ember 1.1 (free, OpenCode Go) on OpenCode 1.0.223, 1.19.6, 2.0.32 and 2.5.1, every release in
+# every block as in the waves, on the 20 tasks of the dashboard's matched cohort, 5 repetitions:
+# 400 trials. 2.4.3 is left out (owner's decision, 2026-12-11): Muse Ember already has 100 trials of
+# it (study ember-2.4.3, unpaired with these blocks); 2.5.1 takes its place.
+# Same pins (django at a3cbf21), limits and HRR as ember-2.4.3 (hrr-ref.txt: v0.1.10 plus the Muse
+# Ember cards, PR #298; it predates the #299 fix). The free route accepts and ignores
+# reasoning_effort, so no variant. Job memory as the waves (160 GB, env.sh): four releases per block.
+name = "ember-releases"
+seed = 20261211
+repetitions = 5
+concurrency = 4
+model = "opencodego/muse-ember-1.1-free"
+arms = ["oc-1.0.223", "oc-1.19.6", "oc-2.0.32", "oc-2.5.1"]
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores", "hf-model-inference",
+  "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[tasks.pin_commits]
+swebenchverified-fix-django-mti-parent-link = "a3cbf216865be7a56620478011df64b5ed5c4a43"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0
