@@ -18,9 +18,13 @@ offer them? So both ran in the same OpenCode release (2.4.3), on the same tasks,
 limits, each as a user would get it:
 
 - **Muse Ember 1.1** through `muse-ember-1.1-free`, the Go subscription's route, with no
-  reasoning-effort setting sent — so it ran at Meta's default for the model, which is `max`
-  (the Go route passes the setting through when one is sent; see `results.md`).
-- **DeepSeek V4.1 Flash** with the `high` variant, one of the variants OpenCode offers for it.
+  reasoning-effort setting sent. Meta documents `max` as Muse Ember's level when none is given
+  ([reasoning](https://dev.meta.ai/docs/reasoning), [Muse Ember](https://dev.meta.ai/docs/muse-ember)),
+  and the Go route passes the setting through to Meta (checked directly: `none` returns Meta's own
+  error, and `minimal` cuts reasoning to about a third of the unset level, which matches `max`). So
+  Muse Ember ran at `max`, its highest level.
+- **DeepSeek V4.1 Flash** with the `high` variant, one of the variants OpenCode offers for it
+  (`minimal`, `low`, `high`, `max`): one level below its highest.
 - OpenCode's own per-model choices are included as a user gets them: for example, it gives Muse
   Ember a longer system prompt (about 17,000 characters, against 12,000–13,000 for DeepSeek).
 
@@ -126,9 +130,10 @@ something this run can separate.
   were not interleaved, so a change by either provider between those dates would not show. The
   dashboard's drift monitor shows DeepSeek's serving stable through 8 December, and Muse Ember's
   pass rate was steady across its own run (7–11 of 20 per repetition).
-- **DeepSeek's setting was a choice.** `high` is one of OpenCode's variants for DeepSeek. A user
-  who leaves DeepSeek on its default would get a somewhat different model behaviour, not measured
-  here.
+- **Reasoning levels are not matched.** Muse Ember ran at `max`, its highest level; DeepSeek at
+  `high`, one below its highest. If the levels favour either model, they favour Muse Ember, so they
+  do not explain its lower score. A user who picks a different level for either model would get
+  somewhat different behaviour, not measured here.
 - **Twenty tasks, offline.** The tasks are a fixed set of one kind of work, run without internet.
   The result is about tasks like these.
 - **Free tier.** The Muse Ember route is the free one. A paid route, if one is offered, may
