@@ -2,9 +2,12 @@
 # every block as in the waves, on the 20 tasks of the dashboard's matched cohort, 5 repetitions:
 # 400 trials. 2.4.3 is left out (owner's decision, 2026-12-11): Muse Ember already has 100 trials of
 # it (study ember-2.4.3, unpaired with these blocks); 2.5.1 takes its place.
-# Same pins (django at a3cbf21), limits and HRR as ember-2.4.3 (hrr-ref.txt: v0.1.10 plus the Muse
-# Ember cards, PR #298; it predates the #299 fix). The free route accepts and ignores
-# reasoning_effort, so no variant. Job memory as the waves (160 GB, env.sh): four releases per block.
+# Same pins (django at a3cbf21) and limits as ember-2.4.3. HRR v0.1.11 (hrr-ref.txt): the instruction
+# reaches OpenCode on stdin (#299) and 1.x arms send no sampling values (#300), so these blocks are not
+# strictly comparable with ember-2.4.3 or the waves (HRR v0.1.10 and 182d8e3). Restarted from block 1
+# on 2026-12-11; the first 11 blocks, on 182d8e3, are a pilot (attempts.md). No variant: requests
+# carry no reasoning_effort and Muse Ember reasons at Meta's default, max (the Go route passes the
+# setting through). Job memory as the waves (160 GB, env.sh): four releases per block.
 name = "ember-releases"
 seed = 20261211
 repetitions = 5

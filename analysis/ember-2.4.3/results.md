@@ -130,6 +130,8 @@ conditional rates: Muse Ember 64% [44%, 84%], DeepSeek 64% [47%, 81%]. Chart (co
 
 ## Caveats
 
+- **HRR pin.** Muse Ember ran on HRR 182d8e3 (v0.1.10 plus the Muse Ember cards). After HRR PR #298 was squash-merged that commit is no longer on a branch; fetch it with `git fetch origin pull/298/head`. Its changes were released in v0.1.11, together with changes that alter the inputs (#299, #300).
+
 - **Different dates.** DeepSeek ran 2026-12-04 to 12-08, Muse Ember 12-09 to 12-11. The models were not interleaved in blocks, so a change in either provider between the runs would not be visible here. The dashboard's model drift monitor shows DeepSeek's serving stable through 12-08.
 - **Different settings by design.** DeepSeek used variant `high`; Muse Ember used its provider default, which is `max` (see Further checks). OpenCode 2.4.3 also gives Muse Ember a longer system prompt (about 17,000 characters against 12,000–13,000 for DeepSeek), its own choice per model.
 - **Not paired.** The intervals resample tasks, not blocks; there is no block-level McNemar test as in the waves.
