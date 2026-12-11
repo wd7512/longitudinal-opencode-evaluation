@@ -119,6 +119,7 @@ function pareto(stats, versions, axis) {
   }
 }
 
+const mb = (x) => (Number.isFinite(x) ? `${Math.round(x)} MB` : "–");
 function bars(id, versions, values, fmt, label, ceiling) {
   const H = 117, T = 24, B = 22, L = ceiling ? 40 : 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])}.`).join(" "));
   const band = (W - L - 8) / versions.length, max = ceiling || Math.max(...values, 0.001), y = (v) => T + (H - T - B) * (1 - v / max), base = H - B;
@@ -184,7 +185,7 @@ function render() {
   const trials = matched.flat();
   const blocks = matched.map((rows) => Object.fromEntries(rows.map((t) => [t.version, t])));
   if (!trials.length) {
-    ["rate", "time", "cost", "chart", "versions", "tasks", "pair", "verdict"].forEach((id) => $(id).replaceChildren());
+    ["rate", "time", "cost", "memory", "probe-memory", "chart", "versions", "tasks", "pair", "verdict"].forEach((id) => $(id).replaceChildren());
     $("sample").textContent = "No complete blocks in which all releases reached the model.";
     return;
   }
@@ -195,6 +196,11 @@ function render() {
       cost: sum(kept, (t) => t.cost) / kept.length, costCi: bootstrap(kept, (ts) => sum(ts, (t) => t.cost) / ts.length),
       minutes: median(kept.map((t) => t.minutes)), minutesCi: bootstrap(kept, (ts) => median(ts.map((t) => t.minutes))) }];
   }));
+  const keys = new Set(matched.map((rows) => rows[0].task + "/" + rows[0].rep));
+  for (const v of versions) {
+    const own = data.probes.filter((t) => t.version === v && keys.has(t.task + "/" + t.rep)).map((t) => t.memory);
+    Object.assign(stats[v], { memory: median(stats[v].rows.map((t) => t.memory)), probe: own.length ? median(own) : NaN });
+  }
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
   $("sample").textContent = `${tasks.length} tasks · ${blocks.length} matched task repetitions · ${trials.length} trials`;
   $("subtitle").textContent = "Vertical lines show 95% bootstrap intervals (2,000 resamples of whole tasks). " +
@@ -204,10 +210,12 @@ function render() {
   bars("rate", versions, versions.map((v) => stats[v].rate), pct, "Pass rate by release", 1);
   bars("time", versions, versions.map((v) => stats[v].minutes), (m) => `${m.toFixed(1)} min`, "Median agent time per trial");
   bars("cost", versions, versions.map((v) => stats[v].cost), money, "Estimated cost per trial");
+  bars("memory", versions, versions.map((v) => stats[v].memory), mb, "Median peak memory per task trial");
+  bars("probe-memory", versions, versions.map((v) => stats[v].probe), mb, "OpenCode's own memory: median peak in the say-hello probe");
 
-  table("versions", ["Release", "Released", "Passed", "Rate", "95% interval", "Timed out", "Median agent min", "Est. cost per trial"],
+  table("versions", ["Release", "Released", "Passed", "Rate", "95% interval", "Timed out", "Agent min", "Est. cost", "Task memory", "Own memory"],
     versions.map((v) => { const s = stats[v]; return [versionCell(v), date(s.date, { dateStyle: "medium" }), `${s.k}/${s.n}`, pct(s.rate), `${pct(s.ci[0])}–${pct(s.ci[1])}`,
-      `${sum(s.rows, (t) => t.timed_out)}`, s.minutes.toFixed(1), money(s.cost)]; }));
+      `${sum(s.rows, (t) => t.timed_out)}`, s.minutes.toFixed(1), money(s.cost), mb(s.memory), mb(s.probe)]; }));
 
   const pairs = versions.flatMap((a, i) => versions.slice(i + 1).map((b) => {
     const kept = blocks;
@@ -235,6 +243,8 @@ function render() {
       ["Repetitions neither passed", shared(r.neither)],
       ["Median agent time", `${a.minutes.toFixed(1)} min`, `${b.minutes.toFixed(1)} min`],
       ["Est. cost per trial", money(a.cost), money(b.cost)],
+      ["Median peak memory per task", mb(a.memory), mb(b.memory)],
+      ["OpenCode's own memory", mb(a.probe), mb(b.probe)],
     ]);
     const better = oA > oB ? A : B;
     const verdict = r.holm < 0.05 ? `${better} passes more often, per task repetition, after correcting for all ${pairs.length} pairs.`
