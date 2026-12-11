@@ -47,3 +47,13 @@ ref = "hrr/opencode:d98c6c183c72-amd64"
 digest = "sha256:84e287cb9ed6d0a7490d4677edc4c548a0ff8bc34ffd4409bbbcc57c46b01429"
 build_method = "source"
 built_at = "2026-12-09"
+
+["opencode"."a462b1c1011860f65dcb496a8451c550478cc6a7"]
+version = "1.14.51"
+withdrawn = false
+
+["opencode"."a462b1c1011860f65dcb496a8451c550478cc6a7".images.amd64]
+ref = "hrr/opencode:a462b1c10118-amd64"
+digest = "sha256:0e2452178dc0a310a2e15629d04de697998e5b9a3582a5fcc226802cf6a60717"
+build_method = "source"
+built_at = "2026-12-11"
