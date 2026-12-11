@@ -231,17 +231,20 @@ def main():
         ax.yaxis.set_major_formatter(StrMethodFormatter(tick_fmt))
         ax.set_xticks(range(len(order)), [label for _a, label, _c in order], fontsize=9)
         ax.tick_params(axis="x", length=0, pad=8)
+    # Direct per-panel captions only; the generic boxplot caption goes below the
+    # whole figure (after a gap) so it is stated once, not repeated per panel.
     analyse.panel_captions(
         fig, caption_axes,
         (
             "95% whole-task bootstrap CI",
             "Answer produced only: Ember 48/75, DeepSeek 63/98 — self-selected subset, not like-for-like.",
-            analyse.BOXPLOT_CAPTION + " Muse Ember at list price (\\$0.07/\\$0.002/\\$0.35 per 1M), not its served \\$0.",
-            analyse.BOXPLOT_CAPTION,
-            analyse.BOXPLOT_CAPTION,
-            analyse.BOXPLOT_CAPTION + " Rate = completion tokens / total request duration, TTFT included (HRR output_rate_tokens_per_s).",
+            "Muse Ember at list price (\\$0.07/\\$0.002/\\$0.35 per 1M), not its served \\$0.",
+            "",
+            "",
+            "Rate = completion tokens / total request duration, TTFT included.",
         ),
     )
+    fig.text(0.5, -0.015, "\n" + analyse.BOXPLOT_CAPTION, ha="center", va="top", fontsize=8.5, color=plots.TEXT_2)
     plots.save(fig, OUT / "workflow-summary")
 
     # Task heatmap: hrr_analysis.figures.task_heatmap verbatim (sorted by first arm's passes).
@@ -392,7 +395,7 @@ def main():
     for spine in ("top", "right"):
         ax_c.spines[spine].set_visible(False)
 
-    plots._footer(fig, "Classes from failure-classes.csv (classify_failures.py; verifier output on scratch, no agent text). Conditional pass rates are on a self-selected subset — tasks where the model produced output — not a like-for-like accuracy comparison; see results.md. Whole-task bootstrap, 10,000 resamples, seed 20261211.")
+    plots._footer(fig, "Conditional pass rates are on a self-selected subset — tasks where the model produced output — not a like-for-like accuracy comparison. Whole-task bootstrap, 10,000 resamples, seed 20261211.")
     plots.save(fig, OUT / "failure-classes")
 
     # The same two sideways outcome-class bars on their own, for use without the
@@ -406,7 +409,7 @@ def main():
         loc="upper center", bbox_to_anchor=(0.5, -0.34), fontsize=9, ncols=3, frameon=False,
     )
     fig.subplots_adjust(bottom=0.38)
-    plots._footer(fig, "Classes from failure-classes.csv (classify_failures.py; verifier output on scratch, no agent text). No answer = required output absent when the tests ran.")
+    plots._footer(fig, "No answer = required output absent when the tests ran.")
     plots.save(fig, OUT / "outcome-classes")
 
     # Drift monitor: daily say-hello probe medians for DeepSeek on 2.4.3 (same definition as

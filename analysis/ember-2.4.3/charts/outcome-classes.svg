@@ -313,7 +313,7 @@ z
    </g>
   </g>
   <g id="text_25">
-   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #52514e" x="7.2" y="273.117187" transform="rotate(-0 7.2 273.117187)">Classes from failure-classes.csv (classify_failures.py; verifier output on scratch, no agent text). No answer = required output absent when the tests ran.</text>
+   <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #52514e" x="7.2" y="273.117187" transform="rotate(-0 7.2 273.117187)">No answer = required output absent when the tests ran.</text>
   </g>
  </g>
  <defs>
