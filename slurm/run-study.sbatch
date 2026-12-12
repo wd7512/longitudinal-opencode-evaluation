@@ -84,7 +84,9 @@ for job in block-*.yaml; do
     echo "$block-run-id=$run_id" >>"$receipt/summary.txt"
     loe_copy_runs "$runs_local" "$state/runs"
     case "$block_rc" in
-        0) touch "$state/$block.done"; rm -f "$state/$block.run-id" ;;
+        0|3)
+            touch "$state/$block.done"; rm -f "$state/$block.run-id"
+            [ "$block_rc" = 3 ] && echo "$block-incomplete_or_unmeasured=1" >>"$receipt/summary.txt" ;;
         2)
             if loe_quota_halt "$runs_local/$run_id/run-events.jsonl"; then
                 printf 'job=%s block=%s run=%s\n' "$job_id" "$block" "$run_id" >"$state/quota-halt"

@@ -140,7 +140,7 @@ version; a block only scores trials once all canaries pass. Read
 | Receipt says | Meaning | Do |
 | --- | --- | --- |
 | `block-NN=0` for every block, `overall=0` | all blocks complete | go to step 6 |
-| `block-NN=3` | finished, but some slots lack a valid trial | still complete; report it |
+| `block-NN=3` | finished, but some slots lack a valid trial, or a valid trial is unmeasured (a request without usage); the receipt also has `block-NN-incomplete_or_unmeasured=1` | still complete (marked done); report it |
 | `overall=2`, no `quota_halt` | the allocation ran out; the current block is resumable | submit the same command again; it resumes |
 | `quota_halt=1` | the model quota ran out | **stop**; tell the owner; do not resume or score |
 | `overall=1` | a block failed (often a canary) | read `receipts/study-<job>/block-NN.log`; see "Known problems" in the Isambard guide; then delete `runs/<study>/failed` on scratch before resubmitting |
