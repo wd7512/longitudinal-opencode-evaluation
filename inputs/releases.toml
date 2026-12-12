@@ -51,3 +51,29 @@ commit = "a462b1c1011860f65dcb496a8451c550478cc6a7"
 date = "2026-05-15"
 npm = "opencode-ai@1.14.51"
 extra = true
+
+# Added 2026-12-12 (extra): the latest patch of each 2.x line between the oldest and newest 2.x arms,
+# resolved from the v2.N tags and npm (@opencode/cli publish dates).
+[[release]]
+role = "mid-2x"
+tag = "v2.1.4"
+commit = "68bc26b7da1990ce10ffecfbc1e09eb13aa5d824"
+date = "2026-10-23"
+npm = "@opencode/cli@2.1.4"
+extra = true
+
+[[release]]
+role = "mid-2x"
+tag = "v2.2.7"
+commit = "fedc6f208aa2bd54c1019227214568083f6380ad"
+date = "2026-11-10"
+npm = "@opencode/cli@2.2.7"
+extra = true
+
+[[release]]
+role = "mid-2x"
+tag = "v2.3.2"
+commit = "c0ad18b402eb2827fc1ee71c171b1177b3fc02d1"
+date = "2026-11-18"
+npm = "@opencode/cli@2.3.2"
+extra = true

@@ -1,0 +1,33 @@
+# OpenCode 2.1.4, 2.2.7 and 2.3.2 (latest patch of each 2.x line between the oldest and newest 2.x arms),
+# all three in every block as in the waves, with the waves' model and variant, on the 20 tasks of the
+# dashboard's matched cohort, 5 repetitions: 300 trials. Same pins (django at a3cbf21), job size per
+# trial, memory policy and HRR (v0.1.10, inputs/hrr-ref.txt) as the waves and oc-2.5.1, so the site
+# matches them to the other releases by task and repetition. Job memory as the waves (160 GB, env.sh).
+name = "oc-2.1-2.3"
+seed = 20261213
+repetitions = 5
+concurrency = 4
+model = "opencodego/deepseek-v4.1-flash"
+variant = "high"
+arms = ["oc-2.1.4", "oc-2.2.7", "oc-2.3.2"]
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores", "hf-model-inference",
+  "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[tasks.pin_commits]
+swebenchverified-fix-django-mti-parent-link = "a3cbf216865be7a56620478011df64b5ed5c4a43"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0
