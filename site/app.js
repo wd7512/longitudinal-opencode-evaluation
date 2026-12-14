@@ -72,7 +72,7 @@ function pareto(stats, versions, axis) {
   const W = Math.max(240, $("chart").clientWidth), L = 42, R = 18, B = 48, plotRight = W - R;
   const vals = versions.map(xv), left = Math.min(...vals) / 1.25, right = Math.max(...vals) * 1.25;
   const x = isCost ? (v) => L + (Math.log(v / left) / Math.log(right / left)) * (W - L - R) : (v) => L + (v / hi) * (W - L - R);
-  const T = 34, D = 220, H = T + D + 36 + B, rowY = [13, T + D + 22];
+  const T = 16, D = 260, H = T + D + 14 + B;
   const [root] = frame("chart", H, label);
   const rates = versions.map((v) => stats[v].rate), yLo = Math.max(0, Math.floor((Math.min(...rates) - 0.05) * 10) / 10), yHi = Math.min(1, Math.ceil((Math.max(...rates) + 0.05) * 10) / 10);
   const y = (r) => T + D * (1 - (r - yLo) / (yHi - yLo)), yStep = yHi - yLo > 0.3 ? 0.1 : 0.05;
@@ -98,65 +98,53 @@ function pareto(stats, versions, axis) {
   head.append(svg("path", { d: "M0,0 L8,4 L0,8 z", class: "leader-head" }));
   defs.append(head);
   root.append(defs);
-  const r = 6, gap = 8, width = (t) => t.length * 7 + 10;
+  const r = 6, h = 18, width = (v) => v.length * 7 + 10;
   const cross = ([a, b], [c, d]) => {
     const o = (p, q, s) => Math.sign((q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]));
     return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
   };
-  const near = ([a, b], p) => {
-    const [dx, dy] = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)));
-    return Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]) < r + 2;
+  const near = ([a, b], p, gap) => {
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]) < gap;
   };
+  const inside = (q, b, pad = 0) => q[0] > b.l - pad && q[0] < b.l + b.w + pad && q[1] > b.t - pad && q[1] < b.t + h + pad;
+  const sides = (b) => [[[b.l, b.t], [b.l + b.w, b.t]], [[b.l + b.w, b.t], [b.l + b.w, b.t + h]], [[b.l + b.w, b.t + h], [b.l, b.t + h]], [[b.l, b.t + h], [b.l, b.t]]];
+  const hits = (seg, b) => inside(seg[0], b) || inside(seg[1], b) || sides(b).some((e) => cross(seg, e));
+  const dots = versions.map((v) => [at[v].px, at[v].py]);
   const edges = frontier.slice(1).map((v, i) => [[at[frontier[i]].px, at[frontier[i]].py], [at[v].px, at[v].py]]);
-  const place = (bands, text) => bands.flatMap((band, k) => {
-    const groups = [];
-    for (const v of band) {
-      groups.push({ items: [{ v, w: width(text(v)), c: at[v].px }] });
-      for (;;) {
-        const g = groups.at(-1);
-        g.span = sum(g.items, (o) => o.w) + gap * (g.items.length - 1);
-        g.l = Math.max(L, Math.min(plotRight - g.span, sum(g.items, (o) => o.c) / g.items.length - g.span / 2));
-        const prev = groups.at(-2);
-        if (!prev || prev.l + prev.span + gap <= g.l) break;
-        prev.items.push(...groups.pop().items);
-      }
+  const options = Object.fromEntries(versions.map((v) => {
+    const w = width(v), { px, py } = at[v];
+    return [v, [28, 38, 52, 70, 92, 120].flatMap((d) => Array.from({ length: 24 }, (_, i) => {
+      const a = (i / 24) * 2 * Math.PI, [ux, uy] = [Math.cos(a), Math.sin(a)];
+      const b = { v, w, l: px + ux * (d + w / 2) - w / 2, t: py + uy * (d + h / 2) - h / 2 };
+      const q = [Math.max(b.l, Math.min(px, b.l + b.w)), Math.max(b.t, Math.min(py, b.t + h))], len = Math.hypot(px - q[0], py - q[1]);
+      return { ...b, len, seg: [q, [px - ((px - q[0]) / len) * (r + 3), py - ((py - q[1]) / len) * (r + 3)]] };
+    })).filter((b) => b.l >= L && b.l + b.w <= plotRight && b.t >= 0 && b.t + h <= H - B - 2)];
+  }));
+  const cost = (b, others) => {
+    let bad = dots.filter((d) => inside(d, b, r + 3)).length + edges.filter((e) => hits(e, b)).length;
+    bad += edges.filter((e) => cross(b.seg, e)).length + dots.filter((d, i) => versions[i] !== b.v && near(b.seg, d, r + 2)).length;
+    for (const o of others) {
+      if (o.v === b.v) continue;
+      bad += (b.l < o.l + o.w + 4 && o.l < b.l + b.w + 4 && b.t < o.t + h + 2 && o.t < b.t + h + 2) + cross(b.seg, o.seg) + hits(b.seg, o) + hits(o.seg, b);
     }
-    return groups.flatMap((g) => g.items.map((o, i) => {
-      const l = g.l + sum(g.items.slice(0, i), (q) => q.w + gap), lx = l + o.w / 2, ly = rowY[k] + (k ? -9 : 9), { px, py } = at[o.v], d = Math.hypot(px - lx, py - ly);
-      return { ...o, k, l, seg: [[lx, ly], [px - ((px - lx) / d) * (r + 3), py - ((py - ly) / d) * (r + 3)]], over: Math.max(0, L - l, l + o.w - plotRight) };
-    }));
-  });
-  const score = (tags) => {
-    let bad = 0;
-    tags.forEach((a, i) => {
-      bad += tags.slice(i + 1).filter((b) => cross(a.seg, b.seg)).length + edges.filter((e) => cross(a.seg, e)).length;
-      bad += versions.filter((v) => v !== a.v && near(a.seg, [at[v].px, at[v].py])).length;
-    });
-    return bad * 1e6 + sum(tags, (t) => t.over) * 1e4 + sum(tags, (t) => Math.hypot(t.seg[1][0] - t.seg[0][0], t.seg[1][1] - t.seg[0][1]));
+    return bad * 1e6 + b.len + (b.t > at[b.v].py ? 8 : 0);
   };
-  const byX = (a, b) => at[a].px - at[b].px;
-  const search = (text) => {
-    let bands = [versions.filter((v) => frontier.includes(v)).sort(byX), versions.filter((v) => !frontier.includes(v)).sort(byX)], best = score(place(bands, text));
-    for (let improved = true, n = 0; improved && n < 60; n++) {
-      improved = false;
-      const moves = [
-        ...versions.map((v) => bands.map((band, k) => (band.includes(v) ? band.filter((u) => u !== v) : [...band, v].sort(byX)))),
-        ...bands.flatMap((band, k) => band.slice(1).map((_, i) => bands.map((o, j) => (j === k ? [...o.slice(0, i), o[i + 1], o[i], ...o.slice(i + 2)] : o)))),
-      ];
-      for (const m of moves) {
-        const c = score(place(m, text));
-        if (c < best - 1e-6) [bands, best, improved] = [m, c, true];
-      }
+  const chosen = {};
+  for (const v of [...versions].sort((a, b) => at[a].px - at[b].px)) chosen[v] = options[v].reduce((m, b) => (cost(b, Object.values(chosen)) < cost(m, Object.values(chosen)) ? b : m));
+  for (let pass = 0, moved = true; moved && pass < 20; pass++) {
+    moved = false;
+    for (const v of versions) {
+      const others = Object.values(chosen).filter((o) => o.v !== v), best = options[v].reduce((m, b) => (cost(b, others) < cost(m, others) ? b : m));
+      if (cost(best, others) < cost(chosen[v], others) - 1e-6) [chosen[v], moved] = [best, true];
     }
-    return [place(bands, text), best];
-  };
-  const full = (v) => `${v} · ${pct(stats[v].rate)}`, [wide, wideScore] = search(full);
-  const [tags, text] = wideScore < 1e4 ? [wide, full] : [search((v) => v)[0], (v) => v];
+  }
+  const tags = Object.values(chosen);
   for (const t of tags) root.append(svg("line", { x1: t.seg[0][0], y1: t.seg[0][1], x2: t.seg[1][0], y2: t.seg[1][1], class: "leader", "marker-end": "url(#arrow)" }));
   for (const t of tags) {
     const g = svg("g", { class: "pareto-tag" });
-    g.append(svg("rect", { x: t.l, y: rowY[t.k] - 9, width: t.w, height: 18, rx: 4, class: "label-bg" }),
-      svg("text", { x: t.l + t.w / 2, y: rowY[t.k] + 4, "text-anchor": "middle", class: "value pareto-label" }, text(t.v)));
+    g.append(svg("rect", { x: t.l, y: t.t, width: t.w, height: h, rx: 4, class: "label-bg" }),
+      svg("text", { x: t.l + t.w / 2, y: t.t + 13, "text-anchor": "middle", class: "value pareto-label" }, t.v));
     root.append(g);
   }
   for (const v of versions) {
