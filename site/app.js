@@ -75,11 +75,19 @@ function pareto(stats, versions, axis) {
   const compact = W < 540, many = data.releases.length > 5, R = 18;
   const plotRight = W - R;
   const step = niceStep(hi, Math.max(2, Math.min(5, Math.floor((plotRight - L) / 53))));
-  const x = (v) => L + (v / hi) * (W - L - R), y = (r) => T + (H - T - B) * (1 - r);
-  const ticks = Array.from({ length: Math.floor(hi / step + 1e-9) + 1 }, (_, i) => i * step);
+  const vals = versions.map(xv), left = Math.min(...vals) / 1.25, right = Math.max(...vals) * 1.25;
+  const y = (r) => T + (H - T - B) * (1 - r);
+  const x = isCost ? (v) => L + (Math.log(v / left) / Math.log(right / left)) * (W - L - R) : (v) => L + (v / hi) * (W - L - R);
+  const decades = Array.from({ length: Math.floor(Math.log10(right)) - Math.floor(Math.log10(left)) + 1 }, (_, i) => 10 ** (Math.floor(Math.log10(left)) + i));
+  const within = (ks) => decades.flatMap((d) => ks.map((k) => +(k * d).toPrecision(2))).filter((t) => t >= left && t <= right && x(t) <= W - R - 16);
+  const spaced = (ts) => ts.length > 1 && ts.every((t, i) => !i || x(t) - x(ts[i - 1]) >= 56);
+  const tiers = [[1, 2, 5], [1, 2, 3, 5, 7], [1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8]].map(within);
+  const ticks = isCost ? tiers.filter(spaced).at(-1) || tiers[0]
+    : Array.from({ length: Math.floor(hi / step + 1e-9) + 1 }, (_, i) => i * step);
+  if (isCost) ticks.forEach((v) => root.append(svg("line", { x1: x(v), x2: x(v), y1: T, y2: H - B, class: "grid" })));
   [0, 0.25, 0.5, 0.75, 1].forEach((r) => root.append(svg("line", { x1: L, x2: W - R, y1: y(r), y2: y(r), class: r ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, pct(r))));
-  ticks.forEach((v) => root.append(svg("text", { x: x(v), y: H - B + 20, "text-anchor": "middle" }, isCost ? `$${v.toFixed(Math.max(2, -Math.floor(Math.log10(step))))}` : `${v}`)));
-  root.append(svg("text", { x: (L + plotRight) / 2, y: H - 8, "text-anchor": "middle" }, isCost ? "Cost per trial" : "Median time (min)"));
+  ticks.forEach((v) => root.append(svg("text", { x: x(v), y: H - B + 20, "text-anchor": "middle" }, isCost ? `$${v}` : `${v}`)));
+  root.append(svg("text", { x: (L + plotRight) / 2, y: H - 8, "text-anchor": "middle" }, isCost ? "Cost per trial (log scale)" : "Median time (min)"));
   const pts = versions.map((v, i) => ({ v, px: x(xv(v)), py: y(stats[v].rate), paint: many ? undefined : `var(--plot-${i + 1}, ${series(v).edge})` }));
   $("plot-key").hidden = !(compact || many);
   $("plot-key").replaceChildren(...(compact || many ? pts.map(({ v, paint }) => {
