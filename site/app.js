@@ -72,7 +72,7 @@ function pareto(stats, versions, axis) {
   const label = `Pass rate against ${axis === "cost" ? "estimated cost per trial" : "median agent time"}. ` +
     versions.map((v) => `OpenCode ${v}: ${pct(stats[v].rate)} at ${fmt(xv(v))} (95% ${fmt(xci(v)[0])}–${fmt(xci(v)[1])})${frontier.includes(v) ? ", on the frontier" : ""}.`).join(" ");
   const H = 320, L = 42, T = 16, B = 48, [root, W] = frame("chart", H, label);
-  const compact = W < 540, many = versions.length > 5, R = 18;
+  const compact = W < 540, many = data.releases.length > 5, R = 18;
   const plotRight = W - R;
   const step = niceStep(hi, Math.max(2, Math.min(5, Math.floor((plotRight - L) / 53))));
   const x = (v) => L + (v / hi) * (W - L - R), y = (r) => T + (H - T - B) * (1 - r);
@@ -145,8 +145,8 @@ const DRIFT = {
 };
 function drift(metric) {
   const m = DRIFT[metric], kind = metric.split(":")[0];
-  const all = data.releases.map((r) => r.version), versions = [...new Set(data.monitor.days.map((r) => r.version))].sort((a, b) => all.indexOf(a) - all.indexOf(b));
-  const rows = data.monitor.days.filter((r) => r.kind === kind && m.value(r) !== null);
+  const all = shown().map((r) => r.version), versions = [...new Set(data.monitor.days.map((r) => r.version))].filter((v) => all.includes(v)).sort((a, b) => all.indexOf(a) - all.indexOf(b));
+  const rows = data.monitor.days.filter((r) => r.kind === kind && m.value(r) !== null && versions.includes(r.version));
   const span = data.monitor.days.map((r) => Date.parse(r.day)), first = Math.min(...span), last = Math.max(...span);
   const short = (d) => date(d, { day: "numeric", month: "short" });
   const label = `${m.label} by release; within each release, one point per day in date order. ` + versions.map((v) => `OpenCode ${v}: ` +
@@ -179,11 +179,17 @@ function drift(metric) {
       `${r.ttft.toFixed(2)} s`, `${Math.round(r.speed)} tok/s`, `${Math.round(r.tokens)}`]));
 }
 
-let data, axis = "cost", pick = [], driftMetric = "probe:tokens";
+let data, axis = "cost", pick = [], driftMetric = "probe:tokens", major = "all";
+const shown = () => data.releases.filter((r) => major === "all" || r.version.split(".")[0] === major);
+function picks() {
+  const versions = shown().map((r) => r.version);
+  if (!versions.includes(pick[0]) || !versions.includes(pick[1])) pick = [versions[0], versions.at(-1)];
+  ["pa", "pb"].forEach((id, i) => { $(id).replaceChildren(...versions.map((v) => el("option", v, { value: v }))); $(id).value = pick[i]; });
+}
 function render() {
   if (data.monitor) drift(driftMetric);
-  const versions = data.releases.map((r) => r.version);
-  const grouped = Object.values(Object.groupBy(data.trials, (t) => t.task + "/" + t.rep));
+  const versions = shown().map((r) => r.version);
+  const grouped = Object.values(Object.groupBy(data.trials.filter((t) => versions.includes(t.version)), (t) => t.task + "/" + t.rep));
   const matched = grouped.filter((rows) => rows.length === versions.length && versions.every((v) => rows.some((t) => t.version === v && !t.no_request)));
   const trials = matched.flat();
   const blocks = matched.map((rows) => Object.fromEntries(rows.map((t) => [t.version, t])));
@@ -192,7 +198,7 @@ function render() {
     $("sample").textContent = "No complete blocks in which all releases reached the model.";
     return;
   }
-  const stats = Object.fromEntries(data.releases.map((r) => {
+  const stats = Object.fromEntries(shown().map((r) => {
     const kept = trials.filter((t) => t.version === r.version);
     const k = sum(kept, (t) => t.pass);
     return [r.version, { ...r, rows: kept, k, n: kept.length, rate: k / kept.length, ci: bootstrap(kept, (ts) => sum(ts, (t) => t.pass) / ts.length),
@@ -249,11 +255,11 @@ function render() {
       ["Median peak memory per task", mb(a.memory), mb(b.memory)],
       ["OpenCode's own memory", mb(a.probe), mb(b.probe)],
     ]);
-    const better = oA > oB ? A : B;
-    const verdict = r.holm < 0.05 ? `${better} passes more often, per task repetition, after correcting for all ${pairs.length} pairs.`
-      : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear after correcting for all ${pairs.length} pairs.`;
+    const better = oA > oB ? A : B, one = pairs.length === 1;
+    const verdict = r.holm < 0.05 ? `${better} passes more often, per task repetition${one ? "" : `, after correcting for all ${pairs.length} pairs`}.`
+      : oA === oB ? "No difference: each passed alone equally often." : `${better} passed alone more often, but the difference is not clear${one ? "" : ` after correcting for all ${pairs.length} pairs`}.`;
     $("verdict").replaceChildren(el("p", verdict, { class: "verdict" }),
-      el("p", `Exact McNemar p = ${pv(r.p)}; Holm-adjusted over the ${pairs.length} pairs p = ${pv(r.holm)}. Repeats of the same task are not independent.`, { class: "muted" }));
+      el("p", `Exact McNemar p = ${pv(r.p)}${one ? "" : `; Holm-adjusted over the ${pairs.length} pairs p = ${pv(r.holm)}`}. Repeats of the same task are not independent.`, { class: "muted" }));
   }
 
   table("tasks", ["Task", ...versions], tasks.map((task) => [task, ...versions.map((v) => {
@@ -268,14 +274,10 @@ function render() {
 
 fetch("data.json").then((r) => r.json()).then((d) => {
   data = d;
-  const versions = d.releases.map((r) => r.version);
-  pick = [versions[0], versions.at(-1)];
   $("model").textContent = `${d.model}, variant ${d.variant}`;
-  ["pa", "pb"].forEach((id, i) => {
-    versions.forEach((v) => $(id).append(el("option", v, { value: v })));
-    $(id).value = pick[i];
-    $(id).onchange = (e) => { pick[i] = e.target.value; render(); };
-  });
+  picks();
+  ["pa", "pb"].forEach((id, i) => { $(id).onchange = (e) => { pick[i] = e.target.value; render(); }; });
+  $("major").onchange = (e) => { major = e.target.value; picks(); render(); };
   $("axis").onchange = (e) => { axis = e.target.value; render(); };
   $("drift-metric").onchange = (e) => { driftMetric = e.target.value; render(); };
   let pending;

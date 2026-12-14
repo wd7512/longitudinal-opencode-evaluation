@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <main>
   <h1>Benchmarking OpenCode releases</h1>
   <p class="lede">Does a newer OpenCode release solve more tasks? Every release runs the same offline tasks with the same model,
     on one machine. All numbers are computed from the <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
+  <p class="filters"><label>Releases <select id="major"><option value="all">1.x and 2.x</option><option value="1">1.x only</option><option value="2">2.x only</option></select></label></p>
   <p id="sample" class="sample" aria-live="polite"></p>
   <p class="muted">The main runs (3–8 December) compared 1.0.223, 1.19.6, 2.0.32 and 2.4.3. Two later runs added releases on the
     same tasks, machine, model setting and runner version: 2.5.1 on its own on 10–11 December, and 2.1.4, 2.2.7 and 2.3.2 together
@@ -79,6 +80,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
