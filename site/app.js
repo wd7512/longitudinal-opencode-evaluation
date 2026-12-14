@@ -1,5 +1,5 @@
 "use strict";
-const SERIES = { 1: { fill: "var(--s1)", edge: "var(--e1)", shape: "circle" }, 2: { fill: "var(--s2)", edge: "var(--e2)", shape: "diamond" } };
+const SERIES = { 1: { fill: "var(--s1)", edge: "var(--e1)" }, 2: { fill: "var(--s2)", edge: "var(--e2)" } };
 const HEAT = ["#ffffff", "#efe8fc", "#dccdf7", "#bfa6ef", "#9673dd", "#5b2fa8"];
 const $ = (id) => document.getElementById(id);
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -40,10 +40,8 @@ function table(id, head, rows) {
   $(id).tBodies[0].append(...rows.map((cells) => tr(cells, "td")));
 }
 function marker(version, cx, cy, r, paint) {
-  const { fill, edge, shape } = series(version);
-  const attrs = { fill: paint || fill, stroke: paint || edge, "stroke-width": 1.5 };
-  return shape === "circle" ? svg("circle", { cx, cy, r, ...attrs })
-    : svg("polygon", { points: `${cx},${cy - r * 1.3} ${cx + r * 1.3},${cy} ${cx},${cy + r * 1.3} ${cx - r * 1.3},${cy}`, ...attrs });
+  const { fill, edge } = series(version);
+  return svg("circle", { cx, cy, r, fill: paint || fill, stroke: paint || edge, "stroke-width": 1.5 });
 }
 function key(version, paint) {
   const icon = svg("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true", class: "key" });
@@ -71,13 +69,33 @@ function pareto(stats, versions, axis) {
   const frontier = [...versions].sort((a, b) => xv(a) - xv(b) || stats[b].rate - stats[a].rate).reduce((f, v) => (!f.length || stats[v].rate > stats[f.at(-1)].rate ? [...f, v] : f), []);
   const label = `Pass rate against ${axis === "cost" ? "estimated cost per trial" : "median agent time"}. ` +
     versions.map((v) => `OpenCode ${v}: ${pct(stats[v].rate)} at ${fmt(xv(v))} (95% ${fmt(xci(v)[0])}–${fmt(xci(v)[1])})${frontier.includes(v) ? ", on the frontier" : ""}.`).join(" ");
-  const H = 320, L = 42, T = 16, B = 48, [root, W] = frame("chart", H, label);
-  const compact = W < 540, many = data.releases.length > 5, R = 18;
-  const plotRight = W - R;
-  const step = niceStep(hi, Math.max(2, Math.min(5, Math.floor((plotRight - L) / 53))));
+  const W = Math.max(240, $("chart").clientWidth), L = 42, R = 18, B = 48, plotRight = W - R, gap = 8;
+  const short = W < 540, text = (v) => (short ? v : `${v} · ${pct(stats[v].rate)}`), width = (t) => t.length * 7 + 10;
   const vals = versions.map(xv), left = Math.min(...vals) / 1.25, right = Math.max(...vals) * 1.25;
-  const y = (r) => T + (H - T - B) * (1 - r);
   const x = isCost ? (v) => L + (Math.log(v / left) / Math.log(right / left)) * (W - L - R) : (v) => L + (v / hi) * (W - L - R);
+  const order = [...versions].sort((a, b) => x(xv(a)) - x(xv(b)) || stats[b].rate - stats[a].rate);
+  const lay = (rows) => Array.from({ length: rows }, (_, r) => {
+    const groups = [];
+    for (const v of order.filter((_, i) => i % rows === r)) {
+      groups.push({ items: [{ v, w: width(text(v)), c: x(xv(v)) }] });
+      for (;;) {
+        const g = groups.at(-1), span = sum(g.items, (b) => b.w) + gap * (g.items.length - 1);
+        g.l = Math.max(L, Math.min(plotRight - span, sum(g.items, (b) => b.c) / g.items.length - span / 2));
+        g.span = span;
+        const prev = groups.at(-2);
+        if (!prev || prev.l + prev.span + gap <= g.l) break;
+        prev.items.push(...groups.pop().items);
+      }
+    }
+    return groups.flatMap((g) => g.items.map((b, i) => ({ ...b, row: r, l: g.l + sum(g.items.slice(0, i), (o) => o.w + gap) })));
+  });
+  const fits = (rows) => rows.every((row) => row.at(-1).l + row.at(-1).w <= plotRight + 0.5 && row[0].l >= L - 0.5);
+  const rows = [1, 2, 3, 4].map(lay).find(fits) || lay(4), rowH = 22, T = rows.length * rowH + 22, H = T + 240 + B;
+  const [root] = frame("chart", H, label);
+  const rates = versions.map((v) => stats[v].rate), yLo = Math.max(0, Math.floor((Math.min(...rates) - 0.05) * 10) / 10), yHi = Math.min(1, Math.ceil((Math.max(...rates) + 0.05) * 10) / 10);
+  const y = (r) => T + (H - T - B) * (1 - (r - yLo) / (yHi - yLo)), yStep = yHi - yLo > 0.3 ? 0.1 : 0.05;
+  const yTicks = Array.from({ length: Math.round((yHi - yLo) / yStep) + 1 }, (_, i) => +(yLo + i * yStep).toFixed(2));
+  const step = niceStep(hi, Math.max(2, Math.min(5, Math.floor((plotRight - L) / 53))));
   const decades = Array.from({ length: Math.floor(Math.log10(right)) - Math.floor(Math.log10(left)) + 1 }, (_, i) => 10 ** (Math.floor(Math.log10(left)) + i));
   const within = (ks) => decades.flatMap((d) => ks.map((k) => +(k * d).toPrecision(2))).filter((t) => t >= left && t <= right && x(t) <= W - R - 16);
   const spaced = (ts) => ts.length > 1 && ts.every((t, i) => !i || x(t) - x(ts[i - 1]) >= 56);
@@ -85,48 +103,39 @@ function pareto(stats, versions, axis) {
   const ticks = isCost ? tiers.filter(spaced).at(-1) || tiers[0]
     : Array.from({ length: Math.floor(hi / step + 1e-9) + 1 }, (_, i) => i * step);
   if (isCost) ticks.forEach((v) => root.append(svg("line", { x1: x(v), x2: x(v), y1: T, y2: H - B, class: "grid" })));
-  [0, 0.25, 0.5, 0.75, 1].forEach((r) => root.append(svg("line", { x1: L, x2: W - R, y1: y(r), y2: y(r), class: r ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, pct(r))));
+  yTicks.forEach((r, i) => root.append(svg("line", { x1: L, x2: W - R, y1: y(r), y2: y(r), class: i ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, pct(r))));
   ticks.forEach((v) => root.append(svg("text", { x: x(v), y: H - B + 20, "text-anchor": "middle" }, isCost ? `$${v}` : `${v}`)));
   root.append(svg("text", { x: (L + plotRight) / 2, y: H - 8, "text-anchor": "middle" }, isCost ? "Cost per trial (log scale)" : "Median time (min)"));
-  const pts = versions.map((v, i) => ({ v, px: x(xv(v)), py: y(stats[v].rate), paint: many ? undefined : `var(--plot-${i + 1}, ${series(v).edge})` }));
-  $("plot-key").hidden = !(compact || many);
-  $("plot-key").replaceChildren(...(compact || many ? pts.map(({ v, paint }) => {
-    const row = el("li");
-    row.append(key(v, paint), el("span", v), el("strong", pct(stats[v].rate)), el("span", fmt(xv(v))));
-    return row;
-  }) : []));
-  const at = Object.fromEntries(pts.map((p) => [p.v, p]));
+  const families = [...new Set(versions.map((v) => v.split(".")[0]))];
+  $("plot-key").hidden = families.length < 2;
+  $("plot-key").replaceChildren(...families.map((f) => { const li = el("li"); li.append(key(`${f}.0`), `${f}.x releases`); return li; }));
+  const at = Object.fromEntries(versions.map((v) => [v, { px: x(xv(v)), py: y(stats[v].rate) }]));
   root.append(svg("polyline", { points: frontier.map((v) => at[v].px + "," + at[v].py).join(" "), class: "frontier" }));
-  const placed = pts.flatMap(({ v, px, py }) => [[px - 9, px + 9, py - 9, py + 9], [px - 3, px + 3, y(stats[v].ci[1]), y(stats[v].ci[0])]]);
-  for (const { v, px, py, paint } of pts) {
-    const s = stats[v];
-    root.append(svg("line", { x1: px, x2: px, y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: paint || series(v).edge, class: "whisker" }));
+  const defs = svg("defs"), head = svg("marker", { id: "arrow", viewBox: "0 0 8 8", refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+  head.append(svg("path", { d: "M0,0 L8,4 L0,8 z", class: "leader-head" }));
+  defs.append(head);
+  root.append(defs);
+  const r = 6;
+  for (const b of rows.flat()) {
+    const { px, py } = at[b.v], lx = b.l + b.w / 2, ly = 12 + b.row * rowH + 6, d = Math.hypot(px - lx, py - ly);
+    root.append(svg("line", { x1: lx, y1: ly, x2: px - ((px - lx) / d) * (r + 3), y2: py - ((py - ly) / d) * (r + 3), class: "leader", "marker-end": "url(#arrow)" }));
   }
-  if (!compact) for (const { v, px, py } of [...pts].sort((a, b) => a.px - b.px)) {
-    const spots = [[12, 4], [-12, 4], [0, y(stats[v].ci[1]) - py - 6], [0, y(stats[v].ci[0]) - py + 16], [10, -12], [-10, -12], [10, 20], [-10, 20]];
-    const box = (t, [dx, dy]) => { const w = t.length * 7.2, x0 = dx > 0 ? px + dx : dx < 0 ? px + dx - w : px - w / 2; return [x0, x0 + w, py + dy - 12, py + dy + 4]; };
-    const free = (b) => b[0] >= L && b[1] <= W - 4 && b[2] >= 0 && b[3] <= H - B && !placed.some((o) => b[0] < o[1] && o[0] < b[1] && b[2] < o[3] && o[2] < b[3]);
-    const [text, spot] = [v + " · " + pct(stats[v].rate), v].flatMap((t) => spots.map((sp) => [t, sp])).find(([t, sp]) => free(box(t, sp))) || [];
-    if (!text) continue;
-    const b = box(text, spot);
-    placed.push(b);
-    root.append(svg("rect", { x: b[0] - 3, y: b[2], width: b[1] - b[0] + 6, height: 16, rx: 4, class: "label-bg" }),
-      svg("text", { x: spot[0] > 0 ? b[0] : spot[0] < 0 ? b[1] : px, y: py + spot[1], "text-anchor": spot[0] > 0 ? "start" : spot[0] < 0 ? "end" : "middle", class: "value pareto-label" }, text));
+  for (const b of rows.flat()) {
+    const g = svg("g", { class: "pareto-tag" });
+    g.append(svg("rect", { x: b.l, y: 12 + b.row * rowH - 12, width: b.w, height: 18, rx: 4, class: "label-bg" }),
+      svg("text", { x: b.l + b.w / 2, y: 12 + b.row * rowH + 1, "text-anchor": "middle", class: "value pareto-label" }, text(b.v)));
+    root.append(g);
   }
-  for (const { v, px, py, paint } of pts) {
-    // Shrink nearby markers rather than shifting the measured coordinates.
-    const nearest = Math.min(...pts.filter((p) => p.v !== v).map((p) => Math.hypot(px - p.px, py - p.py)));
-    const radius = Math.min(6, Math.max(1.25, (nearest - 2) / 2.6));
-    const mark = marker(v, px, py, radius, paint);
+  for (const v of versions) {
+    const s = stats[v], mark = marker(v, at[v].px, at[v].py, r);
     mark.setAttribute("data-version", v);
-    const s = stats[v];
+    mark.setAttribute("class", "pareto-dot");
     mark.append(svg("title", {}, v + ": " + s.k + "/" + s.n + " passed (" + pct(s.rate) + ", 95% " + pct(s.ci[0]) + "–" + pct(s.ci[1]) + "); " +
       money(s.cost) + " per trial (95% " + money(s.costCi[0]) + "–" + money(s.costCi[1]) + "); median " + s.minutes.toFixed(1) +
       " min (95% " + s.minutesCi[0].toFixed(1) + "–" + s.minutesCi[1].toFixed(1) + ")."));
     root.append(mark);
   }
 }
-
 const mb = (x) => (Number.isFinite(x) ? `${Math.round(x)} MB` : "–");
 function bars(id, versions, values, fmt, label, ceiling) {
   const H = 117, T = 24, B = 22, L = ceiling ? 40 : 8, [root, W] = frame(id, H, `${label}. ` + versions.map((v, i) => `OpenCode ${v}: ${fmt(values[i])}.`).join(" "));
@@ -220,7 +229,7 @@ function render() {
   }
   const tasks = [...new Set(trials.map((t) => t.task))].sort();
   $("sample").textContent = `${tasks.length} tasks · ${blocks.length} matched task repetitions · ${trials.length} trials`;
-  $("subtitle").textContent = "Vertical lines show 95% bootstrap intervals (2,000 resamples of whole tasks). " +
+  $("subtitle").textContent = "Each dot is one release; hover for its 95% intervals, or see the release table. " +
     "Grey line: the frontier, releases that no other release beats on both pass rate and " + (axis === "cost" ? "cost." : "time.");
   $("chart-title").textContent = `Pass rate against ${axis === "cost" ? "cost" : "time"}`;
   pareto(stats, versions, axis);

@@ -30,7 +30,6 @@ figure svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 svg .value { fill: var(--ink); font-weight: 500; }
 .grid { stroke: var(--rule); }
 .axis { stroke: var(--axis); }
-.whisker { stroke-width: 2; stroke-linecap: round; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 abbr { text-decoration: none; font-weight: 600; }
 .wrap { overflow-x: auto; }
@@ -60,10 +59,11 @@ table.vs td, table.vs thead th:not(:first-child) { text-align: center; }
 svg .pareto-label, svg .bar-value { font-size: 12px; }
 
 .sample { font-size: clamp(15px, 3.8vw, 18px); font-weight: 600; }
-#plot-key { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
-#plot-key li { display: grid; grid-template-columns: 14px minmax(0, 1fr) 3em minmax(5em, auto); gap: 8px;
-  align-items: center; padding: 6px 4px; border-top: 1px solid var(--rule); }
-#plot-key li span:last-child { text-align: right; }
+#plot-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; font-size: 14px; color: var(--ink2); }
+#plot-key li { display: flex; align-items: center; gap: 6px; }
+.leader { stroke: var(--ink2); stroke-width: 1; opacity: 0.55; }
+.leader-head { fill: var(--ink2); opacity: 0.55; }
+.pareto-dot { stroke: var(--page); stroke-width: 2; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 8px; padding: 0; font-size: 14px; color: var(--ink2); }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .drift-line { fill: none; stroke-width: 1.5; stroke-linejoin: round; opacity: 0.6; }
