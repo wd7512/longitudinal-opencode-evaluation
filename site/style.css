@@ -66,4 +66,5 @@ svg .pareto-label, svg .bar-value { font-size: 12px; }
 #plot-key li span:last-child { text-align: right; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 8px; padding: 0; font-size: 14px; color: var(--ink2); }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.drift-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.drift-line { fill: none; stroke-width: 1.5; stroke-linejoin: round; opacity: 0.6; }
+svg .drift-dates { font-size: 12px; }

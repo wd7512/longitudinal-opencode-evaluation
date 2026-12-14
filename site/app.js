@@ -146,29 +146,32 @@ const DRIFT = {
 function drift(metric) {
   const m = DRIFT[metric], kind = metric.split(":")[0];
   const all = data.releases.map((r) => r.version), versions = [...new Set(data.monitor.days.map((r) => r.version))].sort((a, b) => all.indexOf(a) - all.indexOf(b));
-  const paint = (v) => `var(--plot-${all.indexOf(v) + 1}, ${series(v).edge})`;
   const rows = data.monitor.days.filter((r) => r.kind === kind && m.value(r) !== null);
-  const span = data.monitor.days.map((r) => Date.parse(r.day)), first = Math.min(...span), last = Math.max(...span), DAY = 864e5;
-  const days = Array.from({ length: Math.round((last - first) / DAY) + 1 }, (_, i) => new Date(first + i * DAY).toISOString().slice(0, 10));
-  const label = `${m.label} by day and release. ` + versions.map((v) => `OpenCode ${v}: ` +
-    rows.filter((r) => r.version === v).map((r) => `${date(r.day, { day: "numeric", month: "short" })} ${m.fmt(m.value(r))}`).join(", ") + ".").join(" ");
-  const H = 260, L = 56, R = 18, T = 14, B = 36, [root, W] = frame("drift", H, label);
+  const span = data.monitor.days.map((r) => Date.parse(r.day)), first = Math.min(...span), last = Math.max(...span);
+  const short = (d) => date(d, { day: "numeric", month: "short" });
+  const label = `${m.label} by release; within each release, one point per day in date order. ` + versions.map((v) => `OpenCode ${v}: ` +
+    rows.filter((r) => r.version === v).map((r) => `${short(r.day)} ${m.fmt(m.value(r))}`).join(", ") + ".").join(" ");
+  const W0 = Math.max(240, $("drift").clientWidth), tilt = (W0 - 64) / versions.length < 60;
+  const H = tilt ? 300 : 280, L = 56, R = 8, T = 14, B = tilt ? 72 : 52, [root, W] = frame("drift", H, label);
   const hi = Math.max(...rows.map(m.value), 1e-9) * 1.15, step = niceStep(hi, 4);
-  const x = (d) => L + (last > first ? ((Date.parse(d) - first) / (last - first)) * (W - L - R) : (W - L - R) / 2);
-  const y = (v) => T + (H - T - B) * (1 - v / hi);
-  for (let v = 0; v <= hi + 1e-12; v += step) root.append(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, m.fmt(v)));
-  const every = Math.ceil(days.length / Math.max(1, Math.floor((W - L - R) / 64)));
-  days.forEach((d, i) => i % every || root.append(svg("text", { x: x(d), y: H - 12, "text-anchor": "middle" }, date(d, { day: "numeric", month: "short" }))));
-  versions.forEach((v) => {
-    const pts = rows.filter((r) => r.version === v).sort((a, b) => a.day.localeCompare(b.day));
-    root.append(svg("path", { d: pts.map((r, i) => `${i ? "L" : "M"}${x(r.day)},${y(m.value(r))}`).join(""), class: "drift-line", stroke: paint(v) }));
+  const band = (W - L - R) / versions.length, pad = Math.min(band * 0.2, 24);
+  const x = (v, d) => L + versions.indexOf(v) * band + pad + (last > first ? (Date.parse(d) - first) / (last - first) : 0.5) * (band - 2 * pad);
+  const y = (val) => T + (H - T - B) * (1 - val / hi);
+  for (let val = 0; val <= hi + 1e-12; val += step) root.append(svg("line", { x1: L, x2: W - R, y1: y(val), y2: y(val), class: val ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(val) + 4, "text-anchor": "end" }, m.fmt(val)));
+  versions.forEach((v, i) => {
+    const mid = L + (i + 0.5) * band, pts = rows.filter((r) => r.version === v).sort((a, b) => a.day.localeCompare(b.day));
+    if (i) root.append(svg("line", { x1: L + i * band, x2: L + i * band, y1: T, y2: H - B, class: "grid" }));
+    root.append(tilt ? svg("text", { x: mid, y: H - B + 16, "text-anchor": "end", class: "value", transform: `rotate(-40 ${mid} ${H - B + 16})` }, v)
+      : svg("text", { x: mid, y: H - B + 20, "text-anchor": "middle", class: "value" }, v));
+    if (pts.length && band >= 96) root.append(svg("text", { x: mid, y: H - B + 38, "text-anchor": "middle", class: "drift-dates" },
+      pts[0].day === pts.at(-1).day ? short(pts[0].day) : `${short(pts[0].day)}–${short(pts.at(-1).day)}`));
+    root.append(svg("path", { d: pts.map((r, j) => `${j ? "L" : "M"}${x(v, r.day)},${y(m.value(r))}`).join(""), class: "drift-line", stroke: series(v).edge }));
     pts.forEach((r) => {
       const g = svg("g");
-      g.append(svg("title", {}, `OpenCode ${v}, ${date(r.day, { dateStyle: "medium" })}: ${m.fmt(m.value(r))} (${r.n} requests)`), marker(v, x(r.day), y(m.value(r)), 4, paint(v)));
+      g.append(svg("title", {}, `OpenCode ${v}, ${date(r.day, { dateStyle: "medium" })}: ${m.fmt(m.value(r))} (${r.n} requests)`), marker(v, x(v, r.day), y(m.value(r)), 4));
       root.append(g);
     });
   });
-  $("drift-key").replaceChildren(...versions.map((v) => { const li = el("li"); li.append(key(v, paint(v)), v); return li; }));
   table("drift-runs", ["Run", "Dates", "Requests", "Failed", "Model reported", "First token", "Speed", "Tokens out"],
     data.monitor.runs.map((r) => [r.run, r.first === r.last ? date(r.first, { day: "numeric", month: "short" }) : `${date(r.first, { day: "numeric", month: "short" })}–${date(r.last, { day: "numeric", month: "short" })}`,
       `${r.n}`, `${r.errors} (${((r.errors / r.n) * 100).toFixed(1)}%)`,
