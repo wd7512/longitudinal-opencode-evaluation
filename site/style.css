@@ -60,6 +60,7 @@ svg .pareto-label, svg .bar-value { font-size: 12px; }
 
 .sample { font-size: clamp(15px, 3.8vw, 18px); font-weight: 600; }
 #plot-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; font-size: 14px; color: var(--ink2); }
+#plot-key[hidden] { display: none; }
 #plot-key li { display: flex; align-items: center; gap: 6px; }
 .leader { stroke: var(--ink2); stroke-width: 1; opacity: 0.55; }
 .leader-head { fill: var(--ink2); opacity: 0.55; }
