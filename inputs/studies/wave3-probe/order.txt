@@ -1,0 +1,17 @@
+# seed 20261215: task order per repetition, then arm order per block
+block-01-01-swtbenchverified-test-runserver-zero-address oc-2.5.1
+block-01-02-build-word2vec-pipeline oc-2.5.1
+block-01-03-bix-diff-expr-mirna oc-2.5.1
+block-01-04-featurebench-add-feature-mlflow-bedrock-autolog oc-2.5.1
+block-01-05-sqlite-utils-safe-import-checkpoints oc-2.5.1
+block-01-06-featurebench-add-feature-mlflow-unity-catalog oc-2.5.1
+block-01-07-spider2-dbt-twilio-messaging oc-2.5.1
+block-01-08-awilix-async-container-initialization oc-2.5.1
+block-01-09-featurebench-add-feature-xarray-backend-chunks oc-2.5.1
+block-01-10-sldbench-discover-vocab-scaling-law oc-2.5.1
+block-01-11-qcircuitbench-design-ternary-simon-circuit-n3 oc-2.5.1
+block-01-12-scicode-tetrahedron-dos-integral oc-2.5.1
+block-01-13-replicationbench-find-galactic-vz-peaks oc-2.5.1
+block-01-14-scicode-dna-binding-site-scanner oc-2.5.1
+block-01-15-aiomonitor-task-snapshots-diff oc-2.5.1
+block-01-16-bix-cpg-density-jackdaw oc-2.5.1
