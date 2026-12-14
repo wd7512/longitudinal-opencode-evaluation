@@ -1,0 +1,31 @@
+{"pid":986823,"t":1797104922.3541806,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-95936/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1797104922.354479,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1797104922.3545284,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1797104922.3545606,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1797104922.354587,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1797104922.3546119,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1797104922.3546357,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1797104922.3546581,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1797104922.35468,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1797104922.3547015,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1797104922.3547227,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1797104922.3547459,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1797104922.3547702,"type":"launch_check"}
+{"detail":"required_memory_mb=36864 fits Docker memory; concurrency=4, max_task_memory_mb=32768, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1797104922.354794,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1797104922.354817,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1797104922.3548388,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1797104922.3548605,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1797104922.3548825,"type":"launch_check"}
+{"command":"/tmp/loe-study-95936/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/oc-2.1-2.3/oc-2.1-2.3-block-01-02-etree-xml-diff-patch-20261212T194842354181Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/oc-2.1-2.3/oc-2.1-2.3-block-01-02-etree-xml-diff-patch-20261212T194842354181Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/oc-2.1-2.3/oc-2.1-2.3-block-01-02-etree-xml-diff-patch-20261212T194842354181Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1797104922.8718116,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1797104956.1614099,"type":"harbor_exit"}
+{"arm":"oc-2.3.2","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797104956.1618445,"task":"say-hello","trial":"say-hello__7w5vc6G","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.1.4","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797104956.1618445,"task":"say-hello","trial":"say-hello__UTRMFCx","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.2.7","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797104956.1618445,"task":"say-hello","trial":"say-hello__oJGoFuh","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1797104956.1692762,"time":"2026-12-13T18:51:55+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-95936/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/oc-2.1-2.3/oc-2.1-2.3-block-01-02-etree-xml-diff-patch-20261212T194842354181Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/oc-2.1-2.3/oc-2.1-2.3-block-01-02-etree-xml-diff-patch-20261212T194842354181Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/oc-2.1-2.3/oc-2.1-2.3-block-01-02-etree-xml-diff-patch-20261212T194842354181Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-13T18:51:55+00:00","job":"main","pass":0,"t":1797104956.17013,"type":"harbor_start"}
+{"arm":"oc-2.2.7","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797105681.4069242,"task":"etree-xml-diff-patch","trial":"etree-xml-diff-patch__SVeJnmb","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.1.4","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797105721.4323125,"task":"etree-xml-diff-patch","trial":"etree-xml-diff-patch__vBBW2xF","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.3.2","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797105861.4932914,"task":"etree-xml-diff-patch","trial":"etree-xml-diff-patch__5Etbmjm","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1797105866.507461,"type":"harbor_exit"}
+{"t":1797105866.6448464,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":3,"slots_incomplete":0,"t":1797105866.6552844,"type":"finish"}

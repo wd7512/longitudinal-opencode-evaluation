@@ -1,0 +1,7 @@
+ok harbor-job oc-2.1.4 etree-xml-diff-patch__FPKYsCH requests=65 effort={'high': 65} finish={'tool_calls': 63, 'stop': 2} usage=65/65 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 etree-xml-diff-patch__cPRGfpY requests=52 effort={'high': 52} finish={'tool_calls': 50, 'stop': 2} usage=52/52 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 etree-xml-diff-patch__yAVxZhS requests=55 effort={'high': 55} finish={'tool_calls': 53, 'stop': 2} usage=55/55 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__KNAjYqw requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__eC4VnC2 requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__yjWgf92 requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

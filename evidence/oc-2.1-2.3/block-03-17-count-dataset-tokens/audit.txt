@@ -1,0 +1,7 @@
+FAIL harbor-job oc-2.3.2 count-dataset-tokens__KAdGVfV requests=119 effort={'high': 119} finish={'tool_calls': 116, 'stop': 2, 'missing': 1} usage=118/119 reward=0.0 oom=None
+FAIL harbor-job oc-2.1.4 count-dataset-tokens__hod8Ewz requests=79 effort={'high': 66, None: 13} finish={'tool_calls': 64, 'stop': 6, 'length': 9} usage=79/79 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 count-dataset-tokens__jPkJsGo requests=57 effort={'high': 57} finish={'tool_calls': 55, 'stop': 2} usage=57/57 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__56ac2n3 requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__rhmx4Ar requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__xxEZXDY requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=fail

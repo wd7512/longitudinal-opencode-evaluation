@@ -1,0 +1,7 @@
+ok harbor-job oc-2.2.7 dna-insert__8CpC6gk requests=34 effort={'high': 34} finish={'tool_calls': 32, 'stop': 2} usage=34/34 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 dna-insert__GKSqZti requests=35 effort={'high': 35} finish={'tool_calls': 33, 'stop': 2} usage=35/35 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 dna-insert__VA6BTpr requests=32 effort={'high': 32} finish={'tool_calls': 30, 'stop': 2} usage=32/32 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__UhkwaAX requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__VWNrJY3 requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__dF6Nt6F requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

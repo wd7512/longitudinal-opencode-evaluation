@@ -1,0 +1,7 @@
+ok harbor-job oc-2.2.7 fix-ocaml-gc__4XTK5t4 requests=43 effort={'high': 43} finish={'tool_calls': 41, 'stop': 2} usage=43/43 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 fix-ocaml-gc__eQcxYkh requests=28 effort={'high': 28} finish={'tool_calls': 26, 'stop': 2} usage=28/28 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 fix-ocaml-gc__nj2wqNU requests=30 effort={'high': 30} finish={'tool_calls': 28, 'stop': 2} usage=30/30 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__ABrpBGX requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__bsCaZqz requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__xDY3zui requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

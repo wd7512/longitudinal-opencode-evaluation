@@ -1,0 +1,7 @@
+ok canary-job oc-2.1.4 say-hello__DUWn2FN requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__gvoWNHo requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__j2nE9Zd requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 torch-tensor-parallelism__83n3bdA requests=15 effort={'high': 15} finish={'stop': 2, 'tool_calls': 13} usage=15/15 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 torch-tensor-parallelism__FWQmFSR requests=34 effort={'high': 34} finish={'stop': 2, 'tool_calls': 32} usage=34/34 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 torch-tensor-parallelism__XmduGZy requests=10 effort={'high': 10} finish={'stop': 2, 'tool_calls': 8} usage=10/10 reward=1.0 oom=None
+audit=pass

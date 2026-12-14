@@ -1,0 +1,7 @@
+ok harbor-job oc-2.1.4 kv-store-grpc__26oVAHu requests=10 effort={'high': 10} finish={'stop': 2, 'tool_calls': 8} usage=10/10 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 kv-store-grpc__dxNLKFX requests=11 effort={'high': 11} finish={'tool_calls': 9, 'stop': 2} usage=11/11 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 kv-store-grpc__h2nj4oh requests=10 effort={'high': 10} finish={'tool_calls': 8, 'stop': 2} usage=10/10 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__VtSN3pX requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__ZzVxcVd requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__jYC4xKK requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

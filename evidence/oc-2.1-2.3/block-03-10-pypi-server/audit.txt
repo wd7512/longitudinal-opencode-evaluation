@@ -1,0 +1,7 @@
+ok harbor-job oc-2.3.2 pypi-server__L2XNwZx requests=13 effort={'high': 13} finish={'stop': 2, 'tool_calls': 11} usage=13/13 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 pypi-server__UaiFpcV requests=18 effort={'high': 18} finish={'stop': 2, 'tool_calls': 16} usage=18/18 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 pypi-server__Y3kc3Cy requests=13 effort={'high': 13} finish={'stop': 2, 'tool_calls': 11} usage=13/13 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__ZZSYDPC requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__o2cSMXS requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__zmMqLko requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

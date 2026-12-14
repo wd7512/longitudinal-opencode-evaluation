@@ -1,0 +1,7 @@
+ok canary-job oc-2.3.2 say-hello__5EW9ryv requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__5wdvqYM requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__RcTNAw7 requests=6 effort={'high': 6} finish={'tool_calls': 5, 'stop': 1} usage=6/6 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 swebenchverified-fix-django-mti__HaV6rkV requests=28 effort={'high': 28} finish={'stop': 2, 'tool_calls': 26} usage=28/28 reward=0.0 oom=None
+ok harbor-job oc-2.1.4 swebenchverified-fix-django-mti__gP3rkng requests=33 effort={'high': 33} finish={'tool_calls': 31, 'stop': 2} usage=33/33 reward=0.0 oom=None
+ok harbor-job oc-2.2.7 swebenchverified-fix-django-mti__o2zmHEQ requests=23 effort={'high': 23} finish={'stop': 2, 'tool_calls': 21} usage=23/23 reward=0.0 oom=None
+audit=pass

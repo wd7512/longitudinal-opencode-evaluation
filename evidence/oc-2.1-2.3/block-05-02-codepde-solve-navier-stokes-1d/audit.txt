@@ -1,0 +1,7 @@
+ok harbor-job oc-2.1.4 codepde-solve-navier-stokes-1d__4nSfvBw requests=46 effort={'high': 46} finish={'stop': 2, 'tool_calls': 44} usage=46/46 reward=0.0 oom=None
+ok harbor-job oc-2.2.7 codepde-solve-navier-stokes-1d__RNwERoX requests=40 effort={'high': 40} finish={'stop': 2, 'tool_calls': 38} usage=40/40 reward=0.0 oom=None
+FAIL harbor-job oc-2.3.2 codepde-solve-navier-stokes-1d__edgcn9u requests=64 effort={'high': 64} finish={'tool_calls': 62, 'stop': 1, 'missing': 1} usage=63/64 reward=0.0 oom=None
+ok canary-job oc-2.3.2 say-hello__fRxRGTF requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__uandq6k requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__zCJcuTQ requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=fail

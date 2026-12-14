@@ -1,0 +1,7 @@
+ok harbor-job oc-2.3.2 large-scale-text-editing__Qi3PH9a requests=16 effort={'high': 16} finish={'tool_calls': 14, 'stop': 2} usage=16/16 reward=0.0 oom=None
+ok harbor-job oc-2.2.7 large-scale-text-editing__isfcMgB requests=18 effort={'high': 18} finish={'stop': 2, 'tool_calls': 16} usage=18/18 reward=0.0 oom=None
+ok harbor-job oc-2.1.4 large-scale-text-editing__twMsrqN requests=15 effort={'high': 15} finish={'tool_calls': 13, 'stop': 2} usage=15/15 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__4TJ4BXJ requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__Uv8Pur9 requests=4 effort={'high': 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__pHea7vj requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

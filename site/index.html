@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmarking OpenCode releases</title>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <main>
@@ -12,9 +12,10 @@
   <p class="lede">Does a newer OpenCode release solve more tasks? Every release runs the same offline tasks with the same model,
     on one machine. All numbers are computed from the <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/evidence">committed evidence</a>.</p>
   <p id="sample" class="sample" aria-live="polite"></p>
-  <p class="muted">OpenCode 2.5.1 came out after the main runs (3–8 December), so it ran on its own on 10–11 December, on the
-    same tasks, machine, model setting and runner version; it is matched to the other releases by task and repetition rather than run
-    beside them in the same block. Charts compare only task repetitions in which every release reached the model. <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-2/results.md">Full results, including startup failures</a>.</p>
+  <p class="muted">The main runs (3–8 December) compared 1.0.223, 1.19.6, 2.0.32 and 2.4.3. Two later runs added releases on the
+    same tasks, machine, model setting and runner version: 2.5.1 on its own on 10–11 December, and 2.1.4, 2.2.7 and 2.3.2 together
+    on 12–14 December. Releases from different runs are matched by task and repetition rather than run beside each other in the same
+    block. Charts compare only task repetitions in which every release reached the model. <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/blob/main/analysis/wave-2/results.md">Full results, including startup failures</a>.</p>
   <section class="card skinny">
     <h2 class="small">Pass rate by release</h2><p class="muted">Share of trials passed. Intervals are in the Pareto chart and the release table.</p>
     <figure id="rate"></figure>
@@ -78,6 +79,6 @@
       <a href="https://github.com/wd7512/longitudinal-opencode-evaluation/tree/main/analysis">write-ups</a> · <a href="data.json">data.json</a></p>
   </section>
 </main>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

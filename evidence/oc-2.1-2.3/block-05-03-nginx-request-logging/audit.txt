@@ -1,0 +1,7 @@
+ok harbor-job oc-2.2.7 nginx-request-logging__3q2fUVw requests=10 effort={'high': 10} finish={'stop': 2, 'tool_calls': 8} usage=10/10 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 nginx-request-logging__9oA937i requests=10 effort={'high': 10} finish={'stop': 2, 'tool_calls': 8} usage=10/10 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 nginx-request-logging__ZbUvkT5 requests=10 effort={'high': 10} finish={'stop': 2, 'tool_calls': 8} usage=10/10 reward=0.0 oom=None
+ok canary-job oc-2.2.7 say-hello__BB7gizf requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__VdMt3CF requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__jzVEim5 requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

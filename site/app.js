@@ -72,7 +72,7 @@ function pareto(stats, versions, axis) {
   const label = `Pass rate against ${axis === "cost" ? "estimated cost per trial" : "median agent time"}. ` +
     versions.map((v) => `OpenCode ${v}: ${pct(stats[v].rate)} at ${fmt(xv(v))} (95% ${fmt(xci(v)[0])}–${fmt(xci(v)[1])})${frontier.includes(v) ? ", on the frontier" : ""}.`).join(" ");
   const H = 320, L = 42, T = 16, B = 48, [root, W] = frame("chart", H, label);
-  const compact = W < 540, R = 18;
+  const compact = W < 540, many = versions.length > 5, R = 18;
   const plotRight = W - R;
   const step = niceStep(hi, Math.max(2, Math.min(5, Math.floor((plotRight - L) / 53))));
   const x = (v) => L + (v / hi) * (W - L - R), y = (r) => T + (H - T - B) * (1 - r);
@@ -80,10 +80,9 @@ function pareto(stats, versions, axis) {
   [0, 0.25, 0.5, 0.75, 1].forEach((r) => root.append(svg("line", { x1: L, x2: W - R, y1: y(r), y2: y(r), class: r ? "grid" : "axis" }), svg("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, pct(r))));
   ticks.forEach((v) => root.append(svg("text", { x: x(v), y: H - B + 20, "text-anchor": "middle" }, isCost ? `$${v.toFixed(Math.max(2, -Math.floor(Math.log10(step))))}` : `${v}`)));
   root.append(svg("text", { x: (L + plotRight) / 2, y: H - 8, "text-anchor": "middle" }, isCost ? "Cost per trial" : "Median time (min)"));
-  const pts = versions.map((v, i) => ({ v, px: x(xv(v)), py: y(stats[v].rate), paint: `var(--plot-${i + 1}, ${series(v).edge})` }));
-  // Use the full plotting width on phones; put precise values in a keyed list below.
-  $("plot-key").hidden = !compact;
-  $("plot-key").replaceChildren(...(compact ? pts.map(({ v, paint }) => {
+  const pts = versions.map((v, i) => ({ v, px: x(xv(v)), py: y(stats[v].rate), paint: many ? undefined : `var(--plot-${i + 1}, ${series(v).edge})` }));
+  $("plot-key").hidden = !(compact || many);
+  $("plot-key").replaceChildren(...(compact || many ? pts.map(({ v, paint }) => {
     const row = el("li");
     row.append(key(v, paint), el("span", v), el("strong", pct(stats[v].rate)), el("span", fmt(xv(v))));
     return row;
@@ -93,13 +92,14 @@ function pareto(stats, versions, axis) {
   const placed = pts.flatMap(({ v, px, py }) => [[px - 9, px + 9, py - 9, py + 9], [px - 3, px + 3, y(stats[v].ci[1]), y(stats[v].ci[0])]]);
   for (const { v, px, py, paint } of pts) {
     const s = stats[v];
-    root.append(svg("line", { x1: px, x2: px, y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: paint, class: "whisker" }));
+    root.append(svg("line", { x1: px, x2: px, y1: y(s.ci[0]), y2: y(s.ci[1]), stroke: paint || series(v).edge, class: "whisker" }));
   }
   if (!compact) for (const { v, px, py } of [...pts].sort((a, b) => a.px - b.px)) {
     const spots = [[12, 4], [-12, 4], [0, y(stats[v].ci[1]) - py - 6], [0, y(stats[v].ci[0]) - py + 16], [10, -12], [-10, -12], [10, 20], [-10, 20]];
     const box = (t, [dx, dy]) => { const w = t.length * 7.2, x0 = dx > 0 ? px + dx : dx < 0 ? px + dx - w : px - w / 2; return [x0, x0 + w, py + dy - 12, py + dy + 4]; };
     const free = (b) => b[0] >= L && b[1] <= W - 4 && b[2] >= 0 && b[3] <= H - B && !placed.some((o) => b[0] < o[1] && o[0] < b[1] && b[2] < o[3] && o[2] < b[3]);
-    const [text, spot] = [v + " · " + pct(stats[v].rate), v].flatMap((t) => spots.map((sp) => [t, sp])).find(([t, sp]) => free(box(t, sp))) || [v, spots[0]];
+    const [text, spot] = [v + " · " + pct(stats[v].rate), v].flatMap((t) => spots.map((sp) => [t, sp])).find(([t, sp]) => free(box(t, sp))) || [];
+    if (!text) continue;
     const b = box(text, spot);
     placed.push(b);
     root.append(svg("rect", { x: b[0] - 3, y: b[2], width: b[1] - b[0] + 6, height: 16, rx: 4, class: "label-bg" }),
