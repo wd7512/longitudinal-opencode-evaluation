@@ -27,7 +27,9 @@ Pins written by import_tasks.py (they have `vendored`) also choose, per task:
     source       vendored: the task repository at pins_commit; otherwise the pinned source, with
                  tasks.git.path when the task sits in a folder (needs HRR with tasks.git.path)
     machine check  the file in inputs/machine-check/ whose task source matches and which includes
-                 the task (oracle 1.0, do-nothing 0.0); refused if there is none.
+                 the task (oracle 1.0, do-nothing 0.0); refused if there is none. A study file may
+                 set machine_check = "<file name>" to use only that file (for a study on another
+                 partition, whose host profile only its own check matches).
     concurrency  the study's when the check found no listening port (and host_ports: none);
                  otherwise 1. The check's concurrency must be at least this.
 """
@@ -72,10 +74,10 @@ def _pin(tasks: dict, name: str) -> dict:
     return tomllib.loads(text)
 
 
-def _check_for(source: dict, name: str, concurrency: int) -> tuple[str, dict]:
+def _check_for(source: dict, name: str, concurrency: int, only: str | None) -> tuple[str, dict]:
     """The machine-check file for this source that includes the task at enough concurrency."""
     found = []
-    for path in sorted(CHECKS.glob("*.json")):
+    for path in [CHECKS / only] if only else sorted(CHECKS.glob("*.json")):
         check = json.loads(path.read_text())
         if check["task_source"] != {"git": source} or name not in check["included"]:
             continue
@@ -119,7 +121,7 @@ def _task_plan(study: dict, name: str) -> dict:
         folder = str(PurePosixPath(pin["source"]["path"]).parent)
         if folder != ".":
             source["path"] = folder
-    check_name, fit = _check_for(source, name, study["concurrency"])
+    check_name, fit = _check_for(source, name, study["concurrency"], study.get("machine_check"))
     return {
         "source": source, "include": name, "images": pin["image"]["mode"],
         "machine_check": f"../../machine-check/{check_name}", "concurrency": fit["concurrency"],

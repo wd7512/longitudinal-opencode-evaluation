@@ -1,0 +1,40 @@
+# Wave 3 probe: can each wave-3 task run end to end with Muse? One trial per task, OpenCode 2.5.1,
+# Muse Ember 1.1 on Meta's API (card in meta/, as meta-ember-2x), 1 repetition, on genoa (partition.txt)
+# so it neither shares a milan node with meta-ember-2x nor competes for its CPUs. Uses only the genoa
+# machine check (machine_check below), which also rechecks the 7 tasks already checked on milan.
+# Tasks are those of the 16 that pass that check. Not a study result: a feasibility probe before
+# wave 3 is planned for real (on milan, with its own check). 48 GB: one trial at a time.
+name = "wave3-probe"
+seed = 20261215
+repetitions = 1
+concurrency = 4
+model = "meta/muse-ember-1.1"
+arms = ["oc-2.5.1"]
+machine_check = "tasks-824800a-wave3probe-genoa-c4.json"
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "sqlite-utils-safe-import-checkpoints",
+  "aiomonitor-task-snapshots-diff",
+  "awilix-async-container-initialization",
+  "swtbenchverified-test-runserver-zero-address",
+  "replicationbench-find-galactic-vz-peaks",
+  "sldbench-discover-vocab-scaling-law",
+  "spider2-dbt-twilio-messaging",
+  "scicode-dna-binding-site-scanner",
+  "scicode-tetrahedron-dos-integral",
+  "build-word2vec-pipeline",
+  "featurebench-add-feature-xarray-backend-chunks",
+  "bix-cpg-density-jackdaw",
+  "bix-diff-expr-mirna",
+  "featurebench-add-feature-mlflow-bedrock-autolog",
+  "featurebench-add-feature-mlflow-unity-catalog",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0

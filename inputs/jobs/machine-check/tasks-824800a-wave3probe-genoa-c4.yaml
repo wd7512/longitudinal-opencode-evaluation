@@ -1,0 +1,24 @@
+# Wave 3 probe on genoa (study wave3-probe; run with LOE_STUDY=wave3-probe so partition.txt applies).
+# Oracle and do-nothing for the 16 wave-3 tasks in scope: 9 never checked (DeepSWE x3, SWT-bench,
+# ReplicationBench, SLDBench, Spider2-dbt, SciCode x2) and 7 already checked on milan, rechecked here
+# because a check only matches a host with the same profile (genoa's memory differs). gso and the two
+# AlgoTune tasks are left out (dropped speed tasks); cybergym-ossfuzz-42m too (setup fails in every
+# check). nginx-request-logging is the port-detection control. Task repo at 824800a (offline pins).
+name: loe-mc-tasks-824800a-wave3probe-genoa-c4
+model: opencodego/muse-ember-1.1-free
+task_order: as_listed
+repetitions: 1
+concurrency: 4
+tasks:
+  git:
+    url: https://github.com/wd7512/longitudinal-opencode-tasks.git
+    commit: 824800aec4110f9cc8b7cb03061738e0d7ab7c57
+  include: [sqlite-utils-safe-import-checkpoints, aiomonitor-task-snapshots-diff, awilix-async-container-initialization, swtbenchverified-test-runserver-zero-address, replicationbench-find-galactic-vz-peaks, sldbench-discover-vocab-scaling-law, spider2-dbt-twilio-messaging, scicode-dna-binding-site-scanner, scicode-tetrahedron-dos-integral, build-word2vec-pipeline, featurebench-add-feature-xarray-backend-chunks, bix-cpg-density-jackdaw, bix-diff-expr-mirna, featurebench-add-feature-mlflow-bedrock-autolog, featurebench-add-feature-mlflow-unity-catalog, qcircuitbench-design-ternary-simon-circuit-n3, nginx-request-logging]
+  exclude: []
+  images: prebuilt
+  host_ports: none
+machine_check: ../../machine-check/tasks-824800a-wave3probe-genoa-c4.json
+arms:
+  - {label: oc-2.5.1, harness: opencode, commit: d98c6c183c72d0f9aa66108721b2a27c04936df2}
+proxy: {host: 0.0.0.0, port: 8766, container_host: 10.0.2.2}
+limits: {memory_warn_multiplier: 1.0, memory_kill_multiplier: 4.0}
