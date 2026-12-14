@@ -11,6 +11,10 @@
 # Runs, or resumes, every block of one study, in block order, inside one allocation.
 #   LOE_STUDY=<name>  the study folder inputs/studies/<name>/ (study.toml, block-NN.yaml), committed
 #   LOE_STOP_MARGIN_MIN  minutes before the allocation ends to stop launching trials (default 30)
+#   LOE_SHARD=<k>/<n>  run only the blocks whose position in block order, counted from 0, is k modulo n
+#                      (default 0/1, every block), so n jobs on n different nodes share one study. Each
+#                      shard keeps its runs in /tmp/loe-runs/<study>-s<k>of<n> and copies in only its own
+#                      blocks' run folders, so shards never overwrite each other's copies on scratch.
 # A study folder may hold hrr-ref.txt (its HRR ref, instead of inputs/hrr-ref.txt) and key-file.txt
 # (the name of its key file in $SCRATCHDIR/.secrets/, instead of loe-opencode-go.env).
 # A block is one job file and one `hrr run`. hrr runs on node-local /tmp (/tmp/loe-runs/<study>,
@@ -36,8 +40,15 @@ study_dir="$LOE_REPO/inputs/studies/$study"
 state="$LOE_ROOT/runs/$study"
 evidence="$LOE_ROOT/evidence/$study"
 margin_min="${LOE_STOP_MARGIN_MIN:-30}"
+shard="${LOE_SHARD:-0/1}"
+shard_k="${shard%/*}"
+shard_n="${shard#*/}"
+case "$shard_k/$shard_n" in
+    *[!0-9/]*|/*|*/) echo "refusing: LOE_SHARD=$shard is not k/n" >&2; exit 1 ;;
+esac
+[ "$shard_k" -lt "$shard_n" ] || { echo "refusing: LOE_SHARD=$shard needs k < n" >&2; exit 1; }
 mkdir -p "$state" "$evidence"
-printf 'study=%s margin_min=%s\n' "$study" "$margin_min" >>"$receipt/summary.txt"
+printf 'study=%s margin_min=%s shard=%s\n' "$study" "$margin_min" "$shard" >>"$receipt/summary.txt"
 [ -f "$state/quota-halt" ] && { echo "refusing: $study halted on quota; see $state/quota-halt" >>"$receipt/summary.txt"; exit 1; }
 [ -f "$state/failed" ] && { echo "refusing: a block of $study failed; see $state/failed" >>"$receipt/summary.txt"; exit 1; }
 
@@ -48,6 +59,13 @@ stop_at="$(date -d "@$stop_epoch" --iso-8601=seconds)"
 echo "stop_at=$stop_at" >>"$receipt/summary.txt"
 
 runs_local="/tmp/loe-runs/$study"
+[ "$shard_n" = 1 ] || runs_local="/tmp/loe-runs/$study-s${shard_k}of$shard_n"
+blocks=()
+i=0
+for job in "$study_dir"/block-*.yaml; do
+    [ $((i % shard_n)) = "$shard_k" ] && blocks+=("$(basename "$job" .yaml)")
+    i=$((i + 1))
+done
 mkdir -p "$state/runs"
 loe_start_engine || exit 1
 trap 'loe_copy_runs "$runs_local" "$state/runs"; save_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1; loe_userns rm -rf "$runs_local" >>"$log" 2>&1; loe_cleanup' EXIT
@@ -55,7 +73,9 @@ trap 'loe_copy_runs "$runs_local" "$state/runs"; save_image_cache "$LOE_IMAGE_CA
 mkdir -p "$runs_local"
 for kept in "$state/runs"/*/; do
     case "$kept" in *.copying/) continue ;; esac
-    [ -d "$kept" ] && cp -a "$kept" "$runs_local/" 2>>"$log"
+    mine=0
+    for block in "${blocks[@]}"; do case "$(basename "$kept")" in "$study-$block-"*) mine=1 ;; esac; done
+    [ "$mine" = 1 ] && [ -d "$kept" ] && cp -a "$kept" "$runs_local/" 2>>"$log"
 done
 load_image_cache "$LOE_IMAGE_CACHE" >>"$receipt/cache.log" 2>&1
 loe_install_hrr || exit 1
@@ -64,8 +84,8 @@ loe_load_key || exit 1
 cd "$study_dir" || exit 1
 
 rc=0
-for job in block-*.yaml; do
-    block=${job%.yaml}
+for block in "${blocks[@]}"; do
+    job="$block.yaml"
     if [ -f "$state/$block.done" ]; then echo "$block=done" >>"$receipt/summary.txt"; continue; fi
     if [ "$(date +%s)" -ge "$stop_epoch" ]; then echo "$block=not_started_deadline" >>"$receipt/summary.txt"; rc=2; break; fi
     if [ -s "$state/$block.run-id" ]; then
