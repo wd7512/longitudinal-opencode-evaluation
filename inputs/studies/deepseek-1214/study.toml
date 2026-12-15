@@ -1,0 +1,35 @@
+# DeepSeek V4.1 Flash 1214 (DeepSeek's 2026-12-14 update) on OpenCode 2.5.1, the same arm, variant
+# (high), 20 tasks, 5 repetitions, pins, limits, seed and job memory as oc-2.5.1, which ran
+# deepseek-v4.1-flash through OpenCode Go: 100 trials, compared with oc-2.5.1. 1214 is not on
+# OpenCode Go, so it goes through OpenRouter (card in openrouter/ next to the block files, read by
+# HRR v0.1.11 from the job file's folder; hrr-ref.txt), with the account's provider routing set to
+# DeepSeek only and no fallbacks, as DeepSeek itself served the Go route. Different route and HRR
+# release from oc-2.5.1 (v0.1.10), so it is its own study, not pooled with it.
+name = "deepseek-1214"
+seed = 20261210
+repetitions = 5
+concurrency = 4
+model = "openrouter/deepseek/deepseek-v4.1-flash-1214"
+variant = "high"
+arms = ["oc-2.5.1"]
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores", "hf-model-inference",
+  "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[tasks.pin_commits]
+swebenchverified-fix-django-mti-parent-link = "a3cbf216865be7a56620478011df64b5ed5c4a43"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0
