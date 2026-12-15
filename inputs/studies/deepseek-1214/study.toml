@@ -1,15 +1,14 @@
-# DeepSeek V4.1 Flash 1214 (DeepSeek's 2026-12-14 update) on OpenCode 2.5.1, the same arm, variant
-# (high), 20 tasks, 5 repetitions, pins, limits, seed and job memory as oc-2.5.1, which ran
-# deepseek-v4.1-flash through OpenCode Go: 100 trials, compared with oc-2.5.1. 1214 is not on
-# OpenCode Go, so it goes through OpenRouter (card in openrouter/ next to the block files, read by
-# HRR v0.1.11 from the job file's folder; hrr-ref.txt), with the account's provider routing set to
-# DeepSeek only and no fallbacks, as DeepSeek itself served the Go route. Different route and HRR
-# release from oc-2.5.1 (v0.1.10), so it is its own study, not pooled with it.
+# DeepSeek V4.1 Flash 1214 (DeepSeek's 2026-12-14 update) on OpenCode 2.5.1. OpenCode Go moved its
+# deepseek-v4.1-flash id to 1214 on 2026-12-14 (models.dev names it "DeepSeek V4.1 Flash 1214",
+# release_date 2026-12-14); oc-2.5.1 ran the same id on 2026-12-10 and 12-11, before the switch.
+# Everything else is oc-2.5.1's: route, card, key, arm, variant (high), 20 tasks, 5 repetitions,
+# pins, limits, seed, block order, job memory and HRR (v0.1.10), so the block files differ only in
+# the study name and each trial pairs with oc-2.5.1's. Its own study: the model behind the id changed.
 name = "deepseek-1214"
 seed = 20261210
 repetitions = 5
 concurrency = 4
-model = "openrouter/deepseek/deepseek-v4.1-flash-1214"
+model = "opencodego/deepseek-v4.1-flash"
 variant = "high"
 arms = ["oc-2.5.1"]
 
