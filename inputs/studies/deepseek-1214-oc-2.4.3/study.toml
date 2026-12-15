@@ -1,0 +1,35 @@
+# DeepSeek V4.1 Flash 1214 on OpenCode 2.4.3: the conditions of the waves' 2.4.3 arm (the earlier
+# post's DeepSeek V4.1 Flash 1017 result, 63/100, and Muse Ember's ember-2.4.3 study, 48/100), so the
+# new model is reported out of the same 100 trials. Same route and id as the waves
+# (opencodego/deepseek-v4.1-flash, which OpenCode Go moved to 1214 on 2026-12-14), variant high,
+# the 20 tasks of the matched cohort, 5 repetitions, pins (django at a3cbf21), limits, and HRR
+# v0.1.10 (inputs/hrr-ref.txt, as the waves' 2.4.3 blocks), with one release per block as in
+# deepseek-1214, whose study file this is but for the arm. Job memory 48 GB (mem-mb.txt).
+name = "deepseek-1214-oc-2.4.3"
+seed = 20261210
+repetitions = 5
+concurrency = 4
+model = "opencodego/deepseek-v4.1-flash"
+variant = "high"
+arms = ["oc-2.4.3"]
+
+[tasks]
+pins_repo = "https://github.com/wd7512/longitudinal-opencode-tasks"
+pins_commit = "824800aec4110f9cc8b7cb03061738e0d7ab7c57"
+include = [
+  "log-summary-date-ranges", "fix-ocaml-gc", "kv-store-grpc", "count-dataset-tokens",
+  "torch-tensor-parallelism", "dna-insert", "etree-xml-diff-patch",
+  "httpx-streaming-json-iteration", "swebenchverified-fix-django-mti-parent-link",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-pov-ray", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "dacode-predict-essay-scores", "hf-model-inference",
+  "large-scale-text-editing", "nginx-request-logging", "pypi-server",
+  "qcircuitbench-design-ternary-simon-circuit-n3",
+]
+host_ports = "none"
+
+[tasks.pin_commits]
+swebenchverified-fix-django-mti-parent-link = "a3cbf216865be7a56620478011df64b5ed5c4a43"
+
+[limits]
+memory_warn_multiplier = 1.0
+memory_kill_multiplier = 4.0
