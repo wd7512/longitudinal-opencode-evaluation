@@ -36,8 +36,11 @@ hrr_ref_file="$LOE_REPO/inputs/studies/${LOE_STUDY:-none}/hrr-ref.txt"
 [ -f "$hrr_ref_file" ] || hrr_ref_file="$LOE_REPO/inputs/hrr-ref.txt"
 hrr_ref="${HRR_REF:-$(cat "$hrr_ref_file")}"
 hrr_src="$work/hrr-src"
+# A commit only on a deleted branch (such as a merged pull request's) is not cloned; fetch it by id.
 git clone --quiet https://github.com/wd7512/harbor-research-runner "$hrr_src" \
-    && git -C "$hrr_src" checkout --quiet "$hrr_ref" || { echo "refusing: cannot check out HRR $hrr_ref" >&2; exit 1; }
+    && { git -C "$hrr_src" checkout --quiet "$hrr_ref" 2>/dev/null \
+        || { git -C "$hrr_src" fetch --quiet origin "$hrr_ref" && git -C "$hrr_src" checkout --quiet "$hrr_ref"; }; } \
+    || { echo "refusing: cannot check out HRR $hrr_ref" >&2; exit 1; }
 hrr_commit="$(git -C "$hrr_src" rev-parse HEAD)"
 printf 'hrr_ref=%s hrr_commit=%s\n' "$hrr_ref" "$hrr_commit" >>"$receipt/summary.txt"
 
