@@ -1,0 +1,4 @@
+FAIL set-aside-trials oc-2.4.3 build-pov-ray__Go4yMqq requests=17 effort={'high': 17} finish={'tool_calls': 13, 'stop': 2, 'missing': 2} usage=15/17 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 build-pov-ray__kpDeLW3 requests=13 effort={'high': 13} finish={'tool_calls': 11, 'stop': 2} usage=13/13 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__46beB29 requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=fail

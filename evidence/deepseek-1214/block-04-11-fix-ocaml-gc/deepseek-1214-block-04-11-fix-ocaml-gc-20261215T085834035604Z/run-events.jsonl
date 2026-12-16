@@ -1,0 +1,27 @@
+{"pid":1163685,"t":1797325114.035604,"tool_commit":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_revision":"8fb87756f5243f48d31750f106b6a12e6d8587e0","tool_version":"0.1.10","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-96385/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1797325114.0359235,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1797325114.0359728,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1797325114.0360057,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1797325114.0360343,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1797325114.0360596,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1797325114.0360837,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1797325114.0361068,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1797325114.0361288,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1797325114.0361502,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1797325114.0361717,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1797325114.0361943,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1797325114.0362163,"type":"launch_check"}
+{"detail":"required_memory_mb=12288 fits Docker memory; concurrency=4, max_task_memory_mb=8192, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1797325114.0362387,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1797325114.0362608,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1797325114.0362825,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1797325114.0363047,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1797325114.036326,"type":"launch_check"}
+{"command":"/tmp/loe-study-96385/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/deepseek-1214-s0of5/deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/deepseek-1214-s0of5/deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/deepseek-1214-s0of5/deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1797325114.5518825,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1797325144.53984,"type":"harbor_exit"}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797325144.5402935,"task":"say-hello","trial":"say-hello__PUikdj3","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1797325144.5435562,"time":"2026-12-16T06:13:00+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-96385/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/deepseek-1214-s0of5/deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/deepseek-1214-s0of5/deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/deepseek-1214-s0of5/deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-16T06:13:00+00:00","job":"main","pass":0,"t":1797325144.544208,"type":"harbor_start"}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797325865.865559,"task":"fix-ocaml-gc","trial":"fix-ocaml-gc__8CzWSpG","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1797325870.8767202,"type":"harbor_exit"}
+{"t":1797325871.0600994,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":1,"slots_incomplete":0,"t":1797325871.0638533,"type":"finish"}

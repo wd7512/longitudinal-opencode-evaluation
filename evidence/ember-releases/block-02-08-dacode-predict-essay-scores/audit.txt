@@ -1,0 +1,9 @@
+ok harbor-job oc-2.0.32 dacode-predict-essay-scores__35BWckK requests=34 effort={None: 34} finish={'tool_calls': 32, 'stop': 2} usage=34/34 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 dacode-predict-essay-scores__QihpMZX requests=16 effort={None: 16} finish={'tool_calls': 16} usage=16/16 reward=0.0 oom=None
+ok harbor-job oc-1.0.223 dacode-predict-essay-scores__bii8yT7 requests=42 effort={None: 42} finish={'tool_calls': 42} usage=42/42 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 dacode-predict-essay-scores__rgvFB8N requests=26 effort={None: 26} finish={'tool_calls': 23, 'stop': 3} usage=26/26 reward=0.0 oom=None
+ok canary-job oc-2.0.32 say-hello__9fL3PVH requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__KziCxfP requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__W2dsXQ3 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__WwBiVc2 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

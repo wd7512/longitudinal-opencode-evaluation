@@ -1,0 +1,9 @@
+ok canary-job oc-2.5.1 say-hello__7qhLpgf requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__aSw6aaV requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__ezxaQNj requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__jNMSYhE requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok harbor-job oc-1.0.223 torch-tensor-parallelism__7HDV9T4 requests=33 effort={None: 33} finish={'tool_calls': 32, 'stop': 1} usage=33/33 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 torch-tensor-parallelism__LiVAuQj requests=36 effort={None: 36} finish={'tool_calls': 34, 'stop': 2} usage=36/36 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 torch-tensor-parallelism__ZHXtvyF requests=47 effort={None: 47} finish={'tool_calls': 46, 'stop': 1} usage=47/47 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 torch-tensor-parallelism__hVnAij8 requests=42 effort={None: 42} finish={'tool_calls': 40, 'stop': 2} usage=42/42 reward=1.0 oom=None
+audit=pass

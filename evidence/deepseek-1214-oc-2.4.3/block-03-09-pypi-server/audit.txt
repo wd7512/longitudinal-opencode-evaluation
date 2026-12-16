@@ -1,0 +1,3 @@
+ok harbor-job oc-2.4.3 pypi-server__emZ9pgE requests=12 effort={'high': 12} finish={'tool_calls': 10, 'stop': 2} usage=12/12 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__XF2hrjj requests=3 effort={'high': 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

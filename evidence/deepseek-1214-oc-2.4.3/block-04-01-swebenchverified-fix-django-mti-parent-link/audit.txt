@@ -1,0 +1,3 @@
+ok canary-job oc-2.4.3 say-hello__wZdeb7g requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 swebenchverified-fix-django-mti__xSr9gzD requests=19 effort={'high': 19} finish={'stop': 2, 'tool_calls': 17} usage=19/19 reward=0.0 oom=None
+audit=pass

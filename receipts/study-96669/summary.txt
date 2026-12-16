@@ -1,0 +1,53 @@
+job=96669 kind=study started=2026-12-15T16:45:01+00:00
+study_commit=bb34684fb5b4b0c0c42f5a0f833fbaf418f00c9b
+node=x3002c0s22b3m0 partition=milan arch=x86_64 cpus=64 mem_mb=49152 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=182d8e3b32eae09ad65214c472c698735633e244 hrr_commit=182d8e3b32eae09ad65214c472c698735633e244
+study=ember-2.4.3-repeat margin_min=30 shard=3/5
+stop_at=2026-12-16T16:15:00+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.10
+block-01-04-httpx-streaming-json-iteration=0
+block-01-04-httpx-streaming-json-iteration-run-id=ember-2.4.3-repeat-block-01-04-httpx-streaming-json-iteration-20261215T170954875062Z
+block-01-09-qcircuitbench-design-ternary-simon-circuit-n3=0
+block-01-09-qcircuitbench-design-ternary-simon-circuit-n3-run-id=ember-2.4.3-repeat-block-01-09-qcircuitbench-design-ternary-simon-circuit-n3-20261215T172402970113Z
+block-01-14-build-word2vec-pipeline=0
+block-01-14-build-word2vec-pipeline-run-id=ember-2.4.3-repeat-block-01-14-build-word2vec-pipeline-20261215T173157344877Z
+block-01-19-build-pov-ray=0
+block-01-19-build-pov-ray-run-id=ember-2.4.3-repeat-block-01-19-build-pov-ray-20261215T174412298212Z
+block-02-04-bix-cpg-density-jackdaw=0
+block-02-04-bix-cpg-density-jackdaw-run-id=ember-2.4.3-repeat-block-02-04-bix-cpg-density-jackdaw-20261215T175106691767Z
+block-02-09-httpx-streaming-json-iteration=0
+block-02-09-httpx-streaming-json-iteration-run-id=ember-2.4.3-repeat-block-02-09-httpx-streaming-json-iteration-20261215T175744549968Z
+block-02-14-torch-tensor-parallelism=0
+block-02-14-torch-tensor-parallelism-run-id=ember-2.4.3-repeat-block-02-14-torch-tensor-parallelism-20261215T181912432203Z
+block-02-19-pypi-server=0
+block-02-19-pypi-server-run-id=ember-2.4.3-repeat-block-02-19-pypi-server-20261215T182800896651Z
+block-03-04-dacode-predict-essay-scores=0
+block-03-04-dacode-predict-essay-scores-run-id=ember-2.4.3-repeat-block-03-04-dacode-predict-essay-scores-20261215T183028224917Z
+block-03-09-build-word2vec-pipeline=0
+block-03-09-build-word2vec-pipeline-run-id=ember-2.4.3-repeat-block-03-09-build-word2vec-pipeline-20261215T184553897365Z
+block-03-14-build-pov-ray=0
+block-03-14-build-pov-ray-run-id=ember-2.4.3-repeat-block-03-14-build-pov-ray-20261215T184813118112Z
+block-03-19-dna-insert=0
+block-03-19-dna-insert-run-id=ember-2.4.3-repeat-block-03-19-dna-insert-20261215T185617411892Z
+block-04-04-codepde-solve-navier-stokes-1d=0
+block-04-04-codepde-solve-navier-stokes-1d-run-id=ember-2.4.3-repeat-block-04-04-codepde-solve-navier-stokes-1d-20261215T190041828054Z
+block-04-09-bix-diff-expr-mirna=0
+block-04-09-bix-diff-expr-mirna-run-id=ember-2.4.3-repeat-block-04-09-bix-diff-expr-mirna-20261215T195253238825Z
+block-04-14-nginx-request-logging=0
+block-04-14-nginx-request-logging-run-id=ember-2.4.3-repeat-block-04-14-nginx-request-logging-20261215T195755710634Z
+block-04-19-pypi-server=0
+block-04-19-pypi-server-run-id=ember-2.4.3-repeat-block-04-19-pypi-server-20261215T195951037768Z
+block-05-04-hf-model-inference=0
+block-05-04-hf-model-inference-run-id=ember-2.4.3-repeat-block-05-04-hf-model-inference-20261215T200259458498Z
+block-05-09-torch-tensor-parallelism=0
+block-05-09-torch-tensor-parallelism-run-id=ember-2.4.3-repeat-block-05-09-torch-tensor-parallelism-20261215T200549424317Z
+block-05-14-bix-diff-expr-mirna=0
+block-05-14-bix-diff-expr-mirna-run-id=ember-2.4.3-repeat-block-05-14-bix-diff-expr-mirna-20261215T201148191569Z
+block-05-19-nginx-request-logging=0
+block-05-19-nginx-request-logging-run-id=ember-2.4.3-repeat-block-05-19-nginx-request-logging-20261215T201404626354Z
+overall=0
+work_removed=1
+finished=2026-12-15T20:17:55+00:00

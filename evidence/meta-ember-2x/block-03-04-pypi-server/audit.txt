@@ -1,0 +1,13 @@
+ok harbor-job oc-2.3.2 pypi-server__CdbsnKZ requests=15 effort={None: 15} finish={'tool_calls': 13, 'stop': 2} usage=15/15 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 pypi-server__QQ3Ubk4 requests=16 effort={None: 16} finish={'tool_calls': 14, 'stop': 2} usage=16/16 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 pypi-server__U2sWfix requests=31 effort={None: 31} finish={'tool_calls': 29, 'stop': 2} usage=31/31 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 pypi-server__gxoUxUP requests=23 effort={None: 23} finish={'tool_calls': 21, 'stop': 2} usage=23/23 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 pypi-server__tW5d26s requests=17 effort={None: 17} finish={'tool_calls': 15, 'stop': 2} usage=17/17 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 pypi-server__wGNmMBD requests=14 effort={None: 14} finish={'tool_calls': 12, 'stop': 2} usage=14/14 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__9Rxvtih requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__9p7TBLf requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__HawUEXg requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__MWKXmeD requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__nrbXkGs requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__vqdBVHP requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

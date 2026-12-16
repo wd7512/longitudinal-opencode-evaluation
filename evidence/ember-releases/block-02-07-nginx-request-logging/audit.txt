@@ -1,0 +1,9 @@
+ok harbor-job oc-2.5.1 nginx-request-logging__6UYudgF requests=11 effort={None: 11} finish={'tool_calls': 9, 'stop': 2} usage=11/11 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 nginx-request-logging__R49Ddye requests=14 effort={None: 14} finish={'tool_calls': 13, 'stop': 1} usage=14/14 reward=1.0 oom=None
+ok harbor-job oc-1.0.223 nginx-request-logging__aUK9eR5 requests=12 effort={None: 12} finish={'tool_calls': 11, 'stop': 1} usage=12/12 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 nginx-request-logging__iMiRzRC requests=9 effort={None: 9} finish={'tool_calls': 7, 'stop': 2} usage=9/9 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__ci8Hse2 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__i7Nii5c requests=5 effort={None: 5} finish={'tool_calls': 4, 'stop': 1} usage=5/5 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__oZGJEF2 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__yghWMHk requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

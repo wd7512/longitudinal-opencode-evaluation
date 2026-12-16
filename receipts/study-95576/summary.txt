@@ -1,0 +1,37 @@
+job=95576 kind=study started=2026-12-11T11:21:52+00:00
+study_commit=0d7c578aa3a6ca6e475d777fc27d21364703ec5e
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=64 mem_mb=163840 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=182d8e3b32eae09ad65214c472c698735633e244 hrr_commit=182d8e3b32eae09ad65214c472c698735633e244
+study=ember-releases margin_min=30
+stop_at=2026-12-12T10:51:51+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.10
+block-01-01-log-summary-date-ranges=0
+block-01-01-log-summary-date-ranges-run-id=ember-releases-block-01-01-log-summary-date-ranges-20261211T113428366254Z
+block-01-02-pypi-server=0
+block-01-02-pypi-server-run-id=ember-releases-block-01-02-pypi-server-20261211T113811141067Z
+block-01-03-swebenchverified-fix-django-mti-parent-link=0
+block-01-03-swebenchverified-fix-django-mti-parent-link-run-id=ember-releases-block-01-03-swebenchverified-fix-django-mti-parent-link-20261211T114503851999Z
+block-01-04-dna-insert=0
+block-01-04-dna-insert-run-id=ember-releases-block-01-04-dna-insert-20261211T115713102064Z
+block-01-05-build-word2vec-pipeline=0
+block-01-05-build-word2vec-pipeline-run-id=ember-releases-block-01-05-build-word2vec-pipeline-20261211T120737722671Z
+block-01-06-fix-ocaml-gc=0
+block-01-06-fix-ocaml-gc-run-id=ember-releases-block-01-06-fix-ocaml-gc-20261211T121804917956Z
+block-01-07-httpx-streaming-json-iteration=0
+block-01-07-httpx-streaming-json-iteration-run-id=ember-releases-block-01-07-httpx-streaming-json-iteration-20261211T122931373109Z
+block-01-08-qcircuitbench-design-ternary-simon-circuit-n3=0
+block-01-08-qcircuitbench-design-ternary-simon-circuit-n3-run-id=ember-releases-block-01-08-qcircuitbench-design-ternary-simon-circuit-n3-20261211T124309433054Z
+block-01-09-dacode-predict-essay-scores=0
+block-01-09-dacode-predict-essay-scores-run-id=ember-releases-block-01-09-dacode-predict-essay-scores-20261211T125027279593Z
+block-01-10-nginx-request-logging=0
+block-01-10-nginx-request-logging-run-id=ember-releases-block-01-10-nginx-request-logging-20261211T132001036090Z
+block-01-11-kv-store-grpc=0
+block-01-11-kv-store-grpc-run-id=ember-releases-block-01-11-kv-store-grpc-20261211T132926439419Z
+block-01-12-codepde-solve-navier-stokes-1d=1
+block-01-12-codepde-solve-navier-stokes-1d-run-id=ember-releases-block-01-12-codepde-solve-navier-stokes-1d-20261211T133916151714Z
+overall=1
+work_removed=1
+finished=2026-12-11T13:44:31+00:00

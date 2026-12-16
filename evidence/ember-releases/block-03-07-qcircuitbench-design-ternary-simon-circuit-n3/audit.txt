@@ -1,0 +1,13 @@
+ok harbor-job oc-2.0.32 qcircuitbench-design-ternary-sim__3GYQAZs requests=35 effort={None: 35} finish={'tool_calls': 33, 'stop': 2} usage=35/35 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.5.1 qcircuitbench-design-ternary-sim__QvynjJB requests=36 effort={None: 36} finish={'stop': 2, 'tool_calls': 31, 'missing': 3} usage=33/36 reward=1.0 oom=None
+FAIL set-aside-trials oc-1.19.6 qcircuitbench-design-ternary-sim__S6oQ3Ad requests=60 effort={None: 60} finish={'missing': 2, 'tool_calls': 58} usage=58/60 reward=0.0 oom=None
+FAIL set-aside-trials oc-1.0.223 qcircuitbench-design-ternary-sim__Z7E6kjo requests=56 effort={None: 56} finish={'tool_calls': 53, 'missing': 2, 'stop': 1} usage=54/56 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 qcircuitbench-design-ternary-sim__cxo5Gx6 requests=44 effort={None: 44} finish={'tool_calls': 42, 'stop': 2} usage=44/44 reward=0.0 oom=None
+ok harbor-job oc-1.19.6 qcircuitbench-design-ternary-sim__q8LXLie requests=64 effort={None: 64} finish={'tool_calls': 63, 'stop': 1} usage=64/64 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.0.32 qcircuitbench-design-ternary-sim__uK39XNb requests=28 effort={None: 28} finish={'stop': 2, 'tool_calls': 24, 'missing': 2} usage=26/28 reward=0.0 oom=None
+ok harbor-job oc-1.0.223 qcircuitbench-design-ternary-sim__vikS4La requests=46 effort={None: 46} finish={'tool_calls': 45, 'stop': 1} usage=46/46 reward=0.0 oom=None
+ok canary-job oc-1.19.6 say-hello__788skeg requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__FyVaRmt requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__Pn9bfnH requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__eaFJJFG requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=fail

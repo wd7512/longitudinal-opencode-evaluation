@@ -1,0 +1,9 @@
+ok harbor-job oc-1.0.223 codepde-solve-navier-stokes-1d__5aDf2cu requests=3 effort={None: 3} finish={'tool_calls': 2, 'length': 1} usage=3/3 reward=0.0 oom=None
+ok harbor-job oc-2.0.32 codepde-solve-navier-stokes-1d__NeE9iqV requests=38 effort={None: 38} finish={'tool_calls': 37, 'stop': 1} usage=38/38 reward=0.0 oom=None
+ok harbor-job oc-1.19.6 codepde-solve-navier-stokes-1d__ksNesVE requests=32 effort={None: 32} finish={'tool_calls': 31, 'stop': 1} usage=32/32 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 codepde-solve-navier-stokes-1d__pYJCnGm requests=65 effort={None: 65} finish={'tool_calls': 63, 'stop': 2} usage=65/65 reward=0.0 oom=None
+ok canary-job oc-1.19.6 say-hello__5PJABiy requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__WqkN7W7 requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__tsReBpU requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__zkT9DCH requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

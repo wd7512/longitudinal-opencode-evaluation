@@ -1,0 +1,53 @@
+job=96385 kind=study started=2026-12-15T06:43:00+00:00
+study_commit=3341181e0b750135a7d38a1cd52c30501f4b38e0
+node=x3002c0s20b1m0 partition=milan arch=x86_64 cpus=64 mem_mb=49152 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.10 hrr_commit=8fb87756f5243f48d31750f106b6a12e6d8587e0
+study=deepseek-1214 margin_min=30 shard=0/5
+stop_at=2026-12-16T06:13:00+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.10
+block-01-01-dacode-predict-essay-scores=0
+block-01-01-dacode-predict-essay-scores-run-id=deepseek-1214-block-01-01-dacode-predict-essay-scores-20261215T070145387486Z
+block-01-06-build-word2vec-pipeline=0
+block-01-06-build-word2vec-pipeline-run-id=deepseek-1214-block-01-06-build-word2vec-pipeline-20261215T073333853290Z
+block-01-11-build-pov-ray=0
+block-01-11-build-pov-ray-run-id=deepseek-1214-block-01-11-build-pov-ray-20261215T074144654444Z
+block-01-16-httpx-streaming-json-iteration=0
+block-01-16-httpx-streaming-json-iteration-run-id=deepseek-1214-block-01-16-httpx-streaming-json-iteration-20261215T074523823751Z
+block-02-01-bix-diff-expr-mirna=0
+block-02-01-bix-diff-expr-mirna-run-id=deepseek-1214-block-02-01-bix-diff-expr-mirna-20261215T075755788173Z
+block-02-06-pypi-server=0
+block-02-06-pypi-server-run-id=deepseek-1214-block-02-06-pypi-server-20261215T080358582392Z
+block-02-11-log-summary-date-ranges=0
+block-02-11-log-summary-date-ranges-run-id=deepseek-1214-block-02-11-log-summary-date-ranges-20261215T080637074883Z
+block-02-16-dacode-predict-essay-scores=0
+block-02-16-dacode-predict-essay-scores-run-id=deepseek-1214-block-02-16-dacode-predict-essay-scores-20261215T080806480867Z
+block-03-01-bix-diff-expr-mirna=0
+block-03-01-bix-diff-expr-mirna-run-id=deepseek-1214-block-03-01-bix-diff-expr-mirna-20261215T082739471172Z
+block-03-06-log-summary-date-ranges=0
+block-03-06-log-summary-date-ranges-run-id=deepseek-1214-block-03-06-log-summary-date-ranges-20261215T083003926626Z
+block-03-11-dna-insert=0
+block-03-11-dna-insert-run-id=deepseek-1214-block-03-11-dna-insert-20261215T083118432828Z
+block-03-16-etree-xml-diff-patch=0
+block-03-16-etree-xml-diff-patch-run-id=deepseek-1214-block-03-16-etree-xml-diff-patch-20261215T083548138660Z
+block-04-01-swebenchverified-fix-django-mti-parent-link=0
+block-04-01-swebenchverified-fix-django-mti-parent-link-run-id=deepseek-1214-block-04-01-swebenchverified-fix-django-mti-parent-link-20261215T085230142563Z
+block-04-06-count-dataset-tokens=0
+block-04-06-count-dataset-tokens-run-id=deepseek-1214-block-04-06-count-dataset-tokens-20261215T085535895717Z
+block-04-11-fix-ocaml-gc=0
+block-04-11-fix-ocaml-gc-run-id=deepseek-1214-block-04-11-fix-ocaml-gc-20261215T085834035604Z
+block-04-16-torch-tensor-parallelism=0
+block-04-16-torch-tensor-parallelism-run-id=deepseek-1214-block-04-16-torch-tensor-parallelism-20261215T091119020710Z
+block-05-01-etree-xml-diff-patch=0
+block-05-01-etree-xml-diff-patch-run-id=deepseek-1214-block-05-01-etree-xml-diff-patch-20261215T091650726577Z
+block-05-06-pypi-server=0
+block-05-06-pypi-server-run-id=deepseek-1214-block-05-06-pypi-server-20261215T092853289664Z
+block-05-11-large-scale-text-editing=0
+block-05-11-large-scale-text-editing-run-id=deepseek-1214-block-05-11-large-scale-text-editing-20261215T093138686194Z
+block-05-16-log-summary-date-ranges=0
+block-05-16-log-summary-date-ranges-run-id=deepseek-1214-block-05-16-log-summary-date-ranges-20261215T093550358860Z
+overall=0
+work_removed=1
+finished=2026-12-15T09:38:42+00:00

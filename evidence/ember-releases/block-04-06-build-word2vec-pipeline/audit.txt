@@ -1,0 +1,9 @@
+ok harbor-job oc-2.0.32 build-word2vec-pipeline__Kjr8cHK requests=10 effort={None: 10} finish={'stop': 2, 'tool_calls': 8} usage=10/10 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 build-word2vec-pipeline__MGJDGja requests=16 effort={None: 16} finish={'tool_calls': 14, 'stop': 2} usage=16/16 reward=1.0 oom=None
+ok harbor-job oc-1.0.223 build-word2vec-pipeline__axS4ETD requests=7 effort={None: 7} finish={'tool_calls': 6, 'stop': 1} usage=7/7 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 build-word2vec-pipeline__nAGDbaz requests=17 effort={None: 17} finish={'tool_calls': 16, 'stop': 1} usage=17/17 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__CCZj6pD requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__W9uYCrc requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__bqsgqK3 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__gH2CBD3 requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

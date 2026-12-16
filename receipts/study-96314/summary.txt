@@ -1,0 +1,10 @@
+job=96314 kind=study started=2026-12-14T17:26:15+00:00
+study_commit=cbba706158e9c00f7ef2d25871c0ee33c3b5df3f
+node=x3002c0s22b3m0 partition=milan arch=x86_64 cpus=64 mem_mb=163840 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.11 hrr_commit=a64e3ec1f21e2e128c01399be6175776a86c6ca2
+study=meta-ember-2x margin_min=30 shard=3/4
+stop_at=2026-12-15T16:56:15+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+work_removed=1
+finished=2026-12-14T17:28:13+00:00

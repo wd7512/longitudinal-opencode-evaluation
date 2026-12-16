@@ -1,0 +1,9 @@
+ok harbor-job oc-2.0.32 httpx-streaming-json-iteration__4AY2Bn8 requests=110 effort={None: 110} finish={'tool_calls': 108, 'stop': 2} usage=110/110 reward=0.0 oom=None
+ok harbor-job oc-1.19.6 httpx-streaming-json-iteration__DN4Dot2 requests=19 effort={None: 19} finish={'tool_calls': 18, 'length': 1} usage=19/19 reward=0.0 oom=None
+ok harbor-job oc-1.0.223 httpx-streaming-json-iteration__ar2HURE requests=84 effort={None: 84} finish={'tool_calls': 83, 'stop': 1} usage=84/84 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 httpx-streaming-json-iteration__yLQ976v requests=108 effort={None: 108} finish={'tool_calls': 106, 'stop': 2} usage=108/108 reward=0.0 oom=None
+ok canary-job oc-1.0.223 say-hello__WWbG42Y requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__cV4QBUF requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__dFPjqgJ requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__da76Mxa requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

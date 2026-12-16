@@ -1,0 +1,9 @@
+ok harbor-job oc-2.0.32 bix-diff-expr-mirna__DYwRgra requests=20 effort={None: 20} finish={'tool_calls': 18, 'stop': 2} usage=20/20 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 bix-diff-expr-mirna__NqBS3qc requests=17 effort={None: 17} finish={'tool_calls': 15, 'stop': 2} usage=17/17 reward=1.0 oom=None
+ok harbor-job oc-1.0.223 bix-diff-expr-mirna__k4gjXBQ requests=13 effort={None: 13} finish={'tool_calls': 12, 'stop': 1} usage=13/13 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 bix-diff-expr-mirna__zE84487 requests=21 effort={None: 21} finish={'tool_calls': 20, 'stop': 1} usage=21/21 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__MtqTgRB requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__YXHshpe requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__b3ZdrdT requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__ujioQdS requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

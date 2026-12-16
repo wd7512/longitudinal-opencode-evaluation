@@ -1,0 +1,4 @@
+ok harbor-job oc-2.5.1 etree-xml-diff-patch__ERgWp5C requests=32 effort={'high': 32} finish={'tool_calls': 30, 'stop': 2} usage=32/32 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.5.1 etree-xml-diff-patch__GLtQo9e requests=20 effort={'high': 20} finish={'tool_calls': 16, 'stop': 2, 'missing': 2} usage=18/20 reward=0.0 oom=None
+ok canary-job oc-2.5.1 say-hello__62pGY57 requests=2 effort={'high': 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=fail

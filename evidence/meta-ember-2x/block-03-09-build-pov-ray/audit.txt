@@ -1,0 +1,13 @@
+ok harbor-job oc-2.3.2 build-pov-ray__AanEBZD requests=78 effort={None: 78} finish={'tool_calls': 76, 'stop': 2} usage=78/78 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 build-pov-ray__VqQ834T requests=52 effort={None: 52} finish={'tool_calls': 50, 'stop': 2} usage=52/52 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 build-pov-ray__apGW4qz requests=61 effort={None: 61} finish={'tool_calls': 59, 'stop': 2} usage=61/61 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 build-pov-ray__fWEXicd requests=64 effort={None: 64} finish={'tool_calls': 62, 'stop': 2} usage=64/64 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 build-pov-ray__iwmN35g requests=137 effort={None: 137} finish={'tool_calls': 135, 'stop': 2} usage=137/137 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 build-pov-ray__nCMiqAh requests=50 effort={None: 50} finish={'tool_calls': 48, 'stop': 2} usage=50/50 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__Kz2zp2c requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__SYAQ3De requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__phSrbPy requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__wHaGHiv requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__xrKn3TJ requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__znoo5RQ requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

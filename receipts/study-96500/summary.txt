@@ -1,0 +1,53 @@
+job=96500 kind=study started=2026-12-15T12:30:57+00:00
+study_commit=679369c0afeb74d94ed4ecf0496cdd725eb0817c
+node=x3002c0s22b3m0 partition=milan arch=x86_64 cpus=64 mem_mb=49152 cpu_model=AMD_EPYC_7713_64-Core_Processor
+uv=uv 0.12.13 docker=29.9.3 compose=2.39.4 engine=rootless-docker storage=overlay2
+hrr_ref=v0.1.10 hrr_commit=8fb87756f5243f48d31750f106b6a12e6d8587e0
+study=deepseek-1214-oc-2.4.3 margin_min=30 shard=3/5
+stop_at=2026-12-16T12:00:56+00:00
+engine=rootless-docker storage_driver=overlay2 docker=29.9.3
+install=0
+hrr=0.1.10
+block-01-04-count-dataset-tokens=0
+block-01-04-count-dataset-tokens-run-id=deepseek-1214-oc-2.4.3-block-01-04-count-dataset-tokens-20261215T125439695766Z
+block-01-09-dna-insert=0
+block-01-09-dna-insert-run-id=deepseek-1214-oc-2.4.3-block-01-09-dna-insert-20261215T125940516817Z
+block-01-14-kv-store-grpc=0
+block-01-14-kv-store-grpc-run-id=deepseek-1214-oc-2.4.3-block-01-14-kv-store-grpc-20261215T130427061013Z
+block-01-19-bix-cpg-density-jackdaw=0
+block-01-19-bix-cpg-density-jackdaw-run-id=deepseek-1214-oc-2.4.3-block-01-19-bix-cpg-density-jackdaw-20261215T130618881829Z
+block-02-04-build-pov-ray=0
+block-02-04-build-pov-ray-run-id=deepseek-1214-oc-2.4.3-block-02-04-build-pov-ray-20261215T131236638816Z
+block-02-09-bix-cpg-density-jackdaw=0
+block-02-09-bix-cpg-density-jackdaw-run-id=deepseek-1214-oc-2.4.3-block-02-09-bix-cpg-density-jackdaw-20261215T131633044199Z
+block-02-14-dna-insert=0
+block-02-14-dna-insert-run-id=deepseek-1214-oc-2.4.3-block-02-14-dna-insert-20261215T132348280226Z
+block-02-19-nginx-request-logging=0
+block-02-19-nginx-request-logging-run-id=deepseek-1214-oc-2.4.3-block-02-19-nginx-request-logging-20261215T132906924072Z
+block-03-04-swebenchverified-fix-django-mti-parent-link=0
+block-03-04-swebenchverified-fix-django-mti-parent-link-run-id=deepseek-1214-oc-2.4.3-block-03-04-swebenchverified-fix-django-mti-parent-link-20261215T133109958005Z
+block-03-09-pypi-server=0
+block-03-09-pypi-server-run-id=deepseek-1214-oc-2.4.3-block-03-09-pypi-server-20261215T133512906928Z
+block-03-14-qcircuitbench-design-ternary-simon-circuit-n3=0
+block-03-14-qcircuitbench-design-ternary-simon-circuit-n3-run-id=deepseek-1214-oc-2.4.3-block-03-14-qcircuitbench-design-ternary-simon-circuit-n3-20261215T133751076844Z
+block-03-19-build-pov-ray=0
+block-03-19-build-pov-ray-run-id=deepseek-1214-oc-2.4.3-block-03-19-build-pov-ray-20261215T135616248848Z
+block-04-04-qcircuitbench-design-ternary-simon-circuit-n3=0
+block-04-04-qcircuitbench-design-ternary-simon-circuit-n3-run-id=deepseek-1214-oc-2.4.3-block-04-04-qcircuitbench-design-ternary-simon-circuit-n3-20261215T140112618456Z
+block-04-09-bix-diff-expr-mirna=0
+block-04-09-bix-diff-expr-mirna-run-id=deepseek-1214-oc-2.4.3-block-04-09-bix-diff-expr-mirna-20261215T141912991620Z
+block-04-14-kv-store-grpc=0
+block-04-14-kv-store-grpc-run-id=deepseek-1214-oc-2.4.3-block-04-14-kv-store-grpc-20261215T142516891797Z
+block-04-19-etree-xml-diff-patch=0
+block-04-19-etree-xml-diff-patch-run-id=deepseek-1214-oc-2.4.3-block-04-19-etree-xml-diff-patch-20261215T142705446253Z
+block-05-04-qcircuitbench-design-ternary-simon-circuit-n3=0
+block-05-04-qcircuitbench-design-ternary-simon-circuit-n3-run-id=deepseek-1214-oc-2.4.3-block-05-04-qcircuitbench-design-ternary-simon-circuit-n3-20261215T144258456200Z
+block-05-09-httpx-streaming-json-iteration=0
+block-05-09-httpx-streaming-json-iteration-run-id=deepseek-1214-oc-2.4.3-block-05-09-httpx-streaming-json-iteration-20261215T145423805858Z
+block-05-14-build-word2vec-pipeline=0
+block-05-14-build-word2vec-pipeline-run-id=deepseek-1214-oc-2.4.3-block-05-14-build-word2vec-pipeline-20261215T153631119054Z
+block-05-19-nginx-request-logging=0
+block-05-19-nginx-request-logging-run-id=deepseek-1214-oc-2.4.3-block-05-19-nginx-request-logging-20261215T154528038304Z
+overall=0
+work_removed=1
+finished=2026-12-15T15:49:49+00:00

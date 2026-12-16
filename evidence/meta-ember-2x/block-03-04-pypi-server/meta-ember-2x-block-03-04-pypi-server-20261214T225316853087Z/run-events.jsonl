@@ -1,0 +1,39 @@
+{"pid":3379433,"t":1797288796.8530874,"tool_commit":"a64e3ec1f21e2e128c01399be6175776a86c6ca2","tool_revision":"a64e3ec1f21e2e128c01399be6175776a86c6ca2","tool_version":"0.1.11","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-96318/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1797288796.853377,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1797288796.853424,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1797288796.8534553,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1797288796.853483,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1797288796.853508,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1797288796.8535316,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1797288796.8535533,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1797288796.8535745,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1797288796.853595,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1797288796.853615,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1797288796.8536353,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1797288796.853656,"type":"launch_check"}
+{"detail":"required_memory_mb=12288 fits Docker memory; concurrency=1, max_task_memory_mb=8192, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1797288796.8536768,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1797288796.8536973,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1797288796.8537176,"type":"launch_check"}
+{"detail":"task container networking supports the job concurrency","name":"host_network_concurrency","ok":true,"t":1797288796.8537378,"type":"launch_check"}
+{"detail":"no shared-port evidence needed","name":"host_ports_evidence","ok":true,"t":1797288796.853758,"type":"launch_check"}
+{"detail":"model card 'meta/muse-ember-1.1' declares no sampling: temperature and top_p are whatever each harness release sends, else the provider's defaults, so they can differ between arms; declare `sampling` on the card ({} for provider defaults)","name":"sampling","t":1797288796.8562984,"type":"launch_warning"}
+{"detail":"model card 'meta/muse-ember-1.1' declares no limits: the harness is told a context of 1048576 and an output of 384000 tokens, which may not match the model; declare `limits` on the card","name":"limits","t":1797288796.8563452,"type":"launch_warning"}
+{"command":"/tmp/loe-study-96318/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/meta-ember-2x-s3of5/meta-ember-2x-block-03-04-pypi-server-20261214T225316853087Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/meta-ember-2x-s3of5/meta-ember-2x-block-03-04-pypi-server-20261214T225316853087Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/meta-ember-2x-s3of5/meta-ember-2x-block-03-04-pypi-server-20261214T225316853087Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1797288797.3715644,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1797288947.7379212,"type":"harbor_exit"}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797288947.7383296,"task":"say-hello","trial":"say-hello__9Rxvtih","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.2.7","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797288947.7383296,"task":"say-hello","trial":"say-hello__9p7TBLf","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.3.2","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797288947.7383296,"task":"say-hello","trial":"say-hello__HawUEXg","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797288947.7383296,"task":"say-hello","trial":"say-hello__MWKXmeD","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.1.4","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797288947.7383296,"task":"say-hello","trial":"say-hello__nrbXkGs","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797288947.7383296,"task":"say-hello","trial":"say-hello__vqdBVHP","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1797288947.7527196,"time":"2026-12-15T16:58:38+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-96318/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/meta-ember-2x-s3of5/meta-ember-2x-block-03-04-pypi-server-20261214T225316853087Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/meta-ember-2x-s3of5/meta-ember-2x-block-03-04-pypi-server-20261214T225316853087Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/meta-ember-2x-s3of5/meta-ember-2x-block-03-04-pypi-server-20261214T225316853087Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-15T16:58:38+00:00","job":"main","pass":0,"t":1797288947.7535808,"type":"harbor_start"}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797289097.794437,"task":"pypi-server","trial":"pypi-server__U2sWfix","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.2.7","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797289262.856673,"task":"pypi-server","trial":"pypi-server__gxoUxUP","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797289362.8997376,"task":"pypi-server","trial":"pypi-server__QQ3Ubk4","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.1.4","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797289437.9342427,"task":"pypi-server","trial":"pypi-server__wGNmMBD","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.3.2","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797289522.9735446,"task":"pypi-server","trial":"pypi-server__CdbsnKZ","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.4.3","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797289608.017584,"task":"pypi-server","trial":"pypi-server__tW5d26s","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1797289613.0275886,"type":"harbor_exit"}
+{"t":1797289613.1482642,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":6,"slots_incomplete":0,"t":1797289613.1550562,"type":"finish"}

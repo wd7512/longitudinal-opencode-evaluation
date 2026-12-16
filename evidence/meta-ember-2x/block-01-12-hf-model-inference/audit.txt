@@ -1,0 +1,13 @@
+ok harbor-job oc-2.4.3 hf-model-inference__2pCme6M requests=20 effort={None: 20} finish={'tool_calls': 18, 'stop': 2} usage=20/20 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 hf-model-inference__GwZn3GB requests=14 effort={None: 14} finish={'tool_calls': 12, 'stop': 2} usage=14/14 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 hf-model-inference__LqkHPQg requests=17 effort={None: 17} finish={'tool_calls': 15, 'stop': 2} usage=17/17 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 hf-model-inference__gKM9wb7 requests=11 effort={None: 11} finish={'tool_calls': 9, 'stop': 2} usage=11/11 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 hf-model-inference__qqoorA7 requests=15 effort={None: 15} finish={'tool_calls': 13, 'stop': 2} usage=15/15 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 hf-model-inference__s2phNnV requests=16 effort={None: 16} finish={'tool_calls': 14, 'stop': 2} usage=16/16 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__2htAtbe requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__93Vwxoe requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__AEGPe2R requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__DcBpcud requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__FfzwXxg requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__yPvcLoN requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

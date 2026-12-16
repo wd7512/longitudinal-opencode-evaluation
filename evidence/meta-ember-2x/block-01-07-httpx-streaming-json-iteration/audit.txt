@@ -1,0 +1,20 @@
+FAIL set-aside-trials oc-2.2.7 httpx-streaming-json-iteration__5bLXZe2 requests=30 effort={None: 30} finish={'tool_calls': 18, 'stop': 1, 'missing': 11} usage=19/30 reward=None oom=None
+FAIL set-aside-trials oc-2.4.3 httpx-streaming-json-iteration__7XD7ax6 requests=107 effort={None: 107} finish={'tool_calls': 94, 'stop': 2, 'missing': 11} usage=96/107 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.3.2 httpx-streaming-json-iteration__Ebh8fYA requests=97 effort={None: 97} finish={'tool_calls': 93, 'stop': 2, 'missing': 2} usage=95/97 reward=1.0 oom=None
+FAIL harbor-job oc-2.1.4 httpx-streaming-json-iteration__FtQJoPc requests=212 effort={None: 212} finish={'tool_calls': 207, 'stop': 2, 'missing': 3} usage=209/212 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 httpx-streaming-json-iteration__GTpLjY2 requests=97 effort={None: 97} finish={'tool_calls': 95, 'stop': 2} usage=97/97 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 httpx-streaming-json-iteration__HfF6Hiq requests=91 effort={None: 91} finish={'tool_calls': 89, 'stop': 2} usage=91/91 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.0.32 httpx-streaming-json-iteration__KPthEof requests=189 effort={None: 189} finish={'tool_calls': 175, 'stop': 2, 'missing': 12} usage=177/189 reward=0.0 oom=None
+ok harbor-job oc-2.3.2 httpx-streaming-json-iteration__QTmiEJ7 requests=104 effort={None: 104} finish={'tool_calls': 102, 'stop': 2} usage=104/104 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.1.4 httpx-streaming-json-iteration__TDKUWVQ requests=104 effort={None: 104} finish={'tool_calls': 96, 'stop': 2, 'missing': 6} usage=98/104 reward=0.0 oom=None
+ok harbor-job oc-2.0.32 httpx-streaming-json-iteration__aj2AAfF requests=165 effort={None: 165} finish={'tool_calls': 163, 'stop': 2} usage=165/165 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.3.2 httpx-streaming-json-iteration__mBtZeF8 requests=91 effort={None: 91} finish={'tool_calls': 86, 'stop': 2, 'missing': 3} usage=88/91 reward=0.0 oom=None
+ok harbor-job oc-2.2.7 httpx-streaming-json-iteration__pRmLQxM requests=170 effort={None: 170} finish={'tool_calls': 168, 'stop': 2} usage=170/170 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.5.1 httpx-streaming-json-iteration__pstszsg requests=82 effort={None: 82} finish={'tool_calls': 69, 'stop': 2, 'missing': 11} usage=71/82 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__9nuk2Tp requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__JZTMwS8 requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__PF3nPTT requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__SU8TfeW requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__T6PnpXf requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__iDMEvvK requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=fail

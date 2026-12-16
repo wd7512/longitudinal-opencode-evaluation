@@ -1,0 +1,15 @@
+FAIL set-aside-trials oc-2.2.7 dna-insert__2fhSEYc requests=26 effort={None: 26} finish={'tool_calls': 22, 'stop': 2, 'missing': 2} usage=24/26 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.0.32 dna-insert__ExUKPSe requests=33 effort={None: 33} finish={'tool_calls': 29, 'stop': 2, 'missing': 2} usage=31/33 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 dna-insert__JGtF6Yg requests=23 effort={None: 23} finish={'tool_calls': 21, 'stop': 2} usage=23/23 reward=0.0 oom=None
+FAIL harbor-job oc-2.3.2 dna-insert__Nk2qZcM requests=23 effort={None: 23} finish={'tool_calls': 20, 'stop': 2, 'missing': 1} usage=22/23 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 dna-insert__Pq8s8yW requests=45 effort={None: 45} finish={'tool_calls': 43, 'stop': 2} usage=45/45 reward=0.0 oom=None
+ok harbor-job oc-2.4.3 dna-insert__sZZZFRa requests=29 effort={None: 29} finish={'tool_calls': 27, 'stop': 2} usage=29/29 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 dna-insert__xAeFrYx requests=30 effort={None: 30} finish={'tool_calls': 28, 'stop': 2} usage=30/30 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 dna-insert__zWhvhLf requests=32 effort={None: 32} finish={'tool_calls': 30, 'stop': 2} usage=32/32 reward=0.0 oom=None
+ok canary-job oc-2.5.1 say-hello__K8RPbhT requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__PBGkbYA requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__PtRMcH4 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__uEHnKY8 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__uNrQQ9z requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__yHbH4GA requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+audit=fail

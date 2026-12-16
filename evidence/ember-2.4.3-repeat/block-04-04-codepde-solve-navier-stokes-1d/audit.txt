@@ -1,0 +1,3 @@
+ok harbor-job oc-2.4.3 codepde-solve-navier-stokes-1d__VAxCnbA requests=70 effort={None: 70} finish={'tool_calls': 67, 'stop': 3} usage=70/70 reward=0.0 oom=None
+ok canary-job oc-2.4.3 say-hello__y8i5zxh requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

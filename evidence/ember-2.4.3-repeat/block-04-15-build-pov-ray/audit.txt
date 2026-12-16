@@ -1,0 +1,3 @@
+ok harbor-job oc-2.4.3 build-pov-ray__uQrNg3C requests=102 effort={None: 102} finish={'tool_calls': 100, 'stop': 2} usage=102/102 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__uVSvcCK requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

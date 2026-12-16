@@ -1,0 +1,13 @@
+ok canary-job oc-2.2.7 say-hello__Pzgf7BA requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__XKUVRiX requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__a8N3tEV requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__sGmfZQC requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__xRSjB3w requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__ydSWT4J requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 swebenchverified-fix-django-mti__7jZ523z requests=82 effort={None: 82} finish={'tool_calls': 80, 'stop': 2} usage=82/82 reward=0.0 oom=None
+FAIL harbor-job oc-2.1.4 swebenchverified-fix-django-mti__EZnrZXc requests=95 effort={None: 95} finish={'tool_calls': 92, 'stop': 2, 'missing': 1} usage=94/95 reward=0.0 oom=None
+ok harbor-job oc-2.0.32 swebenchverified-fix-django-mti__Mt52oPP requests=102 effort={None: 102} finish={'tool_calls': 100, 'stop': 2} usage=102/102 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 swebenchverified-fix-django-mti__SrpYvse requests=111 effort={None: 111} finish={'tool_calls': 109, 'stop': 2} usage=111/111 reward=0.0 oom=None
+ok harbor-job oc-2.4.3 swebenchverified-fix-django-mti__snyv539 requests=101 effort={None: 101} finish={'tool_calls': 99, 'stop': 2} usage=101/101 reward=0.0 oom=None
+ok harbor-job oc-2.2.7 swebenchverified-fix-django-mti__z6oPf5Y requests=95 effort={None: 95} finish={'tool_calls': 93, 'stop': 2} usage=95/95 reward=0.0 oom=None
+audit=fail

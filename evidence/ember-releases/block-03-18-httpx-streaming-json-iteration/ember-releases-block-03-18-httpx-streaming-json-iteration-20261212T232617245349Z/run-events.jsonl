@@ -1,0 +1,35 @@
+{"pid":1122101,"t":1797117977.2453487,"tool_commit":"a64e3ec1f21e2e128c01399be6175776a86c6ca2","tool_revision":"a64e3ec1f21e2e128c01399be6175776a86c6ca2","tool_version":"0.1.11","type":"launch"}
+{"detail":"Python child and Harbor executable resolve; Harbor: /tmp/loe-study-95968/uv-tools/harbor-research-runner/bin/harbor","name":"children_resolve","ok":true,"t":1797117977.2456653,"type":"launch_check"}
+{"detail":"model card is available","name":"model_card","ok":true,"t":1797117977.245714,"type":"launch_check"}
+{"detail":"all model key variables are set","name":"keys_present","ok":true,"t":1797117977.2457476,"type":"launch_check"}
+{"detail":"all arm images and harness adapter pairs are valid","name":"arms_pinned","ok":true,"t":1797117977.2457762,"type":"launch_check"}
+{"detail":"Docker inventory is clean","name":"docker_clean","ok":true,"t":1797117977.245801,"type":"launch_check"}
+{"detail":"proxy port 8766 is free","name":"proxy_port_free","ok":true,"t":1797117977.2458234,"type":"launch_check"}
+{"detail":"new run folder is not live","name":"run_folder_not_live","ok":true,"t":1797117977.245846,"type":"launch_check"}
+{"detail":"this process holds the host lock","name":"single_run","ok":true,"t":1797117977.2458682,"type":"launch_check"}
+{"detail":"host resources meet the job limits","name":"host_resources","ok":true,"t":1797117977.2458913,"type":"launch_check"}
+{"detail":"machine check is present and parseable","name":"machine_check_present","ok":true,"t":1797117977.2459178,"type":"launch_check"}
+{"detail":"machine check matches this job and host","name":"machine_check_matches","ok":true,"t":1797117977.2459404,"type":"launch_check"}
+{"detail":"all requested tasks are included in the machine check","name":"tasks_included","ok":true,"t":1797117977.2459629,"type":"launch_check"}
+{"detail":"required_memory_mb=36864 fits Docker memory; concurrency=4, max_task_memory_mb=32768, memory_reserve_mb=4096, docker_memory_mb=257532","name":"memory_fits","ok":true,"t":1797117977.2459846,"type":"launch_check"}
+{"detail":"docker memory equals host memory (no VM)","name":"host_headroom","ok":true,"t":1797117977.246007,"type":"launch_check"}
+{"detail":"proxy.container_host 10.0.2.2 is an IP address","name":"proxy_host_reachable","ok":true,"t":1797117977.246028,"type":"launch_check"}
+{"detail":"tasks declare no host ports (tasks.host_ports: none); concurrency 4 on host networking","name":"host_network_concurrency","ok":true,"t":1797117977.246049,"type":"launch_check"}
+{"detail":"the machine check saw no task listen on a port; concurrency 4 on host networking","name":"host_ports_evidence","ok":true,"t":1797117977.2460697,"type":"launch_check"}
+{"detail":"model card 'opencodego/muse-ember-1.1-free' declares no sampling: temperature and top_p are whatever each harness release sends, else the provider's defaults, so they can differ between arms; declare `sampling` on the card ({} for provider defaults)","name":"sampling","t":1797117977.261998,"type":"launch_warning"}
+{"detail":"model card 'opencodego/muse-ember-1.1-free' declares no limits: the harness is told a context of 1048576 and an output of 384000 tokens, which may not match the model; declare `limits` on the card","name":"limits","t":1797117977.2620506,"type":"launch_warning"}
+{"command":"/tmp/loe-study-95968/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/ember-releases/ember-releases-block-03-18-httpx-streaming-json-iteration-20261212T232617245349Z/canary-job-config.yaml --jobs-dir /tmp/loe-runs/ember-releases/ember-releases-block-03-18-httpx-streaming-json-iteration-20261212T232617245349Z --job-name canary-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/ember-releases/ember-releases-block-03-18-httpx-streaming-json-iteration-20261212T232617245349Z/proxy-config.json --pk task_order=as_listed","job":"canary","pass":0,"t":1797117978.3133314,"type":"harbor_start"}
+{"job":"canary","pass":0,"returncode":0,"t":1797118086.0746799,"type":"harbor_exit"}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118086.075216,"task":"say-hello","trial":"say-hello__Dq3Mse7","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118086.075216,"task":"say-hello","trial":"say-hello__K8vqTd8","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118086.075216,"task":"say-hello","trial":"say-hello__KLkuX4U","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118086.075216,"task":"say-hello","trial":"say-hello__aX6PDbX","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"pass":0,"t":1797118086.087945,"time":"2026-12-13T22:35:14+00:00","type":"stop_launching_at"}
+{"command":"/tmp/loe-study-95968/uv-tools/harbor-research-runner/bin/harbor run --config /tmp/loe-runs/ember-releases/ember-releases-block-03-18-httpx-streaming-json-iteration-20261212T232617245349Z/harbor-job-config.yaml --jobs-dir /tmp/loe-runs/ember-releases/ember-releases-block-03-18-httpx-streaming-json-iteration-20261212T232617245349Z --job-name harbor-job --plugin harbor_research_runner.harbor_adapter.plugin:RunPlugin --pk proxy_url=http://0.0.0.0:8766 --pk limits_file=/tmp/loe-runs/ember-releases/ember-releases-block-03-18-httpx-streaming-json-iteration-20261212T232617245349Z/proxy-config.json --pk task_order=as_listed --pk stop_launching_at=2026-12-13T22:35:14+00:00","job":"main","pass":0,"t":1797118086.088837,"type":"harbor_start"}
+{"arm":"oc-1.0.223","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118616.283704,"task":"httpx-streaming-json-iteration","trial":"httpx-streaming-json-iteration__eUQbMXH","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.0.32","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118811.3713322,"task":"httpx-streaming-json-iteration","trial":"httpx-streaming-json-iteration__4YCr2a6","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-1.19.6","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118916.4341502,"task":"httpx-streaming-json-iteration","trial":"httpx-streaming-json-iteration__AC6wTKz","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"arm":"oc-2.5.1","instrument":null,"labels":[],"measured":true,"oom_source":null,"reason":null,"t":1797118996.4833934,"task":"httpx-streaming-json-iteration","trial":"httpx-streaming-json-iteration__V8Yu3Ju","type":"trial_verdict","unmeasured_reason":null,"valid":true}
+{"job":"main","pass":0,"returncode":0,"t":1797119001.512472,"type":"harbor_exit"}
+{"t":1797119001.6756473,"type":"telemetry_stopped"}
+{"exit_code":0,"slots_complete":4,"slots_incomplete":0,"t":1797119001.6883001,"type":"finish"}

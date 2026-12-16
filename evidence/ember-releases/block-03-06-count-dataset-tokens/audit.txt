@@ -1,0 +1,9 @@
+ok harbor-job oc-1.0.223 count-dataset-tokens__DyVsBqi requests=25 effort={None: 25} finish={'tool_calls': 24, 'stop': 1} usage=25/25 reward=1.0 oom=None
+ok harbor-job oc-2.5.1 count-dataset-tokens__UD27nbQ requests=21 effort={None: 21} finish={'tool_calls': 19, 'stop': 2} usage=21/21 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 count-dataset-tokens__UECn42z requests=24 effort={None: 24} finish={'tool_calls': 22, 'stop': 2} usage=24/24 reward=1.0 oom=None
+ok harbor-job oc-1.19.6 count-dataset-tokens__XBjs6Rz requests=35 effort={None: 35} finish={'tool_calls': 34, 'stop': 1} usage=35/35 reward=1.0 oom=None
+ok canary-job oc-1.19.6 say-hello__GaaJwkh requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__LYMnAiT requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__QubuBun requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-1.0.223 say-hello__g7ohEkH requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

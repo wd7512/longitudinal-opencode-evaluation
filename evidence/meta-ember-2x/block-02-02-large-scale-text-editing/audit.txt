@@ -1,0 +1,13 @@
+ok harbor-job oc-2.1.4 large-scale-text-editing__AhzBfzF requests=47 effort={None: 47} finish={'tool_calls': 45, 'stop': 2} usage=47/47 reward=0.0 oom=None
+ok harbor-job oc-2.3.2 large-scale-text-editing__HWx7rjs requests=39 effort={None: 39} finish={'tool_calls': 37, 'stop': 2} usage=39/39 reward=1.0 oom=None
+ok harbor-job oc-2.0.32 large-scale-text-editing__KbpwdLc requests=46 effort={None: 46} finish={'tool_calls': 44, 'stop': 2} usage=46/46 reward=1.0 oom=None
+ok harbor-job oc-2.4.3 large-scale-text-editing__o4XzWHw requests=38 effort={None: 38} finish={'tool_calls': 36, 'stop': 2} usage=38/38 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 large-scale-text-editing__wo35pHp requests=44 effort={None: 44} finish={'tool_calls': 42, 'stop': 2} usage=44/44 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 large-scale-text-editing__zhp2DE3 requests=31 effort={None: 31} finish={'tool_calls': 29, 'stop': 2} usage=31/31 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__84hw2zd requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__Ar3NcPw requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__G4tTDpv requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__rV8wJ6b requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__tqWe5u5 requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__yjmXBHi requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass

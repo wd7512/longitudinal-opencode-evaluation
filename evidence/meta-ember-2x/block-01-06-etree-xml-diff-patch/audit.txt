@@ -1,0 +1,24 @@
+FAIL harbor-job oc-2.4.3 etree-xml-diff-patch__3Qv3zhb requests=96 effort={None: 96} finish={'tool_calls': 92, 'stop': 2, 'missing': 2} usage=94/96 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.5.1 etree-xml-diff-patch__A7ixceU requests=12 effort={None: 12} finish={'tool_calls': 3, 'stop': 1, 'missing': 8} usage=4/12 reward=None oom=None
+FAIL set-aside-trials oc-2.0.32 etree-xml-diff-patch__EE5Udx8 requests=10 effort={None: 10} finish={'tool_calls': 5, 'stop': 1, 'missing': 4} usage=6/10 reward=None oom=None
+FAIL set-aside-trials oc-2.4.3 etree-xml-diff-patch__H78e6z3 requests=31 effort={None: 31} finish={'tool_calls': 23, 'stop': 2, 'missing': 6} usage=25/31 reward=1.0 oom=None
+FAIL harbor-job oc-2.0.32 etree-xml-diff-patch__JKGvjhD requests=29 effort={None: 29} finish={'tool_calls': 26, 'stop': 2, 'missing': 1} usage=28/29 reward=1.0 oom=None
+FAIL harbor-job oc-2.3.2 etree-xml-diff-patch__MQ6RcKq requests=45 effort={None: 45} finish={'tool_calls': 42, 'stop': 2, 'missing': 1} usage=44/45 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.3.2 etree-xml-diff-patch__VptzfRK requests=112 effort={None: 112} finish={'tool_calls': 104, 'stop': 2, 'missing': 6} usage=106/112 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.1.4 etree-xml-diff-patch__bSCQC65 requests=11 effort={None: 11} finish={'tool_calls': 5, 'stop': 1, 'missing': 5} usage=6/11 reward=None oom=None
+FAIL harbor-job oc-2.1.4 etree-xml-diff-patch__djUgFqv requests=92 effort={None: 92} finish={'tool_calls': 88, 'stop': 2, 'missing': 2} usage=90/92 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.2.7 etree-xml-diff-patch__gMc9DUX requests=14 effort={None: 14} finish={'tool_calls': 6, 'stop': 1, 'missing': 7} usage=7/14 reward=None oom=None
+FAIL set-aside-trials oc-2.0.32 etree-xml-diff-patch__jhh3Gvo requests=15 effort={None: 15} finish={'tool_calls': 7, 'stop': 1, 'missing': 7} usage=8/15 reward=None oom=None
+FAIL harbor-job oc-2.2.7 etree-xml-diff-patch__mZEnNPK requests=43 effort={None: 43} finish={'tool_calls': 40, 'stop': 2, 'missing': 1} usage=42/43 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.2.7 etree-xml-diff-patch__obGKEnD requests=11 effort={None: 11} finish={'tool_calls': 5, 'stop': 1, 'missing': 5} usage=6/11 reward=None oom=None
+FAIL set-aside-trials oc-2.4.3 etree-xml-diff-patch__pvvHXMx requests=53 effort={None: 53} finish={'tool_calls': 47, 'stop': 2, 'missing': 4} usage=49/53 reward=1.0 oom=None
+FAIL set-aside-trials oc-2.1.4 etree-xml-diff-patch__w5JVRXF requests=14 effort={None: 14} finish={'tool_calls': 5, 'stop': 1, 'missing': 8} usage=6/14 reward=None oom=None
+FAIL harbor-job oc-2.5.1 etree-xml-diff-patch__wP8W2pU requests=66 effort={None: 66} finish={'tool_calls': 55, 'stop': 2, 'missing': 9} usage=57/66 reward=0.0 oom=None
+FAIL set-aside-trials oc-2.5.1 etree-xml-diff-patch__yaGwTyW requests=10 effort={None: 10} finish={'tool_calls': 5, 'stop': 1, 'missing': 4} usage=6/10 reward=None oom=None
+ok canary-job oc-2.2.7 say-hello__XY5LcoQ requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__bWpWxHF requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__eyWtqfA requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__gRb3vHZ requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__wMQ8Vcx requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__yWuS9PE requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=fail

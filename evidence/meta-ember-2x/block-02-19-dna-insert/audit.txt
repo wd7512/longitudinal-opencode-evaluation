@@ -1,0 +1,13 @@
+ok harbor-job oc-2.0.32 dna-insert__9RQEB6e requests=34 effort={None: 34} finish={'tool_calls': 32, 'stop': 2} usage=34/34 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 dna-insert__Bh9Ub6v requests=30 effort={None: 30} finish={'tool_calls': 28, 'stop': 2} usage=30/30 reward=1.0 oom=None
+ok harbor-job oc-2.3.2 dna-insert__FDALAHE requests=20 effort={None: 20} finish={'tool_calls': 18, 'stop': 2} usage=20/20 reward=1.0 oom=None
+ok harbor-job oc-2.1.4 dna-insert__iKNqjFF requests=27 effort={None: 27} finish={'tool_calls': 25, 'stop': 2} usage=27/27 reward=0.0 oom=None
+ok harbor-job oc-2.4.3 dna-insert__mH9JvVz requests=30 effort={None: 30} finish={'tool_calls': 28, 'stop': 2} usage=30/30 reward=1.0 oom=None
+ok harbor-job oc-2.2.7 dna-insert__vrwqZ7M requests=29 effort={None: 29} finish={'tool_calls': 27, 'stop': 2} usage=29/29 reward=0.0 oom=None
+ok canary-job oc-2.2.7 say-hello__58VZA4a requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__BqmxMGm requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__M8TcYEj requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__ZWx6zbZ requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__bAbefkF requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.3.2 say-hello__zeta5ce requests=2 effort={None: 2} finish={'tool_calls': 1, 'stop': 1} usage=2/2 reward=1.0 oom=None
+audit=pass

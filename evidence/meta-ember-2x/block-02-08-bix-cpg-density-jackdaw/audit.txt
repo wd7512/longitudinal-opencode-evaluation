@@ -1,0 +1,13 @@
+ok harbor-job oc-2.3.2 bix-cpg-density-jackdaw__3i3PcLF requests=18 effort={None: 18} finish={'tool_calls': 16, 'stop': 2} usage=18/18 reward=0.0 oom=None
+ok harbor-job oc-2.4.3 bix-cpg-density-jackdaw__4qe9U9Y requests=14 effort={None: 14} finish={'tool_calls': 12, 'stop': 2} usage=14/14 reward=0.0 oom=None
+ok harbor-job oc-2.0.32 bix-cpg-density-jackdaw__NJqrwDG requests=14 effort={None: 14} finish={'tool_calls': 12, 'stop': 2} usage=14/14 reward=0.0 oom=None
+ok harbor-job oc-2.2.7 bix-cpg-density-jackdaw__QWqXcF5 requests=16 effort={None: 16} finish={'tool_calls': 14, 'stop': 2} usage=16/16 reward=0.0 oom=None
+ok harbor-job oc-2.5.1 bix-cpg-density-jackdaw__af3BdsE requests=14 effort={None: 14} finish={'tool_calls': 12, 'stop': 2} usage=14/14 reward=0.0 oom=None
+ok harbor-job oc-2.1.4 bix-cpg-density-jackdaw__oqm2ZKX requests=19 effort={None: 19} finish={'tool_calls': 17, 'stop': 2} usage=19/19 reward=0.0 oom=None
+ok canary-job oc-2.3.2 say-hello__48r8GUr requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.5.1 say-hello__8YDVqVi requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.0.32 say-hello__9kdmwZi requests=4 effort={None: 4} finish={'tool_calls': 3, 'stop': 1} usage=4/4 reward=1.0 oom=None
+ok canary-job oc-2.2.7 say-hello__JBd8PSQ requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.4.3 say-hello__emKmn28 requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+ok canary-job oc-2.1.4 say-hello__hfaeNNC requests=3 effort={None: 3} finish={'tool_calls': 2, 'stop': 1} usage=3/3 reward=1.0 oom=None
+audit=pass
