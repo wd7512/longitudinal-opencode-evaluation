@@ -111,6 +111,28 @@ Copy a build's `harness-manifest.toml` into `inputs/` and commit it before any r
 Writing a study and its block files: see
 [how-to-add-a-task-and-run-it.md](how-to-add-a-task-and-run-it.md).
 
+## Choosing a job layout
+
+What decides how long a study takes to finish is mostly how long its jobs wait in the queue,
+not how long the trials run. One block of one release takes about 12 minutes on average, so a
+100-block single-release study is about 20 hours of trials. Two limits shape every layout:
+
+- **One HRR run per node.** Every `hrr run` binds the model proxy on port 8766 (the block's
+  `proxy.port`). Two study jobs on the same node at the same time clash.
+- **No whole nodes on milan.** A job gets at most about 128 CPUs, and in practice whatever
+  memory is free. A milan node has 256 GB.
+
+| Layout | How | Start to finish | Use it when | Watch out for |
+| --- | --- | --- | --- | --- |
+| **One job, blocks in sequence** | `sbatch --mem=<mem-mb> slurm/run-study.sbatch`, plus one `--dependency=afterany` follow-on job | One queue wait, then about 20 h per 100 single-release blocks (fits milan's 24 h limit). Multi-release blocks run their releases together, so they take about as long as one release. | There's no deadline, or the cluster is busy: one wait is better than several. | It runs only one trial at a time. |
+| **Shards on named nodes** (`LOE_SHARD=k/n`, `--nodelist`) | One job per shard, each on its own node. Chain a shard onto a node you already hold with `--dependency=afterany:<job>` on the same `--nodelist`. | About 20 h / n, **but only if every named node frees up**. A shard waits for *its* node even while others sit idle. | You have just seen n free nodes and can submit at once. | 2026-12-15: shards 0 of `deepseek-1214-oc-2.4.3` and 0–1 of `ember-2.4.3-repeat` were estimated to start 12–20 h after the others finished, while three of our nodes sat idle. If a shard has not started within an hour, check `sinfo -p milan -N` and move it to a free node. Never resubmit a shard with a different k/n. |
+| **Shards on any node** (`LOE_SHARD=k/n`, `--exclude` only) | Not safe yet. | Fastest start. | Not yet. | Slurm can put two shards on one node, where their proxies clash on 8766. It becomes safe once each shard uses its own port (below). |
+| **Lanes in one job** (not built) | One job with about 160 GB and 4 lanes. Each lane keeps running the next unstarted block, with its own proxy port (8766 + lane). | One queue wait, then about 20 h / 4 ≈ 5–6 h for 100 single-release blocks. | **The default once built**, for single-release studies on a deadline. | Needs `make_blocks.py` to write a port per lane, or the run script to choose one, and `run-study.sbatch` to run lanes. Each lane needs its own `/tmp/loe-runs` folder. The waves already ran 4 trials at once within 160 GB. |
+
+**Do not** run a single-release study as n shards on named nodes just to save time. If you
+have a deadline and lanes aren't built yet, submit the shards, check them an hour later, and
+move any shard that hasn't started onto whichever node is free.
+
 ## Known problems
 
 | Symptom | Cause | Fix |
@@ -161,3 +183,4 @@ See [how-to-qualify-an-hrr-release.md](how-to-qualify-an-hrr-release.md).
 - 2026-12-12: `run-study.sbatch` treats HRR exit 3 (finished; some slot without a valid trial, or a valid trial unmeasured) as complete, as the run guide already said, and records `<block>-incomplete_or_unmeasured=1`. Before, it wrote `failed` and stopped the chain (ember-releases block 03-08, job 95667: a Muse Ember stall left one request in each of three trials without usage).
 - 2026-12-14: `run-study.sbatch` takes `LOE_SHARD=k/n` to split one study's blocks over n jobs on n nodes (block positions k modulo n). Each shard runs in `/tmp/loe-runs/<study>-s<k>of<n>` and copies in only its own blocks' run folders, so shards never overwrite each other's copies on scratch. A shard must always be resubmitted with the same k/n. The `failed` and `quota-halt` markers stay study-wide: one shard's failure stops the others' next submissions, not their running jobs. First used by `meta-ember-2x` (Muse Ember 1.1 on Meta's own API, card in the study folder).
 - 2026-12-14: `make_blocks.py` takes an optional `machine_check = "<file>"` in `study.toml`, to use only that check (existing studies regenerate byte-identical). For a study on another partition: a check only matches a host with the same profile, node memory included. First used by `wave3-probe` on genoa; its check job is submitted with `LOE_STUDY=wave3-probe` so the study's `partition.txt` applies.
+- 2026-12-16: added "Choosing a job layout". A study's time to finish is mostly queue time, and shards tied to named nodes waited on those nodes while others sat idle (`deepseek-1214-oc-2.4.3`, `ember-2.4.3-repeat`). Lanes in one job (a proxy port per lane) are the planned default for single-release studies on a deadline. `slurm/common.sh` now fetches an HRR ref by id when a plain clone lacks it (a commit on a merged PR's deleted branch, such as 182d8e3 for `ember-2.4.3-repeat`).
