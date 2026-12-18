@@ -1,0 +1,38 @@
+{
+  "id": "isambard-ai/deepseek-v4.1-flash-1214",
+  "upstream_model": "deepseek-v4.1-flash",
+  "api": "chat",
+  "endpoints": [
+    "http://127.0.0.1:18000/v1/chat/completions"
+  ],
+  "key_env": [],
+  "tokens_per_minute": null,
+  "pricing": {
+    "input": 0,
+    "output": 0,
+    "cached_read": 0
+  },
+  "variants": {
+    "minimal": {
+      "reasoningEffort": "minimal"
+    },
+    "low": {
+      "reasoningEffort": "low"
+    },
+    "high": {
+      "reasoningEffort": "high"
+    },
+    "max": {
+      "reasoningEffort": "max"
+    }
+  },
+  "default_variant": null,
+  "withdrawn": false,
+  "reason": null,
+  "request": {
+    "session_header": "x-opencode-session",
+    "headers": {
+      "User-Agent": "OpenAI/Python 1.x"
+    }
+  }
+}
