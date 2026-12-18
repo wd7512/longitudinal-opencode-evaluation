@@ -52,10 +52,22 @@ with WSL. It needs Python 3.8+ and OpenSSH, nothing else.
    the running jobs and submits nothing. Ctrl-C stops only the device's processes; jobs keep
    running.
 
-Keep the device awake: the launcher runs `caffeinate` on macOS; on Linux, turn off suspend.
+Keep the device awake: the launcher runs `caffeinate -i -s` on macOS (keep it on mains power with the
+lid open); on Linux, turn off suspend.
+
+If the device has to go offline at a fixed time, add `--stop-by HH:MM`: shard time limits end then,
+trials stop launching `--stop-margin-min` (default 90) minutes before, queued shards are cancelled and
+vLLM is stopped. Unfinished blocks resume on another night. `--check` reports how many milan nodes have
+room for a shard now: with fewer than `--shards`, shards run one after another and the night is longer.
 
 ## What is recorded
 
+- Per-request timing on the device: `meter-<job>.jsonl` in the logs folder, written by the relay as
+  traffic passes (read-only): first byte, first token, last token, vLLM's usage and tokens per second.
+  Set beside HRR's ledger on milan, it separates the model's speed from the Isambard 3 leg.
+- Latency per leg, one request every 30 s on a new connection: inside Isambard-AI (`probe-direct`),
+  device to Isambard-AI (`probe-laptop.jsonl` in the logs folder), milan through the device
+  (`probe-relay`). Device to Isambard 3 is `probe-relay` minus `probe-laptop`.
 - The relay's added time: `probe-relay-<job>.jsonl` (in `runs/<study>/` on Isambard 3) and
   `probe-direct-<serve job>.jsonl` (in `~/loe-relay/` on Isambard-AI), one request every 30 s on a
   new connection. Subtract the difference from time-to-first-chunk only in a separate, labelled

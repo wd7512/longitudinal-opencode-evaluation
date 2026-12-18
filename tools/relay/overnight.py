@@ -12,6 +12,17 @@ restarts any of them that drop, and stops the serve job when the last shard ends
 <that folder> to pick the running jobs up again without submitting anything. Ctrl-C stops the
 local processes only; jobs keep running (cancel them with scancel if you mean to).
 
+--stop-by HH:MM (device time) ends everything cleanly by then, for when the device must go
+offline: shards get time limits that end at that time, so run-study.sbatch stops launching
+trials --stop-margin-min before it; queued shards are cancelled and vLLM is stopped at that
+time. Unfinished blocks stay resumable on another night.
+
+Measured on the device as well as on milan: the relay times every request passing through it
+(meter-<job>.jsonl: first byte, first token, last token, usage, tokens per second), and three
+latency probes split the path: inside Isambard-AI (probe-direct), device to Isambard-AI
+(probe-laptop.jsonl), and milan through the device (probe-relay); device to Isambard 3 is
+probe-relay minus probe-laptop.
+
 Standard library only; Python 3.8+; macOS or Linux (Windows via WSL).
 """
 import argparse
@@ -65,8 +76,9 @@ def ssh(host, command, timeout=120, tries=3, log=None):
 class Proc:
     """A long-lived local process (tunnel, relay, probe) that is restarted if it dies."""
 
-    def __init__(self, name, argv, folder, log):
+    def __init__(self, name, argv, folder, log, env=None):
         self.name, self.argv, self.log = name, argv, log
+        self.env = {**os.environ, **env} if env else None
         self.errfile = os.path.join(folder, f"{name}.log")
         self.p, self.starts, self.last_start = None, 0, 0.0
 
@@ -86,7 +98,7 @@ class Proc:
         err.write(f"--- {now()} start {self.starts}: {shlex.join(self.argv)}\n")
         err.flush()
         self.p = subprocess.Popen(self.argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                  stderr=err, start_new_session=True)
+                                  stderr=err, start_new_session=True, env=self.env)
         if self.starts > 1:
             self.log(f"{self.name}: restart {self.starts - 1}")
 
@@ -117,6 +129,20 @@ def cert_hours_left(host):
                     end = dt.datetime.fromisoformat(l2.split(" to ")[-1].strip())
                     left.append((end - dt.datetime.now()).total_seconds() / 3600)
     return min(left) if left else None
+
+
+def hms(seconds):
+    m = max(1, int(seconds // 60))
+    return f"{m // 60}:{m % 60:02d}:00"
+
+
+def elapsed_s(text):
+    """Slurm elapsed time ([d-]hh:mm:ss or mm:ss) in seconds."""
+    days, _, rest = text.rpartition("-")
+    parts = [int(x) for x in rest.split(":")]
+    while len(parts) < 3:
+        parts.insert(0, 0)
+    return (int(days) if days else 0) * 86400 + parts[0] * 3600 + parts[1] * 60 + parts[2]
 
 
 def models(port):
@@ -150,6 +176,9 @@ def main():
     ap.add_argument("--logs", default=None)
     ap.add_argument("--resume", default=None, help="a logs folder from an earlier start")
     ap.add_argument("--check", action="store_true", help="run the checks only; submit nothing")
+    ap.add_argument("--stop-by", default="", help="HH:MM on this device: everything ends by then")
+    ap.add_argument("--stop-margin-min", type=int, default=90,
+                    help="with --stop-by: stop launching trials this long before it")
     a = ap.parse_args()
 
     folder = a.resume or a.logs or os.path.join(
@@ -166,8 +195,17 @@ def main():
     def save():
         json.dump(state, open(state_path, "w"), indent=2)
 
-    if shutil.which("caffeinate"):  # macOS: no sleep while this runs
-        subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+    if shutil.which("caffeinate"):  # macOS: no idle or system sleep while this runs (on mains power)
+        subprocess.Popen(["caffeinate", "-i", "-s", "-w", str(os.getpid())])
+    stop_epoch = None
+    if a.stop_by:
+        hh, mm = (int(x) for x in a.stop_by.split(":"))
+        t = dt.datetime.now().replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if t <= dt.datetime.now():
+            t += dt.timedelta(days=1)
+        stop_epoch = t.timestamp()
+        log(f"stop by {t:%Y-%m-%d %H:%M}: {(stop_epoch - time.time()) / 3600:.1f} h from now; trials stop "
+            f"launching {a.stop_margin_min} min before")
 
     # --- checks -------------------------------------------------------------------------------
     for host in (a.i3, a.aip):
@@ -201,6 +239,16 @@ def main():
     subprocess.run(["ssh", *SSH_OPTS, a.aip, "mkdir -p $HOME/loe-relay"], check=True)
     subprocess.run(["scp", "-q", *SSH_OPTS, os.path.join(HERE, "latency_probe.py"),
                     f"{a.aip}:loe-relay/latency_probe.py"], check=True)
+    r = ssh(a.i3, "sinfo -p milan -N -h -o '%N %T %C'", log=log)
+    usable = [x.split()[0] for x in r.stdout.splitlines() if x.split()[0] not in a.exclude.split(",")
+              and x.split()[1] in ("idle", "mixed") and int(x.split()[2].split("/")[1]) >= 64]
+    r = ssh(a.aip, "sinfo -h -t idle -o %D", log=log)
+    aip_idle = sum(int(x) for x in r.stdout.split() if x.isdigit())
+    log(f"now: {len(usable)} milan node(s) with room for a shard {usable}; {aip_idle} idle Isambard-AI node(s) "
+        f"(vLLM needs 2)")
+    if len(usable) < a.shards:
+        log(f"WARNING: fewer usable milan nodes ({len(usable)}) than shards ({a.shards}): shards would run "
+            f"one after another on the same node, so the run takes about {a.shards}/{max(1, len(usable))} times longer")
     if a.check:
         log("checks passed; --check given, nothing submitted")
         return
@@ -220,8 +268,11 @@ def main():
     # --- serve job ------------------------------------------------------------------------------
     if not state.get("serve_job"):
         extra = f"--served-model-name {a.served_names} --enable-prompt-tokens-details"
+        serve_time = a.serve_time
+        if stop_epoch:
+            serve_time = hms(min(elapsed_s(a.serve_time), stop_epoch - time.time() + 900))
         r = ssh(a.aip, f"cd {a.guide_dir} && MODE=serve MODEL={a.model} MAX_LEN_OVERRIDE={a.max_len} "
-                       f"SERVE_EXTRA_ARGS={shlex.quote(extra)} TIME_LIMIT_OVERRIDE={a.serve_time} "
+                       f"SERVE_EXTRA_ARGS={shlex.quote(extra)} TIME_LIMIT_OVERRIDE={serve_time} "
                        f"bash scripts/03_serve.sh", log=log)
         if r.returncode != 0:
             sys.exit(f"serve submit failed: {r.stderr.strip()}")
@@ -258,6 +309,9 @@ def main():
     procs["probe-direct"] = Proc("probe-direct", [
         "ssh", *SSH_OPTS, a.aip, f"srun --jobid={sj} --overlap -N1 -n1 /usr/bin/python3.11 -I {probe_remote} "
         f"{state['endpoint']}/models 30 $HOME/loe-relay/probe-direct-{sj}.jsonl"], folder, log)
+    procs["probe-laptop"] = Proc("probe-laptop", [
+        sys.executable, "-I", os.path.join(HERE, "latency_probe.py"), f"http://127.0.0.1:{a.port}/v1/models",
+        "30", os.path.join(folder, "probe-laptop.jsonl")], folder, log)
 
     # --- shards ---------------------------------------------------------------------------------
     if not state.get("shards"):
@@ -278,12 +332,18 @@ def main():
                 sys.exit("no milan node has 64 idle CPUs now; pass --nodelist to queue on named nodes")
         log(f"shard nodes: {nodes}")
         state["shards"], state["shard_nodes"], last_on = {}, {}, {}
+        shard_time = a.shard_time
+        if stop_epoch:
+            if stop_epoch - time.time() < (a.stop_margin_min + 15) * 60:
+                sys.exit("too close to --stop-by to start any trial; nothing submitted")
+            shard_time = hms(min(elapsed_s(a.shard_time), stop_epoch - time.time()))
         for k in range(a.shards):
             node = nodes[k % len(nodes)]
             dep = f"--dependency=afterany:{last_on[node]} " if node in last_on else ""
             r = ssh(a.i3, f"cd {a.loe_repo} && LOE_STUDY={a.study} LOE_SHARD={k}/{a.shards} "
-                          f"LOE_RELAY_PORT={a.port} LOE_RELAY_WAIT_MIN={a.relay_wait_min} sbatch --parsable "
-                          f"--mem={mem_mb} --time={a.shard_time} --nodelist={node} {dep}"
+                          f"LOE_RELAY_PORT={a.port} LOE_RELAY_WAIT_MIN={a.relay_wait_min} "
+                          f"{'LOE_STOP_MARGIN_MIN=' + str(a.stop_margin_min) + ' ' if stop_epoch else ''}sbatch --parsable "
+                          f"--mem={mem_mb} --time={shard_time} --nodelist={node} {dep}"
                           f"slurm/run-study-relay.sbatch", log=log)
             if r.returncode != 0:
                 sys.exit(f"shard {k} submit failed: {r.stderr.strip()}")
@@ -295,25 +355,54 @@ def main():
             log(f"shard {k}/{a.shards}: job {jid} on {node}{' (after ' + dep.split(':')[1].strip() + ')' if dep else ''}")
     shard_jobs = list(state["shards"].values())
     finished = set(state.get("finished", []))
+    timed = set(state.get("timed", []))
     mux = os.path.join(HERE, "stdio_mux.py")
 
     # --- supervise ------------------------------------------------------------------------------
     last_status = 0.0
     while True:
-        r = ssh(a.i3, f"squeue -j {','.join(shard_jobs)} -h -o '%i %T %N'", log=log)
+        r = ssh(a.i3, f"squeue -j {','.join(shard_jobs)} -h -o '%i %T %M %N'", log=log)
         live = {}
         for line in r.stdout.splitlines():
-            jid, st, node = (line.split() + ["", "", ""])[:3]
-            live[jid] = (st, node)
+            jid, st, used, node = (line.split() + ["", "", "", ""])[:4]
+            live[jid] = (st, node, used)
+        if stop_epoch and time.time() >= stop_epoch:
+            pending = [j for j in shard_jobs if live.get(j, ("",))[0] == "PENDING"]
+            if pending:
+                ssh(a.i3, f"scancel {' '.join(pending)}", log=log)
+            log(f"stop-by reached: cancelled queued shards {pending or 'none'}; running shards end at their limit")
+            break
         procs["tunnel"].ensure()
         procs["probe-direct"].ensure()
+        procs["probe-laptop"].ensure()
         for jid in shard_jobs:
             st = live.get(jid, ("GONE", ""))[0]
+            if st == "RUNNING" and stop_epoch and jid not in timed:
+                # Before the relay starts (the job's gate waits for it), so run-study.sbatch reads the
+                # new end time: the job ends at --stop-by and stops launching trials before that.
+                start = time.time() - elapsed_s(live[jid][2])
+                left = stop_epoch - start
+                if stop_epoch - time.time() < (a.stop_margin_min + 15) * 60:
+                    ssh(a.i3, f"scancel {jid}", log=log)
+                    log(f"shard job {jid} started too close to --stop-by; cancelled before any trial")
+                else:
+                    u = ssh(a.i3, f"scontrol update JobId={jid} TimeLimit={hms(left)}", log=log)
+                    if u.returncode != 0:
+                        log(f"WARNING: could not shorten shard job {jid} ({u.stderr.strip()}); cancelling it so "
+                            f"it cannot outlast --stop-by")
+                        ssh(a.i3, f"scancel {jid}", log=log)
+                    else:
+                        log(f"shard job {jid} running on {live[jid][1]}: time limit set to {hms(left)} (ends at --stop-by)")
+                timed.add(jid)
+                state["timed"] = sorted(timed)
+                save()
+                continue
             if st == "RUNNING":
                 procs.setdefault(f"relay-{jid}", Proc(f"relay-{jid}", [
                     sys.executable, "-I", mux, "laptop", "127.0.0.1", str(a.port), "ssh", *SSH_OPTS, a.i3,
                     f"srun --jobid={jid} --overlap -u -n1 /usr/bin/python3.11 -I "
-                    f"{a.loe_repo}/tools/relay/stdio_mux.py node {a.port}"], folder, log)).ensure()
+                    f"{a.loe_repo}/tools/relay/stdio_mux.py node {a.port}"], folder, log,
+                    env={"STDIO_MUX_METER": os.path.join(folder, f"meter-{jid}.jsonl")})).ensure()
                 procs.setdefault(f"probe-relay-{jid}", Proc(f"probe-relay-{jid}", [
                     "ssh", *SSH_OPTS, a.i3, f"srun --jobid={jid} --overlap -n1 /usr/bin/python3.11 -I "
                     f"{a.loe_repo}/tools/relay/latency_probe.py http://127.0.0.1:{a.port}/v1/models 30 "
@@ -341,7 +430,7 @@ def main():
 
     # --- finish ---------------------------------------------------------------------------------
     ssh(a.aip, f"touch {a.guide_dir}/logs/run_{sj}/STOP", log=log)
-    log(f"all shards ended; asked serve job {sj} to stop")
+    log(f"asked serve job {sj} to stop")
     for p in procs.values():
         p.stop()
     done = ssh(a.i3, f"ls $SCRATCHDIR/loe/runs/{a.study}/*.done 2>/dev/null | wc -l; "
